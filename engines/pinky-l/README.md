@@ -36,4 +36,4 @@ The host request adapter injects book/chapter/subject context and authentication
 - [ ] Switch LF production after acceptance; eBook, QT, 小組教材, 國語, 數學 and desktop integrations follow one at a time. No production app changed by this extraction.
 
 ## Version 1.1 onboarding
-Load `onboarding.v1.js`; call `PinkyLIntro.show({app,version,role,description,avatarUrl,onTry})`. Each app/version stores only a seen flag locally; Try and Skip dismiss that version, Later or Escape leaves it eligible next entry. No cloud sync or API requests. Try opens a local tutorial or assistant; not a silent content upload. Five persistence contract checks passed.
+Load `onboarding.v1.js`; call `PinkyLIntro.show({app,version,role,description,avatarUrl})`. Two actions only: 下次再提醒 (later) and 我知道了 (ack). Acknowledgement stores the existing seen flag for the app/version; Later or Escape leaves it eligible next entry. Both only close the introduction; no assistant launch, navigation, network request or cloud sync. Existing acknowledged versions remain acknowledged. Five persistence contract checks passed.

@@ -67,7 +67,7 @@
       "id": "pinky-l-assistant",
       "category": "engines",
       "path": "engines/pinky-l/README.md",
-      "version": "1.1.0-candidate",
+      "version": "1.1.1-candidate",
       "status": "extracted_pending_acceptance",
       "source": "DX04L/LinFamily@a3e3504f828dce82c626cf51f778832caf42f7a3",
       "dependencies": [
