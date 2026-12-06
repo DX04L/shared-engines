@@ -66,9 +66,9 @@
     {
       "id": "pinky-l-assistant",
       "category": "engines",
-      "path": "engines/pinky-l/README.md",
+      "path": "https://github.com/DX04L/Pinky-L/blob/main/engine/README.md",
       "version": "1.1.2-candidate",
-      "status": "extracted_pending_acceptance",
+      "status": "moved",
       "source": "DX04L/LinFamily@a3e3504f828dce82c626cf51f778832caf42f7a3",
       "dependencies": [
         "browser DOM",
@@ -76,7 +76,7 @@
         "host request adapter",
         "optional CLCAssist.createFace v21"
       ],
-      "tests": "engines/pinky-l/test.cjs",
+      "tests": "https://github.com/DX04L/Pinky-L/blob/main/engine/test.cjs",
       "consumers": [],
       "planned": [
         "LinFamily scripture",
@@ -87,7 +87,8 @@
         "Math",
         "desktop"
       ],
-      "onboarding": "engines/pinky-l/onboarding.v1.js"
+      "onboarding": "https://github.com/DX04L/Pinky-L/blob/main/engine/onboarding.v1.js",
+      "moved_to": "DX04L/Pinky-L@ef63c395b2eeac4aa21dd8d32b3c60649ff65368 engine/"
     }
   ]
 }
