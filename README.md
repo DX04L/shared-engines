@@ -1,3 +1,27 @@
+# Shared Core
+
+跨專案共用資源庫。不是 Second Brain 子資料庫，不是網站，不需 Cloudflare 或 Firebase。Core AI 可於明確啟用的開發任務中查找此庫；未來按需整合，不自動搬移或複製知識正本。
+
+## AI 開發入口
+先讀 [分類索引](INDEX.json)，確認適合的分類、版本、依賴、來源、測試與適用範圍；優先重用，無適合元件才新增。新增資源前搜尋重複項目，放入最合適分類，補 README / INDEX、穩定 ID、用途、介面、版本、依賴、來源及驗收狀態。跨類別以連結避免重複正本。分類不明先標記待分類，不任意搬動現有路徑。使用前確認相容性及授權；不得將候選視為正式版。遵守 [Core AI](https://github.com/DX04L/core-AI) 明確啟用邊界及開發規則。現有站台不得受破壞。
+
+## 分類
+- [platform](platform/README.md)：網站平台引擎、Header、桌面、導航、App 櫃；現有實作暫保留 shared/desktop 與原站。
+- [components](components/README.md)：通用 UI 元件、對話框、工具列、搜尋、上傳；現有 shared/dialog、shared/toolbar、shared/search、shared/admin-shell。
+- [configs](configs/README.md)：跨專案可覆寫的預設參數、設計 tokens、尺寸、RWD 斷點、功能開關；不存秘密或個人設定。
+- [policies](policies/README.md)：可執行的共用政策與限制，如權限預設、資料保留、安全及相容政策；不取代各站正式權限規則。
+- [utilities](utilities/README.md)：與產品無關的日期、格式轉換、資料處理及純函式。
+- [engines](engines/README.md)：可重用功能引擎；既有 testing-engine/ 為原始候選副本，Core AI 的 Testing Engine 契約仍為正本。
+- [integrations](integrations/README.md)：外部服務通用介面與連接器；不放金鑰、正式帳號或使用者資料。
+- [schemas](schemas/README.md)：版本化 JSON Schema、資料交換格式與 API 契約。
+- [standards](standards/README.md)：跨專案技術、UI、品質、命名與驗收標準；引用既有正本而非製造衝突副本。
+- [adapters](adapters/README.md)：產品、站台或環境專屬適配層；品牌、網址、資料庫配置與通用引擎分離。
+- [auth](auth/README.md)：通用身分、角色、登入隔離介面；現有 CLC Vault 尚未抽離，不改正式登入。
+
+Repository 實際名稱暫為 platform-core；使用者更名為 shared-core 後更新正本索引及引用。原有檔案不移動。以下保留原始遷移基準與規則。
+
+---
+
 # Platform Core
 
 Private, reusable source library. No public website, Cloudflare project, Firebase project or runtime dependency on this repository.

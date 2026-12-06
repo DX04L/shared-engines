@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "name": "Shared Core",
+  "status": "migration_candidate",
+  "repository": "DX04L/platform-core",
+  "rename_pending": "DX04L/shared-core",
+  "core_ai": "https://github.com/DX04L/core-AI",
+  "categories": [
+    {
+      "id": "platform",
+      "path": "platform/README.md",
+      "description": "網站平台引擎、Header、桌面、導航、App 櫃；現有實作暫保留 shared/desktop 與原站。"
+    },
+    {
+      "id": "components",
+      "path": "components/README.md",
+      "description": "通用 UI 元件、對話框、工具列、搜尋、上傳；現有 shared/dialog、shared/toolbar、shared/search、shared/admin-shell。"
+    },
+    {
+      "id": "configs",
+      "path": "configs/README.md",
+      "description": "跨專案可覆寫的預設參數、設計 tokens、尺寸、RWD 斷點、功能開關；不存秘密或個人設定。"
+    },
+    {
+      "id": "policies",
+      "path": "policies/README.md",
+      "description": "可執行的共用政策與限制，如權限預設、資料保留、安全及相容政策；不取代各站正式權限規則。"
+    },
+    {
+      "id": "utilities",
+      "path": "utilities/README.md",
+      "description": "與產品無關的日期、格式轉換、資料處理及純函式。"
+    },
+    {
+      "id": "engines",
+      "path": "engines/README.md",
+      "description": "可重用功能引擎；既有 testing-engine/ 為原始候選副本，Core AI 的 Testing Engine 契約仍為正本。"
+    },
+    {
+      "id": "integrations",
+      "path": "integrations/README.md",
+      "description": "外部服務通用介面與連接器；不放金鑰、正式帳號或使用者資料。"
+    },
+    {
+      "id": "schemas",
+      "path": "schemas/README.md",
+      "description": "版本化 JSON Schema、資料交換格式與 API 契約。"
+    },
+    {
+      "id": "standards",
+      "path": "standards/README.md",
+      "description": "跨專案技術、UI、品質、命名與驗收標準；引用既有正本而非製造衝突副本。"
+    },
+    {
+      "id": "adapters",
+      "path": "adapters/README.md",
+      "description": "產品、站台或環境專屬適配層；品牌、網址、資料庫配置與通用引擎分離。"
+    },
+    {
+      "id": "auth",
+      "path": "auth/README.md",
+      "description": "通用身分、角色、登入隔離介面；現有 CLC Vault 尚未抽離，不改正式登入。"
+    }
+  ],
+  "source_lock": "migration/source-lock.json"
+}
