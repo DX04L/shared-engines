@@ -18,7 +18,7 @@
 - [adapters](adapters/README.md)：產品、站台或環境專屬適配層；品牌、網址、資料庫配置與通用引擎分離。
 - [auth](auth/README.md)：通用身分、角色、登入隔離介面；現有 CLC Vault 尚未抽離，不改正式登入。
 
-Repository 實際名稱暫為 platform-core；使用者更名為 shared-engines 後更新正本索引及引用。原有檔案不移動。以下保留原始遷移基準與規則。
+Repository 正式名稱為 `DX04L/shared-engines`。原有檔案路徑保留。
 
 ---
 

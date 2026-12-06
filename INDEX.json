@@ -2,8 +2,7 @@
   "version": 1,
   "name": "Shared Engines",
   "status": "migration_candidate",
-  "repository": "DX04L/platform-core",
-  "rename_pending": "DX04L/shared-engines",
+  "repository": "DX04L/shared-engines",
   "core_ai": "https://github.com/DX04L/core-AI",
   "categories": [
     {
