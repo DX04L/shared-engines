@@ -1,4 +1,4 @@
-# Shared Core
+# Shared Engines
 
 跨專案共用資源庫。不是 Second Brain 子資料庫，不是網站，不需 Cloudflare 或 Firebase。Core AI 可於明確啟用的開發任務中查找此庫；未來按需整合，不自動搬移或複製知識正本。
 
@@ -18,11 +18,11 @@
 - [adapters](adapters/README.md)：產品、站台或環境專屬適配層；品牌、網址、資料庫配置與通用引擎分離。
 - [auth](auth/README.md)：通用身分、角色、登入隔離介面；現有 CLC Vault 尚未抽離，不改正式登入。
 
-Repository 實際名稱暫為 platform-core；使用者更名為 shared-core 後更新正本索引及引用。原有檔案不移動。以下保留原始遷移基準與規則。
+Repository 實際名稱暫為 platform-core；使用者更名為 shared-engines 後更新正本索引及引用。原有檔案不移動。以下保留原始遷移基準與規則。
 
 ---
 
-# Platform Core
+# Original Platform Core migration baseline
 
 Private, reusable source library. No public website, Cloudflare project, Firebase project or runtime dependency on this repository.
 
