@@ -43,3 +43,6 @@ Source: CLC-Darren/clc-dx04@bd732fb1f64b45c9faef3286914f83d9ce2bad40. This initi
 - migration/source-lock.json: provenance and exact Git blob IDs for imported files.
 
 Authentication, routing, platform publication, upload, widgets and service integrations remain in their current production repositories pending dependency review. Do not remove original files.
+
+## Complete shared source snapshot
+All 73 files under DX baseline shared/ and testing-engine/ are retained verbatim. See [source lock](migration/source-lock.json). Site-specific authentication, publication APIs, widgets, icons and endpoint dependencies remain compatibility candidates; the original production implementation remains authoritative until consumers are tested and switched. Do not expose secrets or deploy this repository. The original statements describing the initial partial extraction above are historical.

@@ -1,103 +1,372 @@
 {
   "source": "CLC-Darren/clc-dx04",
   "revision": "bd732fb1f64b45c9faef3286914f83d9ce2bad40",
-  "phase": "M2 candidate extraction; no consumers switched",
+  "phase": "Complete shared source snapshot; compatibility candidate; no production consumers switched",
   "files": [
     {
+      "path": "shared/README.md",
+      "sha": "26bf0abde547fc437d4cc872020a6e1f1607138d",
+      "classification": "dependency-review"
+    },
+    {
       "path": "shared/admin-shell/admin-shell.v1.css",
-      "sha": "3a668a75352581dc7621e83494dce24424d36f3f"
+      "sha": "3a668a75352581dc7621e83494dce24424d36f3f",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/admin-shell/admin-shell.v1.js",
-      "sha": "73955cbbcaac46c75cbdf622cdaa8e4b6481d0d7"
+      "sha": "73955cbbcaac46c75cbdf622cdaa8e4b6481d0d7",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/auth/app-auth.v1.js",
+      "sha": "1b29bb6968096904cf67a1cb6d270ee3cac650ce",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/auth/app-gate.v1.js",
+      "sha": "a5a0e2bf9184affa728cabed568c3ad306c5acf5",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/auth/assign-editors.v1.js",
+      "sha": "40b81ee6b21b2ed30531d7bfd9ab388a761e9441",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/auth/invite.v1.js",
+      "sha": "081e667d11689e55c126b7f50612aca5f5f822c7",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/auth/join-requests.v1.js",
+      "sha": "beda0e618a3d0d01059b30c1cc9cb2c66e947f5e",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/auth/roles.v1.js",
+      "sha": "56b5da03fc04f5b6294dfb1c77222b29092567ef",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/auth/split-store.v1.js",
+      "sha": "a75e3e6d2e8256f786623a5b5f52463450e8a06f",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/auth/vault.v1.js",
+      "sha": "1c65a1b85e31da8920d8496369d52c2e3a7cde2c",
+      "classification": "legacy-site-adapter-review"
     },
     {
       "path": "shared/desktop/app-cabinet.v1.js",
-      "sha": "856fbc483ccd24ba97145d8a0e24ec262d6ffb55"
+      "sha": "856fbc483ccd24ba97145d8a0e24ec262d6ffb55",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/app-entries.v1.js",
-      "sha": "27084ed296b7ec0d8df68f0cb071d8ab24c96c21"
+      "sha": "27084ed296b7ec0d8df68f0cb071d8ab24c96c21",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/dashboard-todos.v1.css",
-      "sha": "40dd883571c7f760ce891d399344bd0b1d4596be"
+      "sha": "40dd883571c7f760ce891d399344bd0b1d4596be",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/dashboard-todos.v1.js",
-      "sha": "979cad31500281c89af6b9df3a74f8e31e17477f"
+      "sha": "979cad31500281c89af6b9df3a74f8e31e17477f",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/dashboard-widgets.v1.css",
-      "sha": "9c335d02ceeffbdf2ac8d4b8c4037996a5731cdc"
+      "sha": "9c335d02ceeffbdf2ac8d4b8c4037996a5731cdc",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/dashboard-widgets.v1.js",
-      "sha": "f48db0c2f36280113f83dbbdbefe87617b7eb9fe"
+      "sha": "f48db0c2f36280113f83dbbdbefe87617b7eb9fe",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/desk-cards.v1.css",
-      "sha": "b9246a184ca48661a1ae021e3174b05dda0c5f9e"
+      "sha": "b9246a184ca48661a1ae021e3174b05dda0c5f9e",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/desk-cards.v1.js",
-      "sha": "a35d83cd75f48cb05ac3c9bf4370c9031dfc465b"
+      "sha": "a35d83cd75f48cb05ac3c9bf4370c9031dfc465b",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/desktop-tokens.v1.css",
-      "sha": "72ab8970d0ab6885c9e62534e71087798eed5a64"
+      "sha": "72ab8970d0ab6885c9e62534e71087798eed5a64",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/desktop.v1.css",
-      "sha": "ec063902918afc35bf9ff3490117aa063e34f9e5"
+      "sha": "ec063902918afc35bf9ff3490117aa063e34f9e5",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/desktop.v1.js",
-      "sha": "145d85ab78018ffe839c7185a12ed55fefffecc5"
+      "sha": "145d85ab78018ffe839c7185a12ed55fefffecc5",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/selftest.js",
-      "sha": "2c892beab6929c432e2d1d3f6cffbb7bb5e49a6c"
+      "sha": "2c892beab6929c432e2d1d3f6cffbb7bb5e49a6c",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/test/layout-per-width.test.js",
-      "sha": "8acf327ab92a7f028cc5907ab0365a5b535a5c30"
+      "sha": "8acf327ab92a7f028cc5907ab0365a5b535a5c30",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/desktop/test/visual-regression.test.js",
-      "sha": "886891525948ffd8de5f9ad8b7b7e3f48cc1d81d"
+      "sha": "886891525948ffd8de5f9ad8b7b7e3f48cc1d81d",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/dialog/dialog-keyboard.v1.js",
-      "sha": "926044d7e62c011aee5d9cf18ead58cce0a4f199"
+      "sha": "926044d7e62c011aee5d9cf18ead58cce0a4f199",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/header/menu-dismiss.v1.js",
+      "sha": "11a08365b2b531dd2516a8c836dee23d7f82ee44",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/header/site-header.v1.js",
+      "sha": "6005aaef81c090528efa1f3da577059695963386",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/home/clc-slot-grid.v1.js",
+      "sha": "7ad6a2060058c84c19c449f682e228ba9188fa78",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/home/home-appearance.v1.js",
+      "sha": "45924e16757627cf39695b44e04887bd913cf398",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/home/home-apps.v1.js",
+      "sha": "a52c342a20ad648391f89f568dca46192c0f5569",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/car.svg",
+      "sha": "acc02421918c861a0ec7dd3b18c6b93f354ddee8",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/contacts.svg",
+      "sha": "bc9ab008f7a1741ef1ec65c0a80d79d9ea9b4b9b",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/groups.svg",
+      "sha": "a1993af16f4aaff54e3e52ef94060e703b8d25c7",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/headcount.svg",
+      "sha": "febd8177cef90a8e50073856414a9e37bb3407f9",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/hymns.svg",
+      "sha": "9893edf90cfcebb7b8a24b1583f090188e2b8cf5",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/newcomers.svg",
+      "sha": "7ba333eec5a5f993aa96bd5a60060b2d865997b9",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/safety.svg",
+      "sha": "94657d8fd14b0a85adddf89827dfaed1f662409e",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/saturday.svg",
+      "sha": "687d4a1c2c2ed1519b736c1630ba7cff80842c20",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/icons/serve.svg",
+      "sha": "0feb407de951539d797cc6f2f9dc0ed2f5551807",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/platform/README.md",
+      "sha": "f2acec5abcff9db7730e7cefb59564e05b83cf92",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/platform/app-registry.v1.js",
+      "sha": "1484b1c3d6aa9fafc7684b7ce13996c710198454",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/platform/firebase-access.v1.cjs",
+      "sha": "18cb4926fe5e6cecd82eabb1d0c82bcaf0599566",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/platform/platform-api.v1.cjs",
+      "sha": "f9f270031875615e02c03ee1afe7256cb84788d2",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/platform/platform-ui.v1.js",
+      "sha": "d42b10d1d36487b1138ec44436a9de8dde798da1",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/platform/platform-worker.v1.mjs",
+      "sha": "4fe36fedbf8981baba4dc8cfab3ac48e8085e6fe",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/platform/publication-store.v1.cjs",
+      "sha": "4d2635e442d9d0a8c85e4345cd6e383bfa5fdf17",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/platform/publications.schema.sql",
+      "sha": "714150d900acc0019ea3e2ceba6a49d61e45e191",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/platform/publish-service.v1.cjs",
+      "sha": "b0e5abb61753b27a56abe07e8a8452ca9fcdfb9f",
+      "classification": "legacy-site-adapter-review"
     },
     {
       "path": "shared/search/fuzzy-search.v1.js",
-      "sha": "80b8850cac52ba885d3c79ffbeeb95830e015a73"
+      "sha": "80b8850cac52ba885d3c79ffbeeb95830e015a73",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/search/voice-input.v1.js",
-      "sha": "37b6bb42abd07e5b941fe14eb36de720982da6e9"
+      "sha": "37b6bb42abd07e5b941fe14eb36de720982da6e9",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/toolbar/toolbar.v1.css",
-      "sha": "9eea8dd419b77fb28301e12752d9e347f5861392"
+      "sha": "9eea8dd419b77fb28301e12752d9e347f5861392",
+      "classification": "dependency-review"
     },
     {
       "path": "shared/toolbar/toolbar.v1.js",
-      "sha": "9f3cca0dc3ac1ede2fe798f4b16e9f0d2d633984"
+      "sha": "9f3cca0dc3ac1ede2fe798f4b16e9f0d2d633984",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/upload/clc-icon-upload.v1.js",
+      "sha": "6f3ee1c1e24611a7e48f5258bfeacd6f76addd7c",
+      "classification": "dependency-review"
+    },
+    {
+      "path": "shared/widgets/assist/assist-bubble.v1.js",
+      "sha": "ccccc42a214896e6d77148d4fba74977b3950593",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/assist/pinky-l.webp",
+      "sha": "ab84dfe7727e5d4b8d3d7357a8499cb906c47d46",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/assist/test.html",
+      "sha": "6889b4ee1e0afe1567b7df787b7b85142fd6113f",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/dump/brain-dump.v1.css",
+      "sha": "2937843a0faee0c788cd509707b65a3090bbd967",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/dump/brain-dump.v1.js",
+      "sha": "ca852ec346c6d9116bfbde09f4fd2d15c4a9675a",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/dump/test.html",
+      "sha": "1e244210b41cd4a075604214e9b85f60a18c8269",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/music/music-dock.v1.js",
+      "sha": "60df85ec187ddeec4cdbfc1eb7db17e596cf04af",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/music/music-lists.v1.js",
+      "sha": "389ad2bdf5eb595104d427e00c6af30fad4f82ff",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/music/music-player.v1.css",
+      "sha": "d4a2b9fbaf0fd0096b5103880574c5942f7448b9",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/music/music-player.v1.js",
+      "sha": "6569be7103e48af1e5995290b89c29fc9a8ecb29",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/music/test.html",
+      "sha": "95b4128e8690760e01b593ea8eaab9ee53a3ba30",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/music/yt-suggest.v1.js",
+      "sha": "8a2ed9e4f9fa2aac7d5cdfa7d65a376ac6272c0c",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/quick-drop/README.md",
+      "sha": "1133613e8ecdac5acef39c99024392b517ec94e3",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/quick-drop/icon.v1.svg",
+      "sha": "12782eaaf7cfe9794c095cc8279e05046a5f3809",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/quick-drop/icon.v2.svg",
+      "sha": "2a9d28223e320599ae2e831d705ba0df0d4dea90",
+      "classification": "legacy-site-adapter-review"
+    },
+    {
+      "path": "shared/widgets/quick-drop/quick-drop.v1.js",
+      "sha": "ca3061910f02294e223d3c2a8a2e7b52cbaa722b",
+      "classification": "legacy-site-adapter-review"
     },
     {
       "path": "testing-engine/.gitignore",
-      "sha": "5e3bf91fa7fc8bcac68beabe90bea6a62df71a93"
+      "sha": "5e3bf91fa7fc8bcac68beabe90bea6a62df71a93",
+      "classification": "dependency-review"
     },
     {
       "path": "testing-engine/runner.mjs",
-      "sha": "89f6461d76e31e680fe4a89bbd22b2fe67b208af"
+      "sha": "89f6461d76e31e680fe4a89bbd22b2fe67b208af",
+      "classification": "dependency-review"
     },
     {
       "path": "testing-engine/suites.json",
-      "sha": "e95c845973b8bf8c911a692850506e272f766adc"
+      "sha": "e95c845973b8bf8c911a692850506e272f766adc",
+      "classification": "dependency-review"
     }
   ]
 }
