@@ -61,5 +61,32 @@
       "description": "通用身分、角色、登入隔離介面；現有 CLC Vault 尚未抽離，不改正式登入。"
     }
   ],
-  "source_lock": "migration/source-lock.json"
+  "source_lock": "migration/source-lock.json",
+  "modules": [
+    {
+      "id": "pinky-l-assistant",
+      "category": "engines",
+      "path": "engines/pinky-l/README.md",
+      "version": "1.0.0-candidate",
+      "status": "extracted_pending_acceptance",
+      "source": "DX04L/LinFamily@a3e3504f828dce82c626cf51f778832caf42f7a3",
+      "dependencies": [
+        "browser DOM",
+        "optional MediaRecorder/Web Speech",
+        "host request adapter",
+        "optional CLCAssist.createFace v21"
+      ],
+      "tests": "engines/pinky-l/test.cjs",
+      "consumers": [],
+      "planned": [
+        "LinFamily scripture",
+        "eBook",
+        "QT",
+        "small-group",
+        "Chinese",
+        "Math",
+        "desktop"
+      ]
+    }
+  ]
 }
