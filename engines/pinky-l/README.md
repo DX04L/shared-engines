@@ -34,3 +34,6 @@ The host request adapter injects book/chapter/subject context and authentication
 - [ ] LF preview adapter parity (fixed glossary and entire scripture unchanged; original fullscreen reading, selection, share/pull-refresh, dark mode; dynamic explain, multi-turn retry, translation, microphone, TTS, avatar).
 - [ ] Mock adapter browser tests and real-device Chrome/Brave/iOS; authenticated live API and cancel/error; no source/voice persisted by default.
 - [ ] Switch LF production after acceptance; eBook, QT, 小組教材, 國語, 數學 and desktop integrations follow one at a time. No production app changed by this extraction.
+
+## Version 1.1 onboarding
+Load `onboarding.v1.js`; call `PinkyLIntro.show({app,version,role,description,avatarUrl,onTry})`. Each app/version stores only a seen flag locally; Try and Skip dismiss that version, Later or Escape leaves it eligible next entry. No cloud sync or API requests. Try opens a local tutorial or assistant; not a silent content upload. Five persistence contract checks passed.
