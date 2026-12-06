@@ -1,7 +1,7 @@
 {
   "source": "CLC-Darren/clc-dx04",
-  "revision": "bd732fb1f64b45c9faef3286914f83d9ce2bad40",
-  "phase": "Complete shared source snapshot; compatibility candidate; no production consumers switched",
+  "revision": "b1fc8552eb44b2ac05fd61b9d0f88985b5115dc6",
+  "phase": "Refreshed exact DX shared baseline; existing independently maintained engines excluded from snapshot overwrite",
   "files": [
     {
       "path": "shared/README.md",
@@ -275,7 +275,7 @@
     },
     {
       "path": "shared/widgets/assist/assist-bubble.v1.js",
-      "sha": "ccccc42a214896e6d77148d4fba74977b3950593",
+      "sha": "2ef0779fb6850be63624d77bf2b1d380b3518e81",
       "classification": "legacy-site-adapter-review"
     },
     {
