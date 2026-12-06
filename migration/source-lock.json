@@ -1,6 +1,6 @@
 {
   "source": "CLC-Darren/clc-dx04",
-  "revision": "b1fc8552eb44b2ac05fd61b9d0f88985b5115dc6",
+  "revision": "0a67522817c339ca0d0f825a9cc8b3effb075ece",
   "phase": "Refreshed exact DX shared baseline; existing independently maintained engines excluded from snapshot overwrite",
   "files": [
     {
@@ -275,7 +275,7 @@
     },
     {
       "path": "shared/widgets/assist/assist-bubble.v1.js",
-      "sha": "2ef0779fb6850be63624d77bf2b1d380b3518e81",
+      "sha": "aa6dba1bdd7ba2ca55f0985fce4b3d258a2c252c",
       "classification": "legacy-site-adapter-review"
     },
     {
@@ -285,7 +285,7 @@
     },
     {
       "path": "shared/widgets/assist/test.html",
-      "sha": "6889b4ee1e0afe1567b7df787b7b85142fd6113f",
+      "sha": "129ad0b16284f6a9d6777389adc1adf038127d5a",
       "classification": "legacy-site-adapter-review"
     },
     {
@@ -300,7 +300,7 @@
     },
     {
       "path": "shared/widgets/dump/test.html",
-      "sha": "1e244210b41cd4a075604214e9b85f60a18c8269",
+      "sha": "1d94ba9b5303c9bace9c19b9574cb855c6d6cb60",
       "classification": "legacy-site-adapter-review"
     },
     {
@@ -368,5 +368,6 @@
       "sha": "e95c845973b8bf8c911a692850506e272f766adc",
       "classification": "dependency-review"
     }
-  ]
+  ],
+  "refreshed": "2026-12-06"
 }

@@ -46,3 +46,6 @@ Authentication, routing, platform publication, upload, widgets and service integ
 
 ## Complete shared source snapshot
 All 73 files under DX baseline shared/ and testing-engine/ are retained verbatim. See [source lock](migration/source-lock.json). Site-specific authentication, publication APIs, widgets, icons and endpoint dependencies remain compatibility candidates; the original production implementation remains authoritative until consumers are tested and switched. Do not expose secrets or deploy this repository. The original statements describing the initial partial extraction above are historical.
+
+## 同步／校驗工具（2026-12-06）
+`migration/sync-tool.mjs`：`check --source <DX clone>` 比對快照與來源鎖、列出上游漂移；`refresh --source <dir> --rev <40碼>` 只更新已登錄檔並寫回 lock；`consumer --repo <站 clone>` 檢查消費端 vendored 檔與其 `migration/shared-engines-lock.json` 一致。純本機、不連網、不讀 token。測試：`node --test migration/sync-tool.test.mjs`。
