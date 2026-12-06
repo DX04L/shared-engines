@@ -37,3 +37,6 @@ The host request adapter injects book/chapter/subject context and authentication
 
 ## Version 1.1 onboarding
 Load `onboarding.v1.js`; call `PinkyLIntro.show({app,version,role,description,avatarUrl})`. Two actions only: 下次再提醒 (later) and 我知道了 (ack). Acknowledgement stores the existing seen flag for the app/version; Later or Escape leaves it eligible next entry. Both only close the introduction; no assistant launch, navigation, network request or cloud sync. Existing acknowledged versions remain acknowledged. Five persistence contract checks passed.
+
+### 1.1.2 visual correction
+Introduction uses the original Pinky-L blank-visor artwork plus fixed neutral eyes at the desktop avatar coordinates; no animation. Theme tokens resolve from each host (surface/card/paper, text/ink, border/line, pine/brand/main/accent), with optional `--pinky-intro-*` overrides. No hard-coded confirmation color. Existing seen keys and close-only actions unchanged.
