@@ -89,6 +89,27 @@
       ],
       "onboarding": "https://github.com/DX04L/Pinky-L/blob/main/engine/onboarding.v1.js",
       "moved_to": "DX04L/Pinky-L@ef63c395b2eeac4aa21dd8d32b3c60649ff65368 engine/"
+    },
+    {
+      "id": "pwa-install",
+      "category": "components",
+      "path": "components/pwa-install/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "LF index.html lfInstallBtn + DX index.html installAppBtn（2026-12-07 整理）",
+      "dependencies": [
+        "browser DOM"
+      ],
+      "tests": "待實機驗收",
+      "consumers": [
+        "LinFamily learn-hannah"
+      ],
+      "planned": [
+        "LF",
+        "DX",
+        "YA",
+        "SR"
+      ]
     }
   ]
 }
