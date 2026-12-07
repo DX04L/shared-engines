@@ -73,7 +73,7 @@
       (reason ? '<p style="margin:0 0 8px;color:#8a5a00">' + esc(reason) + '</p>' : '') +
       '<ol style="margin:8px 0 12px;padding-left:22px">' + steps().map(function (t) { return '<li style="margin-bottom:6px">' + esc(t) + '</li>'; }).join('') + '</ol>' +
       '<p style="margin:0 0 14px;color:#666;font-size:13px">已經裝過的話，從桌面或應用程式清單開啟即可。</p>' +
-      '<button type="button" data-x style="width:100%;min-height:44px;border:0;border-radius:12px;background:#376D62;color:#fff;font:700 15px inherit;cursor:pointer">知道了</button></section>';
+      '<button type="button" data-x style="width:100%;min-height:44px;border:0;border-radius:12px;background:#376D62;color:#fff;font-weight:700;font-size:15px;font-family:inherit;cursor:pointer">知道了</button></section>';
     dlg.querySelector('[data-x]').onclick = closeHelp;
     prevFocus = document.activeElement; dlg.style.display = 'flex';
     dlg.querySelector('[data-x]').focus();
