@@ -110,6 +110,24 @@
         "YA",
         "SR"
       ]
+    },
+    {
+      "id": "ai-gateway",
+      "category": "components",
+      "path": "components/ai-gateway/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "整理自 LF learn-coach／pinky／reading-ai 的 Gemini 呼叫（2026-12-07）",
+      "dependencies": [
+        "fetch（Cloudflare Workers／Pages Functions）"
+      ],
+      "tests": "components/ai-gateway/ai-gateway.test.mjs",
+      "consumers": [
+        "LinFamily functions"
+      ],
+      "planned": [
+        "clc-dx04 _worker.js"
+      ]
     }
   ]
 }
