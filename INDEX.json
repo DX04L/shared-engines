@@ -128,6 +128,27 @@
       "planned": [
         "clc-dx04 _worker.js"
       ]
+    },
+    {
+      "id": "confirmation-dialog",
+      "category": "components",
+      "path": "components/dialog/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/hymn-system js/hymn-dialog.js/css; shared-engines@4fabcb0bc7133ec01f2c5e431e07e6f3a4841db3",
+      "dependencies": [
+        "browser DOM / HTMLDialogElement"
+      ],
+      "tests": "Quick Drop integration; real-device acceptance pending",
+      "consumers": [
+        "Quick Drop (LF/DX) v8 candidate"
+      ],
+      "planned": [
+        "LF",
+        "DX",
+        "YA",
+        "SR"
+      ]
     }
   ]
 }
