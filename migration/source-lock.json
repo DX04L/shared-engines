@@ -60,8 +60,9 @@
     },
     {
       "path": "shared/desktop/app-cabinet.v1.js",
-      "sha": "856fbc483ccd24ba97145d8a0e24ec262d6ffb55",
-      "classification": "dependency-review"
+      "sha": "6b80a610b72114fc84db8acbfc5db9a5295b740f",
+      "classification": "dependency-review",
+      "source_revision": "9dbd98dde5f0bf237228dd69ad3cf82d4b936231"
     },
     {
       "path": "shared/desktop/app-entries.v1.js",
@@ -110,8 +111,9 @@
     },
     {
       "path": "shared/desktop/desktop.v1.js",
-      "sha": "145d85ab78018ffe839c7185a12ed55fefffecc5",
-      "classification": "dependency-review"
+      "sha": "822b74c996afc7065db2f546750793588984f92d",
+      "classification": "dependency-review",
+      "source_revision": "9dbd98dde5f0bf237228dd69ad3cf82d4b936231"
     },
     {
       "path": "shared/desktop/selftest.js",
@@ -369,5 +371,14 @@
       "classification": "dependency-review"
     }
   ],
-  "refreshed": "2026-12-06"
+  "refreshed": "2026-12-06",
+  "partial_refresh": {
+    "revision": "9dbd98dde5f0bf237228dd69ad3cf82d4b936231",
+    "date": "2026-12-09",
+    "paths": [
+      "shared/desktop/desktop.v1.js",
+      "shared/desktop/app-cabinet.v1.js"
+    ],
+    "reason": "Preserve DX production desktop resize fix and app cabinet site-publishing UI; other snapshot entries retain prior revision pending dependency review."
+  }
 }
