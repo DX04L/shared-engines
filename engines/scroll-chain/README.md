@@ -11,3 +11,8 @@ Vendor identical source at immutable revision into each site; use local script U
 Local Chromium touch-event fixture verified 12 checks (DX document and LF overflow section: middle, bottom, top, crossing both directions, empty). Browser CI suite scroll-chain.test.cjs covers four roots, touch and wheel, exclusions. Real device, drag/drop, swipe navigation, refresh and deployment must still be verified; do not claim production acceptance from fixtures alone.
 ## Rollback
 Restore only index script reference to v1, leave other commits and user data untouched. Keep candidate versions independent; do not force-push or revert unrelated changes.
+
+## Consumer integration update (2026-12-09)
+- Local Chromium expanded matrix: 36/36 across four roots (middle, same-gesture crossing both directions, top, bottom, horizontal, wheel remainder, active-drag exclusion, empty). This is fixture evidence, not physical-device acceptance.
+- DX PR https://github.com/CLC-Darren/clc-dx04/pull/119, rollback base 1aedab7567a8cc6160d53198feaf4bc98e31cbb5; LF PR https://github.com/DX04L/LinFamily/pull/101, rollback base 3dceb84bff625e5da3fc1e0d4db364380e66dea2. Both pin the same engine blob and have separate site-local runtime copies.
+- DX Share URL regression CI run 48320002576 failed before tests at checkout of private DX04L/LinFamily (404), not a demonstrated scroll regression. Do not bypass or broaden permissions. Other browser checks still running when recorded; no production merge or deployment claimed.
