@@ -59,6 +59,11 @@
       "id": "auth",
       "path": "auth/README.md",
       "description": "通用身分、角色、登入隔離介面；現有 CLC Vault 尚未抽離，不改正式登入。"
+    },
+    {
+      "id": "games-engine",
+      "path": "games-engine/README.md",
+      "description": "遊戲專用引擎分類：共用核心、輸入、viewport、遊戲類型與 SuperGame。"
     }
   ],
   "source_lock": "migration/source-lock.json",
@@ -160,27 +165,95 @@
       "dependencies": [
         "Service Worker",
         "Cache Storage API",
-        "explicit public response opt-in",
-        "IndexedDB (explicit public raster pages)"
+        "explicit public response opt-in"
       ],
-      "tests": "LF actual HTTPS 48392190515: five mounted scopes, three standalone origins, public QT anonymous Firestore text read/remove, Hymn lyrics/chords/A4/PPT. Hymn real renderer/deployed A4 48325196959, PPT 48329911787, LF mounted A4/PPT 48325329814/48329997101. Logged-in device acceptance and production release pending.",
+      "tests": "6 shared unit + 2 scope integration tests, real Chromium offline navigation on all 4 consumer pilot branches (2026-12-09); production preview/device acceptance pending",
       "consumers": [
-        "LF integration",
-        "DX integration",
-        "SR integration",
-        "YA integration",
-        "Hymn System pilot",
-        "LF Daily QT public reading pilot"
+        "LF pilot",
+        "DX pilot",
+        "SR pilot",
+        "YA pilot"
       ],
       "planned": [
         "LF",
         "DX",
         "SR",
-        "YA",
-        "Hymn System",
-        "other Apps by policy"
+        "YA"
       ],
-      "revision": "bb3c5f17f2acbf3ea80d09046e8c47973ccc8fa9"
+      "revision": "d6d0873deb63c9e707e1f7537657225d4c19adcf"
+    },
+    {
+      "id": "scroll-chain",
+      "category": "engines",
+      "path": "engines/scroll-chain/README.md",
+      "version": "2.0.0-candidate",
+      "status": "candidate",
+      "source": "CLC-Darren/clc-dx04@72836d0255ec34f46e298b6921ac398233458d52",
+      "revision": "eac00218bfd18195b14701550affd2c1084c7fb5",
+      "dependencies": [
+        "browser DOM"
+      ],
+      "tests": "Local Chromium 36/36; DX and LF GitHub browser CI 48/48 each; existing layout/visual checks pass; DX unrelated private checkout 404; preview/device acceptance pending",
+      "consumers": [
+        "DX PR #119 candidate",
+        "LF PR #101 candidate"
+      ],
+      "planned": [
+        "LF",
+        "DX"
+      ]
+    },
+    {
+      "id": "arcade-engine",
+      "category": "engines",
+      "path": "engines/arcade/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/LinFamily@161f3343578d69b81cd0d6b793551760c944b1b0",
+      "dependencies": [
+        "browser DOM / Canvas / Fullscreen API",
+        "optional host cloud adapter / Firebase SDK"
+      ],
+      "tests": "Shared engine CI passed; LF pinned-vendor push and PR CI passed; real device and live cloud pending",
+      "consumers": [
+        "LF Pac-Man pilot PR #103",
+        "LF Brick Breaker pilot PR #103"
+      ],
+      "planned": [
+        "LF Pac-Man",
+        "LF Brick Breaker"
+      ],
+      "revision": "a6863b69bbed18afc61bcdd373c58e46f6eda4b1",
+      "extensions": [
+        {
+          "id": "supergame",
+          "version": "1.0.0-candidate",
+          "path": "engines/arcade/supergame.v1.js",
+          "revision": "56252f0baeb3d571ceeb89938053b8ac991c8948",
+          "status": "candidate",
+          "tests": "7 shared engine CI tests passed; maze connectivity separately checked across 1066 dimensions",
+          "consumers": [
+            "LF Pac-Man pilot",
+            "LF Donkey Kong pilot",
+            "LF Pinky Jump pilot"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "games-engine-v1",
+      "category": "games-engine",
+      "path": "games-engine/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "LF Arcade and SuperGame design",
+      "dependencies": [
+        "Canvas"
+      ],
+      "tests": "Pending integration",
+      "consumers": [
+        "LF Retro Arcade"
+      ]
     }
   ]
 }
