@@ -162,14 +162,20 @@
         "Cache Storage API",
         "explicit public response opt-in"
       ],
-      "tests": "engines/offline/public-reading.test.cjs (5/5 local unit tests; browser/preview pending)",
-      "consumers": [],
+      "tests": "6 shared unit + 2 scope integration tests, real Chromium offline navigation on all 4 consumer pilot branches (2026-12-09); production preview/device acceptance pending",
+      "consumers": [
+        "LF pilot",
+        "DX pilot",
+        "SR pilot",
+        "YA pilot"
+      ],
       "planned": [
         "LF",
         "DX",
         "SR",
         "YA"
-      ]
+      ],
+      "revision": "d6d0873deb63c9e707e1f7537657225d4c19adcf"
     }
   ]
 }
