@@ -188,7 +188,7 @@
       "dependencies": [
         "browser DOM"
       ],
-      "tests": "Local Chromium 36/36 across four roots; consumer CI and device acceptance pending; DX Share URL checkout 404",
+      "tests": "Local Chromium 36/36; DX and LF GitHub browser CI 48/48 each; existing layout/visual checks pass; DX unrelated private checkout 404; preview/device acceptance pending",
       "consumers": [
         "DX PR #119 candidate",
         "LF PR #101 candidate"
