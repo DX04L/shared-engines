@@ -59,6 +59,11 @@
       "id": "auth",
       "path": "auth/README.md",
       "description": "通用身分、角色、登入隔離介面；現有 CLC Vault 尚未抽離，不改正式登入。"
+    },
+    {
+      "id": "games-engine",
+      "path": "games-engine/README.md",
+      "description": "遊戲專用引擎分類：共用核心、輸入、viewport、遊戲類型與 SuperGame。"
     }
   ],
   "source_lock": "migration/source-lock.json",
@@ -233,6 +238,21 @@
             "LF Pinky Jump pilot"
           ]
         }
+      ]
+    },
+    {
+      "id": "games-engine-v1",
+      "category": "games-engine",
+      "path": "games-engine/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "LF Arcade and SuperGame design",
+      "dependencies": [
+        "Canvas"
+      ],
+      "tests": "Pending integration",
+      "consumers": [
+        "LF Retro Arcade"
       ]
     }
   ]

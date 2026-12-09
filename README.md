@@ -6,6 +6,7 @@
 先讀 [分類索引](INDEX.json)，確認適合的分類、版本、依賴、來源、測試與適用範圍；優先重用，無適合元件才新增。新增資源前搜尋重複項目，放入最合適分類，補 README / INDEX、穩定 ID、用途、介面、版本、依賴、來源及驗收狀態。跨類別以連結避免重複正本。分類不明先標記待分類，不任意搬動現有路徑。使用前確認相容性及授權；不得將候選視為正式版。遵守 [Core AI](https://github.com/DX04L/core-AI) 明確啟用邊界及開發規則。現有站台不得受破壞。
 
 ## 分類
+- [games-engine](games-engine/README.md)：遊戲引擎、模式與控制器集中分類。
 - [platform](platform/README.md)：網站平台引擎、Header、桌面、導航、App 櫃；現有實作暫保留 shared/desktop 與原站。
 - [components](components/README.md)：通用 UI 元件、對話框、工具列、搜尋、上傳；現有 shared/dialog、shared/toolbar、shared/search、shared/admin-shell。
 - [configs](configs/README.md)：跨專案可覆寫的預設參數、設計 tokens、尺寸、RWD 斷點、功能開關；不存秘密或個人設定。
