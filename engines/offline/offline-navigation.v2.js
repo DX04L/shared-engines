@@ -6,7 +6,12 @@ function installOfflineNavigation(config) {
   const cacheName = prefix + config.version;
   const assets = new Map((config.assets || []).map(path => [urlFor(path), path]));
 
-  const reading = createOfflineReading(config.publicReading || [], base, cacheName);
+  const publicReading = config.publicReading || [];
+  for (const item of publicReading) {
+    const section = new URL(item.path, base).pathname.slice(base.pathname.length).split('/')[0];
+    if ((config.exclude || []).includes(section)) throw new Error('Offline entry crosses excluded section');
+  }
+  const reading = createOfflineReading(publicReading, base, cacheName);
 
   self.addEventListener('install', event => {
     event.waitUntil((async () => {
