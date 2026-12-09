@@ -26,3 +26,6 @@ Load public-reading.v1.js then offline-navigation.v2.js within existing SW; pres
 
 ## Offline library (candidate)
 The generic fallback lists only fresh, explicitly approved public HTML cached in the current Service Worker scope. It does not display arbitrary cache keys, tokens, or private documents. Labels are configuration; escaped before HTML rendering. Existing LF offline desktop remains unchanged. Public cache cleanup in the pilot guide removes only entries marked X-CLC-Offline-Public, not auth scripts or other apps' caches. Browser and deployment acceptance remain required.
+
+## Explicit text snapshots and launcher policy (integration candidate)
+`text-snapshots.v1.js` is a small shared browser storage adapter for explicitly selected public text only (scope/collection isolated, 7 days, 40 entries, 800 KB, no auth/extra fields). Never use for private data. An app must verify public access without credentials before storing and offer deletion; no automatic bulk download. Offline cannot observe revocation. `offline-desktop-policy.v1.js` is the existing LF UID/24h launcher-metadata policy extracted verbatim; not a general private document cache. Real HTTPS four-scope offline and native site verification passed in LF CI 48261359409 before this revision. New text adapter and integration require their own tests.
