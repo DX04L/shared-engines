@@ -149,6 +149,27 @@
         "YA",
         "SR"
       ]
+    },
+    {
+      "id": "offline-engine",
+      "category": "engines",
+      "path": "engines/offline/README.md",
+      "version": "2.0.0-candidate",
+      "status": "candidate",
+      "source": "LF/DX offline-navigation.v1.js identical blob 76c4df617f0bf44a05d3099359312c54ef5e6588",
+      "dependencies": [
+        "Service Worker",
+        "Cache Storage API",
+        "explicit public response opt-in"
+      ],
+      "tests": "engines/offline/public-reading.test.cjs (5/5 local unit tests; browser/preview pending)",
+      "consumers": [],
+      "planned": [
+        "LF",
+        "DX",
+        "SR",
+        "YA"
+      ]
     }
   ]
 }
