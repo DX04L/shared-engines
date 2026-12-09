@@ -188,8 +188,11 @@
       "dependencies": [
         "browser DOM"
       ],
-      "tests": "engines/scroll-chain/scroll-chain.test.cjs; local Chromium 12/12; consumer CI/device pending",
-      "consumers": [],
+      "tests": "Local Chromium 36/36 across four roots; consumer CI and device acceptance pending; DX Share URL checkout 404",
+      "consumers": [
+        "DX PR #119 candidate",
+        "LF PR #101 candidate"
+      ],
       "planned": [
         "LF",
         "DX"
