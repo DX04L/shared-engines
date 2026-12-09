@@ -197,6 +197,24 @@
         "LF",
         "DX"
       ]
+    },
+    {
+      "id": "arcade-engine",
+      "category": "engines",
+      "path": "engines/arcade/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/LinFamily@161f3343578d69b81cd0d6b793551760c944b1b0",
+      "dependencies": [
+        "browser DOM / Canvas / Fullscreen API",
+        "optional host cloud adapter / Firebase SDK"
+      ],
+      "tests": "engines/arcade/arcade.test.cjs",
+      "consumers": [],
+      "planned": [
+        "LF Pac-Man",
+        "LF Brick Breaker"
+      ]
     }
   ]
 }
