@@ -2,20 +2,20 @@
 (function(R){'use strict';
 function mount({game,mode='original',cloudAdapter=null,storagePrefix='lf-retro-',onExit=()=>{},onMode=()=>{}}){
 const $=id=>document.getElementById(id),stage=$('stage'),canvas=$('game'),ctx=canvas.getContext('2d'),engine=GamesEngine.registry[game.engine];
-let state,phase='ready',input,board,frame=0,acc=0,last=0,world,prevHUD='',pausedByBlur=false;
+let state,phase='ready',input,board,frame=0,acc=0,last=0,world,prevHUD='',best=0,bestKey='';
 const original=mode==='original';document.body.dataset.mode=mode;document.body.dataset.engine=game.engine;document.body.dataset.game=game.id;
-$('game-title').textContent=game.name;$('game-subtitle').textContent=game.zh;$('mode-label').textContent=original?'ORIGINAL':'HIGH RES / SUPERGAME';$('hint').textContent=game.hint;$('mode-switch').textContent=original?'High Res':'Original';
+$('game-title').textContent=game.name;$('game-subtitle').textContent=game.zh;$('mode-label').textContent=original?'ORIGINAL':'HIGH RES / SUPERGAME';$('hint').textContent=game.hint+(engine.actions.includes('action')?' · '+(engine.actionLabel||'動作')+'：'+(original?'A':'空白鍵／觸控'):'');$('mode-switch').textContent=original?'High Res':'Original';
 document.title=game.name+' · Retro Arcade';
 const labels={left:'←',right:'→',up:'↑',down:'↓',action:engine.actionLabel||'A',alt:'B'};if(engine.upLabel)labels.up=engine.upLabel;if(engine.downLabel)labels.down=engine.downLabel;
-for(const b of document.querySelectorAll('[data-action]')){const a=b.dataset.action;b.hidden=!engine.actions.includes(a);b.textContent=labels[a];b.setAttribute('aria-label',labels[a]);}
+for(const b of document.querySelectorAll('[data-action]')){const a=b.dataset.action;b.hidden=!engine.actions.includes(a);b.textContent=original&&a==='action'?'A':original&&a==='alt'?'B':labels[a];b.setAttribute('aria-label',labels[a]);b.title=labels[a];}
 if(game.id==='qbert'){for(const [a,l] of Object.entries({left:'↖',right:'↘',up:'↗',down:'↙'}))document.querySelector('[data-action="'+a+'"]').textContent=l}
 function size(){return {w:Math.max(1,stage.clientWidth),h:Math.max(1,stage.clientHeight)}}
 function currentWorld(){let s=size();return GameViewport.world(game,mode,s.w,s.h)}
-world=currentWorld();
+world=currentWorld();bestKey=storagePrefix+game.id+'-'+mode+(original?'':'-'+world.w+'x'+world.h)+'-best-v1';try{best=Math.max(0,Number(localStorage.getItem(bestKey))||0)}catch{}
 function reset(){state=engine.create(game.id,world.w,world.h,(Date.now()>>>0)||1);prevHUD='';hud();draw()}
 function fit(w,h,dpr){if(!world)return;const r=GameViewport.resolution(mode,w,h,dpr,world);canvas.style.width=r.cw+'px';canvas.style.height=r.ch+'px';canvas.width=r.pw;canvas.height=r.ph;ctx.imageSmoothingEnabled=!original;draw()}
 function draw(){if(!state)return;ctx.setTransform(canvas.width/world.w,0,0,canvas.height/world.h,0,0);engine.draw(ctx,state)}
-function hud(){if(!state)return;const k=[state.score,state.level,state.lives].join(':');if(k===prevHUD)return;prevHUD=k;$('score').textContent=String(Math.floor(state.score||0)).padStart(6,'0');$('level').textContent=state.level||1;$('lives').textContent=state.lives??1}
+function hud(){if(!state)return;const k=[state.score,state.level,state.lives].join(':');if(k===prevHUD)return;prevHUD=k;$('score').textContent=String(Math.floor(state.score||0)).padStart(6,'0');$('level').textContent=state.level||1;$('lives').textContent=state.lives??1;if(state.score>best){best=Math.floor(state.score);try{localStorage.setItem(bestKey,String(best))}catch{}}$('best').textContent=String(best).padStart(6,'0')}
 function overlay(title,detail,button){$('overlay-title').textContent=title;$('overlay-detail').textContent=detail;$('start').textContent=button;$('overlay').hidden=false;$('mode-switch').disabled=phase==='playing'||phase==='paused'}
 function setPhase(next){phase=next;document.body.dataset.phase=next;$('pause').textContent=next==='paused'?'▶':'Ⅱ';$('pause').setAttribute('aria-label',next==='paused'?'繼續':'暫停');$('pause').disabled=next==='ready'||next==='over';$('mode-switch').disabled=next==='playing'||next==='paused';input?.clear();if(next==='playing'){$('overlay').hidden=true;document.activeElement?.blur?.();last=performance.now();acc=0}}
 function pause(){if(phase!=='playing')return;setPhase('paused');overlay('PAUSED','遊戲進度已保留','繼續')}
