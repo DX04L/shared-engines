@@ -13,3 +13,5 @@
 - `scoreboard.v1.js`、`firebase-adapter.v1.js`、`supergame.v1.js` 由原 `engines/arcade` 固定版帶入專區；舊路徑為相容快照，未刪除。新增原版玩法參考：Space Invaders 堡壘／飛碟、Galaga 捕獲與雙機、Frogger 五個終點、Mario POW、BurgerTime 食材下落、Pole Position 彎道與計時。皆是簡化的 clean-room 重製，不是完整原廠關卡。
 
 - `runtime.v1.js` 與 `arcade-ui.v1.css`：共用完整遊戲生命週期、暫停、恢復、Game Over、Classic/High Res、掌機 D-pad、RWD 控制器及排行榜。`engine.test.cjs`：14 款 × 2 模式 × 3 尺寸模擬；與實機及原作 fidelity 分開驗收。
+
+- 原作差異補強：`pacman.v1.js` 經典 28×31 迷宮、240 豆／4 大力丸、鬼屋、穿越通道、追逐／散開／水果；`mario.v1.js` 原版式無梯子單屏平台、管道、從下撞翻敵人、POW，避免共用平台邏輯造成錯誤玩法；大金剛補錘子，射擊類固定原版編隊，BurgerTime 改為爬梯與胡椒。
