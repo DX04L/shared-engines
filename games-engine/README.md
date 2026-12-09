@@ -6,3 +6,6 @@
 - catalog.v1.js：14 款遊戲資料。皆為自行製作的街機風格改編，非原廠 ROM 或完整原版複刻；複雜原版機制後續可迭代。
 契約：registry[engine].create(id,w,h,seed), step(state,dt,input), draw(ctx,state)，input 有 held actions、pressed（單次觸發）、target（可選）。引擎不管理 DOM、生命週期或儲存；宿主負責。
 測試與實機驗收分開。既有遊戲及資料不覆蓋。
+
+- `kong.v1.js`：獨立還原 1981 大金剛首個木桶關卡，紅色斜鋼架、梯子、滾桶、頂端救援、像素角色；SuperGame 擴充樓層。`input.v1.js`：共用鍵盤、虛擬實體按鍵、多點觸控及 SuperGame 直接手勢。
+- Original 應優先對照原版關卡、視覺比例和獨特機制，不以同類型遊戲取代；未完成的原版機制須列明，不稱原版 ROM。
