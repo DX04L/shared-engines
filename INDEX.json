@@ -160,9 +160,10 @@
       "dependencies": [
         "Service Worker",
         "Cache Storage API",
-        "explicit public response opt-in"
+        "explicit public response opt-in",
+        "IndexedDB (explicit public raster pages)"
       ],
-      "tests": "Actual deployed HTTPS mounted and standalone physical network cut: LF 48263996363 (four scopes + YA public hymn text), standalone Hymn System 48314476783 (build, existing unit, credentialless public snapshot, canary rejection). Mounted independent Hymn retest and logged-in device acceptance pending.",
+      "tests": "Five mounted scopes and native HTTPS offline acceptance LF 48323302736; standalone Hymn public chart read and deletion 48323172179; actual A4 renderer fixture and source-hash refusal, existing export regressions 48324940587; deployed A4 raster viewer tests pending. Production/device acceptance still pending.",
       "consumers": [
         "LF integration",
         "DX integration",
@@ -178,7 +179,7 @@
         "Hymn System",
         "other Apps by policy"
       ],
-      "revision": "931cc2263545b03ba58cb12ce11022d59bf92f24"
+      "revision": "bb3c5f17f2acbf3ea80d09046e8c47973ccc8fa9"
     }
   ]
 }
