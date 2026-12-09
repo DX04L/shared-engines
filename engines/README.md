@@ -7,3 +7,5 @@
 - Pinky-L Assistant v1：已搬到專屬 repo [DX04L/Pinky-L](https://github.com/DX04L/Pinky-L)（`engine/`）。
 
 - [Offline Engine](offline/README.md) v2 candidate：LF/DX 原始導覽抽離與公開閱讀白名單；Node 5/5，未接正式站。
+
+- [Scroll Chaining Engine](scroll-chain/README.md) v2 candidate：LF/DX 垂直捲動接力、手機手勢及回歸測試。
