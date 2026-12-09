@@ -246,11 +246,13 @@
       "path": "games-engine/README.md",
       "version": "1.0.0-candidate",
       "status": "candidate",
-      "source": "LF Arcade and SuperGame design",
+      "source": "Clean-room arcade recreation; existing arcade viewport and score adapters preserved",
       "dependencies": [
-        "Canvas"
+        "Canvas",
+        "browser DOM (host only)",
+        "optional cloud adapter"
       ],
-      "tests": "Pending integration",
+      "tests": "14 games x 2 modes basic simulation passed; 3-size regression included; real-device pending",
       "consumers": [
         "LF Retro Arcade"
       ]
