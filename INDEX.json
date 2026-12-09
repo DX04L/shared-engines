@@ -162,20 +162,23 @@
         "Cache Storage API",
         "explicit public response opt-in"
       ],
-      "tests": "6 shared unit + 2 scope integration tests, real Chromium offline navigation on all 4 consumer pilot branches (2026-12-09); production preview/device acceptance pending",
+      "tests": "Actual deployed HTTPS mounted and standalone physical network cut: LF 48263996363 (four scopes + YA public hymn text), standalone Hymn System 48314476783 (build, existing unit, credentialless public snapshot, canary rejection). Mounted independent Hymn retest and logged-in device acceptance pending.",
       "consumers": [
-        "LF pilot",
-        "DX pilot",
-        "SR pilot",
-        "YA pilot"
+        "LF integration",
+        "DX integration",
+        "SR integration",
+        "YA integration",
+        "Hymn System pilot"
       ],
       "planned": [
         "LF",
         "DX",
         "SR",
-        "YA"
+        "YA",
+        "Hymn System",
+        "other Apps by policy"
       ],
-      "revision": "d6d0873deb63c9e707e1f7537657225d4c19adcf"
+      "revision": "931cc2263545b03ba58cb12ce11022d59bf92f24"
     }
   ]
 }

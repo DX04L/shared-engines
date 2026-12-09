@@ -2,6 +2,7 @@
 function createOfflineReading(config, base, cacheName) {
   const entries = new Map();
   const labels = new Map();
+  const maxBytes = 4 * 1024 * 1024; // bound individual explicitly public copies
   const maxAge = 7 * 24 * 60 * 60 * 1000;
   for (const item of config || []) {
     const url = new URL(item.path, base);
@@ -48,7 +49,23 @@ function createOfflineReading(config, base, cacheName) {
           headers.delete('content-length');
           headers.delete('content-encoding');
           headers.set('x-clc-cached-at', String(Date.now()));
-          await cache.put(request.url, new Response(copy.body, {status:200, headers}));
+          const length = Number(copy.headers.get('content-length'));
+          const type = headers.get('content-type') || '';
+          if (length > maxBytes || (kind === 'page' && !/^text\/html\b/i.test(type))) {
+            await cache.delete(request.url); if (copy.body) void copy.body.cancel(); return online;
+          }
+          const reader = copy.body?.getReader();
+          const chunks = []; let size = 0;
+          if (reader) {
+            while (true) {
+              const part = await reader.read();
+              if (part.done) break;
+              size += part.value.byteLength;
+              if (size > maxBytes) { void reader.cancel(); await cache.delete(request.url); return online; }
+              chunks.push(part.value);
+            }
+          }
+          await cache.put(request.url, new Response(new Blob(chunks), {status:200, headers}));
         } else {
           // A 403, 404, or changed policy invalidates the prior copy.
           await cache.delete(request.url);

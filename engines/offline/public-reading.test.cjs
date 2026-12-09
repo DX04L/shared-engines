@@ -54,3 +54,5 @@ test('offline library lists only approved, fresh, HTML pages, and expires stale 
   stored.set(path,page(200,{'x-clc-cached-at':String(Date.now()-8*86400000)}));
   assert.deepEqual(await reader.availablePages(),[]);assert(!stored.has(path));
 });
+
+test('wrong MIME and oversized public copies do not persist',async()=>{const {reader,stored}=setup();global.fetch=async()=>page();await reader.handle(req());assert(stored.has(path));global.fetch=async()=>page(200,{'content-type':'application/json'});await reader.handle(req());assert(!stored.has(path));global.fetch=async()=>page(200,{'content-length':String(5*1024*1024)});await reader.handle(req());assert(!stored.has(path));});
