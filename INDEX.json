@@ -218,7 +218,22 @@
         "LF Pac-Man",
         "LF Brick Breaker"
       ],
-      "revision": "a6863b69bbed18afc61bcdd373c58e46f6eda4b1"
+      "revision": "a6863b69bbed18afc61bcdd373c58e46f6eda4b1",
+      "extensions": [
+        {
+          "id": "supergame",
+          "version": "1.0.0-candidate",
+          "path": "engines/arcade/supergame.v1.js",
+          "revision": "56252f0baeb3d571ceeb89938053b8ac991c8948",
+          "status": "candidate",
+          "tests": "7 shared engine CI tests passed; maze connectivity separately checked across 1066 dimensions",
+          "consumers": [
+            "LF Pac-Man pilot",
+            "LF Donkey Kong pilot",
+            "LF Pinky Jump pilot"
+          ]
+        }
+      ]
     }
   ]
 }
