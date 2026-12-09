@@ -9,3 +9,5 @@
 
 - `kong.v1.js`：獨立還原 1981 大金剛首個木桶關卡，紅色斜鋼架、梯子、滾桶、頂端救援、像素角色；SuperGame 擴充樓層。`input.v1.js`：共用鍵盤、虛擬實體按鍵、多點觸控及 SuperGame 直接手勢。
 - Original 應優先對照原版關卡、視覺比例和獨特機制，不以同類型遊戲取代；未完成的原版機制須列明，不稱原版 ROM。
+
+- `scoreboard.v1.js`、`firebase-adapter.v1.js`、`supergame.v1.js` 由原 `engines/arcade` 固定版帶入專區；舊路徑為相容快照，未刪除。新增原版玩法參考：Space Invaders 堡壘／飛碟、Galaga 捕獲與雙機、Frogger 五個終點、Mario POW、BurgerTime 食材下落、Pole Position 彎道與計時。皆是簡化的 clean-room 重製，不是完整原廠關卡。
