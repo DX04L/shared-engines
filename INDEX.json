@@ -176,6 +176,24 @@
         "YA"
       ],
       "revision": "d6d0873deb63c9e707e1f7537657225d4c19adcf"
+    },
+    {
+      "id": "scroll-chain",
+      "category": "engines",
+      "path": "engines/scroll-chain/README.md",
+      "version": "2.0.0-candidate",
+      "status": "candidate",
+      "source": "CLC-Darren/clc-dx04@72836d0255ec34f46e298b6921ac398233458d52",
+      "revision": "eac00218bfd18195b14701550affd2c1084c7fb5",
+      "dependencies": [
+        "browser DOM"
+      ],
+      "tests": "engines/scroll-chain/scroll-chain.test.cjs; local Chromium 12/12; consumer CI/device pending",
+      "consumers": [],
+      "planned": [
+        "LF",
+        "DX"
+      ]
     }
   ]
 }
