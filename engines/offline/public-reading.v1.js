@@ -31,14 +31,20 @@ function createOfflineReading(config, base, cacheName) {
     let online;
     try {
       // Only explicitly public URLs enter this branch; no cookies or auth.
-      online = await fetch(request.url, {credentials:'omit', redirect:'error', cache:'no-cache'});
+      online = await fetch(request.url, {credentials:'omit', redirect:'manual', cache:'no-cache'});
     } catch (_) {}
+    if (online && (online.type === 'opaqueredirect' || online.status === 0 || online.redirected || (online.status >= 300 && online.status < 400))) {
+      try { await (await caches.open(cacheName)).delete(request.url); } catch (_) {}
+      return fetch(request); // Never use stale content for an online redirect.
+    }
     if (online && online.status < 500) {
       try {
         const cache = await caches.open(cacheName);
         if (cacheable(online)) {
           const copy = online.clone();
           const headers = new Headers(copy.headers);
+          headers.delete('content-length');
+          headers.delete('content-encoding');
           headers.set('x-clc-cached-at', String(Date.now()));
           await cache.put(request.url, new Response(copy.body, {status:200, headers}));
         } else {
