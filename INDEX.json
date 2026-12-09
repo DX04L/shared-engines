@@ -163,13 +163,14 @@
         "explicit public response opt-in",
         "IndexedDB (explicit public raster pages)"
       ],
-      "tests": "Five mounted scopes and native HTTPS offline acceptance LF 48323302736; standalone Hymn public chart read and deletion 48323172179; actual A4 renderer fixture and source-hash refusal, existing export regressions 48324940587; deployed A4 raster viewer tests pending. Production/device acceptance still pending.",
+      "tests": "LF actual HTTPS 48392190515: five mounted scopes, three standalone origins, public QT anonymous Firestore text read/remove, Hymn lyrics/chords/A4/PPT. Hymn real renderer/deployed A4 48325196959, PPT 48329911787, LF mounted A4/PPT 48325329814/48329997101. Logged-in device acceptance and production release pending.",
       "consumers": [
         "LF integration",
         "DX integration",
         "SR integration",
         "YA integration",
-        "Hymn System pilot"
+        "Hymn System pilot",
+        "LF Daily QT public reading pilot"
       ],
       "planned": [
         "LF",
