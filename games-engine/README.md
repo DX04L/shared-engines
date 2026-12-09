@@ -20,3 +20,8 @@
 - LF 第一版 14 × 2 modes × 3 viewport Chromium 與離線、部署 smoke 已通過；原作強化版本的 simulation 與 production 已通過，瀏覽器回歸依 LF Actions 實際結果。
 - 確定性路徑檢查：Pac-Man 244/244 豆／大力丸可達；Donkey Kong 無障礙走完六段梯子並救援進入第 2 關。原作相似度、真機及雲端資料仍須另驗，不把 smoke 視為完整原版。
 - LF 目前 pin: `8dd27fdfe40b667025c255a2db27de1b60c6d3a7`；source 索引後續更新不代表 consumer 自動升版。
+
+## Adaptive v2 (2026-12-10)
+UI names: Original / Adaptive only. Internal mode=super remains backward compatible for URL and score keys. World sizing uses one common scale to preserve stage aspect ratio; no independent width/height caps. Desktop keyboard-only layout, mobile touch controls, Adaptive swipe/drag/tap and opt-in device orientation. Scoreboard is overlay in both orientations. Original retains pixel style but movement is interpolated and fixed-step. Pac-Man Adaptive uses connected randomized maze corridors with loops, food, power pellets, fruits and more enemies. Other game families extend their native world structure, including platform floors, brick fields, shooting formations, roads and block grids; Q*bert Adaptive uses a connected field of isometric tiles. Existing rounds preserve state on resize; new rounds use current stage dimensions. Real sensor availability/permission and device behavior require real-device verification. No old scores removed.
+
+When orientation/fullscreen changes during a round by a material aspect ratio, pause and offer an explicit new full-area round. Continue preserves the existing round (may temporarily letterbox). Ready screen and next round regenerate immediately without a page reload or exiting fullscreen; no silent progress loss. Desktop keeps only keyboard controls; Original touch shell remains available.
