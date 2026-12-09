@@ -15,3 +15,8 @@
 - `runtime.v1.js` 與 `arcade-ui.v1.css`：共用完整遊戲生命週期、暫停、恢復、Game Over、Classic/High Res、掌機 D-pad、RWD 控制器及排行榜。`engine.test.cjs`：14 款 × 2 模式 × 3 尺寸模擬；與實機及原作 fidelity 分開驗收。
 
 - 原作差異補強：`pacman.v1.js` 經典 28×31 迷宮、240 豆／4 大力丸、鬼屋、穿越通道、追逐／散開／水果；`mario.v1.js` 原版式無梯子單屏平台、管道、從下撞翻敵人、POW，避免共用平台邏輯造成錯誤玩法；大金剛補錘子，射擊類固定原版編隊，BurgerTime 改為爬梯與胡椒。
+
+## 驗收證據
+- LF 第一版 14 × 2 modes × 3 viewport Chromium 與離線、部署 smoke 已通過；原作強化版本的 simulation 與 production 已通過，瀏覽器回歸依 LF Actions 實際結果。
+- 確定性路徑檢查：Pac-Man 244/244 豆／大力丸可達；Donkey Kong 無障礙走完六段梯子並救援進入第 2 關。原作相似度、真機及雲端資料仍須另驗，不把 smoke 視為完整原版。
+- LF 目前 pin: `8dd27fdfe40b667025c255a2db27de1b60c6d3a7`；source 索引後續更新不代表 consumer 自動升版。

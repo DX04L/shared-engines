@@ -252,9 +252,13 @@
         "browser DOM (host only)",
         "optional cloud adapter"
       ],
-      "tests": "14 games x 2 modes basic simulation passed; 3-size regression included; real-device pending",
+      "tests": "84 simulation cases, Pac-Man 244/244 pellet reachability, Kong six ladder sections and rescue progression; LF browser and production checks separate",
       "consumers": [
-        "LF Retro Arcade"
+        "LF Retro Arcade (pinned runtime 8dd27fdf)"
+      ],
+      "revision": "8dd27fdfe40b667025c255a2db27de1b60c6d3a7",
+      "compatibility": [
+        "engines/arcade/ (legacy consumer/pilot paths retained)"
       ]
     }
   ]
