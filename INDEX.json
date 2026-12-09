@@ -209,12 +209,16 @@
         "browser DOM / Canvas / Fullscreen API",
         "optional host cloud adapter / Firebase SDK"
       ],
-      "tests": "engines/arcade/arcade.test.cjs",
-      "consumers": [],
+      "tests": "Shared engine CI passed; LF pinned-vendor push and PR CI passed; real device and live cloud pending",
+      "consumers": [
+        "LF Pac-Man pilot PR #103",
+        "LF Brick Breaker pilot PR #103"
+      ],
       "planned": [
         "LF Pac-Man",
         "LF Brick Breaker"
-      ]
+      ],
+      "revision": "a6863b69bbed18afc61bcdd373c58e46f6eda4b1"
     }
   ]
 }
