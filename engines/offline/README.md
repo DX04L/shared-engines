@@ -23,3 +23,6 @@ Load public-reading.v1.js then offline-navigation.v2.js within existing SW; pres
 2. LF → DX → SR → YA, compare each active migration branch and mounted/standalone URLs. Never let parent SW claim child route. No changes to login, Firebase rules, URL routing, push.
 3. Private reading adapters only after each app classifies content and specifies trusted device, user separation, logout purge and revocation limitations. Separate offline edit/sync phase; no custom universal write queue.
 4. Actual Android Chrome/Brave PWA and iOS Safari tests. Only then promote version and switch production; preserve rollback to v1.
+
+## Offline library (candidate)
+The generic fallback lists only fresh, explicitly approved public HTML cached in the current Service Worker scope. It does not display arbitrary cache keys, tokens, or private documents. Labels are configuration; escaped before HTML rendering. Existing LF offline desktop remains unchanged. Public cache cleanup in the pilot guide removes only entries marked X-CLC-Offline-Public, not auth scripts or other apps' caches. Browser and deployment acceptance remain required.
