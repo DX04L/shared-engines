@@ -4,7 +4,7 @@ function create(id,w,h,seed){const s=base(id,w,h,seed);s.n=Math.max(4,Math.min(8
 function decks(s){let out=[{a:0,b:s.w,y:s.h-29,i:0}];for(let i=1;i<s.n;i++){let y=s.h-29-i*(s.h-98)/(s.n-1);if(i%2){out.push({a:0,b:s.w*.39,y,i});out.push({a:s.w*.61,b:s.w,y,i})}else out.push({a:s.w*.20,b:s.w*.80,y,i})}return out}
 function reset(s){s.p={x:s.w*.5,y:s.h-29,vy:0,ground:0,face:1};s.inv=1.6}
 function step(s,dt,k){if(s.event)return;s.t+=dt;s.inv=Math.max(0,s.inv-dt);s.timer-=dt;const p=s.p,ds=decks(s),dx=axis(k,'left','right'),oldY=p.y,oldX=p.x;
-if(dx)p.face=dx;p.x=wrap(p.x+dx*165*dt,s.w);if(p.ground!==null&&k.pressed?.action){p.vy=-375;p.ground=null}
+if(dx)p.face=dx;p.x=wrap(p.x+dx*165*dt,s.w);if(p.ground!==null&&k.pressed?.action){p.vy=-445;p.ground=null}
 if(p.ground!==null&&!ds.some(d=>d.i===p.ground&&p.x>=d.a&&p.x<=d.b)){p.ground=null;p.vy=0}
 if(p.ground===null){p.vy+=780*dt;p.y+=p.vy*dt;
 if(p.vy<0){const hit=ds.find(d=>d.i>0&&oldY-24>=d.y+7&&p.y-24<=d.y+7&&p.x>=d.a-8&&p.x<=d.b+8);if(hit){p.y=hit.y+31;p.vy=35;for(const e of s.enemies)if(e.ground===hit.i&&Math.abs(e.x-p.x)<64){if(e.stun>0){e.stun=0;continue}e.hp--;if(e.hp<=0){e.stun=7;s.score+=50}else e.dir*=-1}}if(s.pow>0&&Math.abs(p.x-s.w*.5)<25&&oldY-24>=s.h-80&&p.y-24<s.h-80){s.pow--;p.vy=60;for(const e of s.enemies){e.hp=0;e.stun=e.stun?0:7}}}
