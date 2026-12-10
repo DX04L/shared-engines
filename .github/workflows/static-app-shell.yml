@@ -1,0 +1,23 @@
+name: Static app shell candidate
+on:
+  push:
+    paths: ['engines/offline/static-*','.github/workflows/static-app-shell.yml']
+  pull_request:
+    paths: ['engines/offline/static-*','.github/workflows/static-app-shell.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test engines/offline/static-app-shell.test.cjs
+      - run: |
+          cp engines/offline/static-shell-package.json engines/offline/package.json
+          npm --prefix engines/offline install --no-audit --no-fund
+          node engines/offline/node_modules/playwright/cli.js install --with-deps chromium
+      - run: node --test engines/offline/static-app-shell.browser.cjs
