@@ -14,3 +14,5 @@
 
 - [OCR Engine](ocr/README.md) candidate: upstream high-quality local OCR/layout profiles; Taiwan gold-page acceptance pending.
 - [Education Engine](education/README.md) candidate: copied exam research tools; Core AI policy remains authoritative; consumers unchanged.
+
+- [Markup Engine](markup/README.md) v0.1 candidate: page-local, non-destructive annotation model and Konva / Perfect Freehand adapter; no live consumers yet.

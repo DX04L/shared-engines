@@ -303,6 +303,26 @@
       "planned": [
         "LinFamily learn-hannah"
       ]
+    },
+    {
+      "id": "markup-engine",
+      "category": "engines",
+      "path": "engines/markup/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "New adapter around Konva and Perfect Freehand; Hymn roadmap H02/H03/H06",
+      "dependencies": [
+        "konva@10.2.1",
+        "perfect-freehand@1.2.3"
+      ],
+      "tests": "engines/markup/model.test.mjs, browser.test.mjs; CI required",
+      "consumers": [],
+      "planned": [
+        "Hymn System web",
+        "Hymn Editor desktop",
+        "AI eBook Reader"
+      ],
+      "persistence": "Host owned; temporary by default"
     }
   ]
 }
