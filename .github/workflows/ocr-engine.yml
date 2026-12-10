@@ -1,0 +1,65 @@
+name: Shared OCR integration
+on:
+  push:
+    paths:
+      - 'engines/ocr/**'
+      - 'engines/education/**'
+      - '.github/workflows/ocr-engine.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'PyMuPDF==1.26.7'
+      - run: node engines/education/tools/exam_pair_candidates.cjs --test
+      - run: python -m unittest discover -s engines/ocr -p test_integration.py -v
+  actual-model-smoke:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Run actual OCR smoke')
+    needs: contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          python -m pip install paddlepaddle==3.2.1 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
+          python -m pip install -r engines/ocr/requirements.txt
+      - name: Real upstream inference on synthetic pages only
+        run: |
+          python - <<'PY'
+          import fitz, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          for name, text in [('paper','Question 1: 12 + 34 = ?'),('answer','Answer 1: 46')]:
+              with fitz.open() as d:
+                  p=d.new_page()
+                  p.insert_text((60,90),text,fontsize=24)
+                  d.save(root/(name+'.pdf'))
+          PY
+          python engines/education/analyze_exam_pair.py "$RUNNER_TEMP/paper.pdf" "$RUNNER_TEMP/answer.pdf" "$RUNNER_TEMP/ocr-smoke" --device cpu
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'ocr-smoke'
+          assert json.loads((root/'handoff.json').read_text())['status']=='ai-review-required'
+          for name in ('paper','answer'):
+              for profile in ('document-high','text-high'):
+                  text=(root/name/'page-0001'/profile/'candidate.txt').read_text()
+                  assert text.strip(), (name,profile)
+          print('Both actual models produced nonempty text; accuracy evaluation remains separate.')
+          PY
