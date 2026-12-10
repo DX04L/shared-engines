@@ -1,0 +1,32 @@
+name: Markup Engine candidate
+on:
+  push:
+    paths: ['engines/markup/**', '.github/workflows/markup-engine.yml']
+  pull_request:
+    paths: ['engines/markup/**', '.github/workflows/markup-engine.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: engines/markup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: markup-candidate
+          path: |
+            engines/markup/dist/markup.v1.js
+            engines/markup/package-lock.json
+          retention-days: 14
