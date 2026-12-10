@@ -17,9 +17,10 @@
 
 - [Markup Engine](markup/README.md) v0.1 candidate: page-local, non-destructive annotation model and Konva / Perfect Freehand adapter; no live consumers yet.
 
-- [Testing Engine](testing/README.md): identical runner and self-test candidate; source-of-truth switch pending.
-- [PDF Engine](pdf/README.md): local PDF primitives candidate; consumer migration pending.
+- [Testing Engine](testing/README.md): portable runner maintenance source; existing consumer copies pinned, Core AI governs policy.
+- [PDF Engine](pdf/README.md): local PDF primitives reused by shared OCR and education; actual-model acceptance pending.
 - [Execution Engine](execution/README.md): design only; no runtime.
 
 - [Hymn Core](hymn/README.md) v0.1 candidate: source-preserving document operations and multi-song file codec.
+
 - [Export Core](export/README.md) v0.1 candidate: existing canvas validation and JPG encoding.

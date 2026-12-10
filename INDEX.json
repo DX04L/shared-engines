@@ -180,7 +180,20 @@
         "SR",
         "YA"
       ],
-      "revision": "d6d0873deb63c9e707e1f7537657225d4c19adcf"
+      "revision": "d6d0873deb63c9e707e1f7537657225d4c19adcf",
+      "releaseBranchAudit": {
+        "sharedRevision": "e64c1758e020ce8e10bd1a17551019c66f86d9f6",
+        "navigationBlob": "256bbcefffa02b7fb6b38093a54f687d1ee7f5a4",
+        "publicReadingBlob": "d2206a00cd186f662d732cbf0e5b77e8585f2198",
+        "matchingBranches": [
+          "LF",
+          "DX",
+          "YA",
+          "SR",
+          "Hymn"
+        ],
+        "status": "blob parity only; release branches not merged here"
+      }
     },
     {
       "id": "scroll-chain",
@@ -302,7 +315,15 @@
       "consumers": [],
       "planned": [
         "LinFamily learn-hannah"
-      ]
+      ],
+      "examSelectionCandidate": {
+        "path": "engines/education/exam/exam-engine.js",
+        "source": "DX04L/LinFamily@0792641f1c248501bfbbac658ca8381f7721dec2",
+        "blob": "2adb4e6371c8998ef1ef3020aff6aa6173d0e23f",
+        "testBlob": "fbfcb14d8e7ed3dadcf08720369e23b12a4a70fe",
+        "status": "candidate",
+        "tests": "Original synthetic test, import path only adapted; 100 simulations and all four modes passed on Node 22 locally. No live consumer switch."
+      }
     },
     {
       "id": "markup-engine",
@@ -329,13 +350,20 @@
       "category": "engines",
       "path": "engines/testing/README.md",
       "version": "1.0.0-candidate",
-      "status": "candidate",
+      "status": "implementation_source",
       "source": "DX04L/core-AI testing-engine/runner.mjs blob 89f6461d76e31e680fe4a89bbd22b2fe67b208af",
       "dependencies": [
         "Node.js 22"
       ],
-      "tests": "Local Node 22.16.0: original self-test 3/3 passed, runner and test Git blobs matched; consumer migration pending",
-      "consumers": [],
+      "tests": "Node 22 local self-test 3/3; six consumer runner blob identities verified; Core AI PR 9 unit/browser passed",
+      "consumers": [
+        "Core AI vendored identical runner",
+        "LF vendored identical runner",
+        "DX vendored identical runner",
+        "YA vendored identical runner",
+        "SR vendored identical runner",
+        "Hymn vendored identical runner"
+      ],
       "planned": [
         "Core AI",
         "LF",
@@ -343,7 +371,8 @@
         "YA",
         "SR",
         "Hymn"
-      ]
+      ],
+      "implementationPin": "ee99829e702437953bb2e66a6c25cd501807cf5e"
     },
     {
       "id": "pdf-engine",

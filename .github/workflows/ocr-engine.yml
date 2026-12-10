@@ -25,6 +25,7 @@ jobs:
       - run: python -m unittest discover -s engines/pdf -p 'test_*.py' -v
       - run: python engines/ocr/benchmark_text.py --test
       - run: node engines/education/tools/exam_pair_candidates.cjs --test
+      - run: node engines/education/exam/exam-engine.test.cjs
       - run: python -m unittest discover -s engines/ocr -p test_integration.py -v
   actual-model-smoke:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'Run actual OCR smoke')
