@@ -11,3 +11,6 @@ Shared Engines owns reusable executable implementations after acceptance. Core A
 ## Public release gate
 Audit current tree AND all reachable Git history, branches/tags, PR/issues, Actions logs/artifacts/caches/releases and license rights; inspect legacy shared/auth, shared/platform, widgets, source-lock and site adapters. Remove private info from proposed public tree; if history cannot be safely disclosed, publish a clean separate public repository with only approved code and synthetic fixtures. No secrets, internal configs, real exams, private data or private endpoints. Review permission and fork workflows. Owner changes visibility only after approval.
 Public standard Actions are for legitimate CI; private caller reusable workflows still consume private quota. Public engine tests cannot replace private consumer integration/regression tests. No private data sent into public CI.
+
+## Local evidence
+Node 22.16.0 Testing Engine original 3/3 self-tests passed, Python 3.13/PyMuPDF 1.26.7 synthetic PDF parity 1/1 passed. All four Git blobs verified identical to tested files. Candidate-only additive merge is safe to consider; this does not authorize canonical switches, consumer migration or public visibility. No new Actions runs requested. Existing CI checks are not replaced.

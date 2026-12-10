@@ -334,7 +334,7 @@
       "dependencies": [
         "Node.js 22"
       ],
-      "tests": "engines/testing/runner.test.mjs; candidate verification pending",
+      "tests": "Local Node 22.16.0: original self-test 3/3 passed, runner and test Git blobs matched; consumer migration pending",
       "consumers": [],
       "planned": [
         "Core AI",
@@ -356,7 +356,7 @@
         "Python 3.11+",
         "PyMuPDF 1.26.7; upstream license review required before publication"
       ],
-      "tests": "engines/pdf/test_pdf_core.py; pending",
+      "tests": "Local Python 3.13 / PyMuPDF 1.26.7: synthetic parity test passed, exact blob match; consumer integration pending",
       "consumers": [],
       "planned": [
         "OCR",
