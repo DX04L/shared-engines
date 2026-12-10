@@ -1,0 +1,14 @@
+# EDU-ENGINE-001 | Education Engine shared implementation
+
+Candidate extraction (2026-12-10), not a runtime migration. Canonical education policy remains https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md . Existing Core AI tool paths remain compatible during validation. Do not duplicate future development: shared candidate becomes implementation authority after regression and consumer migration; then leave legacy compatibility wrappers or references.
+
+Tools copied verbatim from Core AI blob SHAs:
+- `tools/archive-batch.cjs` — dd5641bde9a6f0b8cd73897fc8a5149e50f1ca41
+- `tools/exam_pair_candidates.cjs` — 7997e26225ea41e3df9061532c3e0820743835e2
+- `tools/exam_pdf_triage.py` — f9f5e20f8fcb9193323e927be3083311aafd6b2b
+
+- archive-batch: education source tracking, filename-based candidate pairing, hashing/duplicate audit; injected authorized adapter.
+- exam_pair_candidates: deterministic candidate anchor/answer alignment, no automatic approval.
+- exam_pdf_triage: mixed PDF preflight + exam-specific heuristics. Split generic PDF text/render operations into document engine only after tests; use [OCR Engine](../ocr/README.md) for actual recognition, never reimplement model.
+
+No raw exams, private ledger, private Drive IDs, credentials or output caches here. Source records remain Core AI; deployed apps retain existing code and data. Validate exact copied blobs and rerun regression before switching. AI handles content, answer correctness, visual ambiguities, curriculum, and quality gates. No reduction of research quality or automatic frequency eligibility.
