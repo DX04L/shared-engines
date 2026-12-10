@@ -26,3 +26,6 @@ Load public-reading.v1.js then offline-navigation.v2.js within existing SW; pres
 
 ## Offline library (candidate)
 The generic fallback lists only fresh, explicitly approved public HTML cached in the current Service Worker scope. It does not display arbitrary cache keys, tokens, or private documents. Labels are configuration; escaped before HTML rendering. Existing LF offline desktop remains unchanged. Public cache cleanup in the pilot guide removes only entries marked X-CLC-Offline-Public, not auth scripts or other apps' caches. Browser and deployment acceptance remain required.
+
+## Static application shell (candidate)
+`static-app-shell.v1.js` is a separate dedicated child-scope service worker for local-file applications. Build supplies exact relative asset paths and SHA-256 content digests. Install verifies all bytes with omitted credentials before accepting the new version; no skipWaiting, no dynamic runtime caching, no local document/API access. Cache names include the exact scope; activation removes only old versions of that scope. An explicitly public static app shell is the only supported input, never personal content. Real consumer build, scoped parent-worker coexistence, cold-start and device acceptance required. Generic fixture only; no private consumer code stored here.

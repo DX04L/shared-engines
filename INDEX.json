@@ -193,6 +193,15 @@
           "Hymn"
         ],
         "status": "blob parity only; release branches not merged here"
+      },
+      "staticAppShell": {
+        "version": "1.0.0-candidate",
+        "path": "engines/offline/static-app-shell.v1.js",
+        "tests": "static-app-shell.test.cjs + Chromium fixture",
+        "planned": [
+          "local file-based app shells"
+        ],
+        "status": "candidate"
       }
     },
     {
