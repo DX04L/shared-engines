@@ -15,6 +15,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm --prefix engines/hymn install --no-audit --no-fund
+      - run: npm --prefix engines/hymn ci --no-audit --no-fund
+      - name: Check runtime package license files
+        run: |
+          node -e "for (const n of ['pdf-lib','@pdf-lib/standard-fonts','@pdf-lib/upng','pako','tslib']) {const f=require('node:fs').readdirSync('engines/hymn/node_modules/'+n).filter(x=>/^licen[cs]e(?:[.]|$)/i.test(x));if (!f.length)throw Error(n+' license missing');console.log(n,f.join(','))}"
       - run: npm --prefix engines/hymn test
       - run: node --test engines/export/export.test.mjs
