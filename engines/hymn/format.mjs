@@ -47,3 +47,21 @@ export async function decodeHymn(bytes){
  }
  return found;
 }
+
+/** Produce a standard raster A4 PDF from host-rendered clean JPEG pages, then attach editable data.
+ * Input pages are JPEG Uint8Arrays, not file paths. Host must capture clean score pages, not markup.
+ */
+export async function encodeHymnFromJpegs(pages,data){
+ const v=data?.version===1?validate(data):validateV2(data);
+ const expected=v.version===2?v.songs.reduce((n,s)=>n+s.pageCount,0):pages?.length;
+ if(!Array.isArray(pages)||!pages.length||pages.length>500||pages.length!==expected)throw Error('PDF page count mismatch');
+ let total=0;const doc=await PDFDocument.create();
+ for(const bytes of pages){
+  if(!(bytes instanceof Uint8Array)||bytes.length<4||bytes[0]!==255||bytes[1]!==216)throw Error('Invalid JPEG page');
+  total+=bytes.length;if(total>29*1024*1024)throw Error('PDF pages too large');
+  const image=await doc.embedJpg(bytes);
+  if(Math.abs(image.width/image.height-210/297)>.02)throw Error('JPEG must be A4 portrait');
+  const page=doc.addPage([595.27559055,841.88976378]);page.drawImage(image,{x:0,y:0,width:595.27559055,height:841.88976378});
+ }
+ return encodeHymn(await doc.save(),v);
+}
