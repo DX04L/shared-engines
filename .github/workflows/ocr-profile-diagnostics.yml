@@ -1,0 +1,56 @@
+name: OCR independent profile diagnostics
+on:
+  push:
+    paths:
+      - '.github/workflows/ocr-profile-diagnostics.yml'
+      - 'engines/ocr/diagnose_profile.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [document-high, text-high]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m pip install paddlepaddle==3.2.1 -i https://www.paddlepaddle.org.cn/packages/stable/cpu/
+          python -m pip install -r engines/ocr/requirements.txt
+      - name: Generate synthetic input at original DPI
+        run: |
+          free -m
+          lscpu
+          python - <<'PY'
+          import fitz, os
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])
+          with fitz.open() as doc:
+              p=doc.new_page()
+              p.insert_text((60,90),'Question 1: 12 + 34 = ?',fontsize=24)
+              p.get_pixmap(dpi=300,alpha=False).save(root/'ocr-diagnostic.png')
+          PY
+      - name: Isolated real inference and export
+        env:
+          PYTHONUNBUFFERED: '1'
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          /usr/bin/time -v python engines/ocr/diagnose_profile.py "$PROFILE" "$RUNNER_TEMP/ocr-diagnostic.png" "$RUNNER_TEMP/ocr-$PROFILE" --device cpu
+      - name: Check recognized content
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os, re
+          from pathlib import Path
+          text=(Path(os.environ['RUNNER_TEMP'])/('ocr-'+os.environ['PROFILE'])/'candidate.txt').read_text()
+          compact=re.sub(r'\s+','',text)
+          assert '12+34' in compact, repr(text)
+          print('Synthetic arithmetic text verified; real exam accuracy not assessed.')
+          PY
