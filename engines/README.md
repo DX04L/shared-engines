@@ -20,3 +20,7 @@
 - [Testing Engine](testing/README.md): portable runner maintenance source; existing consumer copies pinned, Core AI governs policy.
 - [PDF Engine](pdf/README.md): local PDF primitives reused by shared OCR and education; actual-model acceptance pending.
 - [Execution Engine](execution/README.md): design only; no runtime.
+
+- [Hymn Core](hymn/README.md) v0.1 candidate: source-preserving document operations and multi-song file codec.
+
+- [Export Core](export/README.md) v0.1 candidate: existing canvas validation and JPG encoding.
