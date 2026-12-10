@@ -11,3 +11,6 @@
 - [Scroll Chaining Engine](scroll-chain/README.md) v2 candidate：LF/DX 垂直捲動接力、手機手勢及回歸測試。
 
 - [Arcade Engine](arcade/README.md) v1 candidate: fullscreen, adaptive layout, independent local/cloud TOP 10.
+
+- [OCR Engine](ocr/README.md) candidate: upstream high-quality local OCR/layout profiles; Taiwan gold-page acceptance pending.
+- [Education Engine](education/README.md) candidate: copied exam research tools; Core AI policy remains authoritative; consumers unchanged.
