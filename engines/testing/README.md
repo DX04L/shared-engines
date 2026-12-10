@@ -1,0 +1,4 @@
+# Testing Engine
+Candidate source consolidation. Runner copied byte-for-byte from Core AI (blob 89f6461d76e31e680fe4a89bbd22b2fe67b208af); self-test blob ad2ef44cf469135d5bb043349c93b373da56b7e0. Existing testing-engine/ is DX source-locked snapshot; existing consumers untouched. Node 22: `node --test engines/testing/runner.test.mjs`. Product suites and manifests stay in products. Core AI retains policy and private registry. Canonical implementation switch requires successful regression and pinned consumers; not yet accepted.
+
+The unchanged CLI expects the product-root `testing-engine/runner.mjs` and `suites.json` layout. Vendor this exact file into that path; do not invoke the candidate CLI in-place at `engines/testing/`. Self-tests use imports and work in-place. Local Node 22.16.0: 3/3 self-tests passed against identical Git blobs; no GitHub Actions minutes used. Product-level regression still required before canonical switch.
