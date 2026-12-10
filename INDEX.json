@@ -33,7 +33,7 @@
     {
       "id": "engines",
       "path": "engines/README.md",
-      "description": "可重用功能引擎；既有 testing-engine/ 為原始候選副本，Core AI 的 Testing Engine 契約仍為正本。"
+      "description": "可重用功能引擎；新增 Testing/PDF/Execution 分類；舊 testing-engine/ 是來源鎖定相容快照，正式正本切換待驗收。"
     },
     {
       "id": "integrations",
@@ -323,6 +323,63 @@
         "AI eBook Reader"
       ],
       "persistence": "Host owned; temporary by default"
+    },
+    {
+      "id": "testing-engine",
+      "category": "engines",
+      "path": "engines/testing/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/core-AI testing-engine/runner.mjs blob 89f6461d76e31e680fe4a89bbd22b2fe67b208af",
+      "dependencies": [
+        "Node.js 22"
+      ],
+      "tests": "engines/testing/runner.test.mjs; candidate verification pending",
+      "consumers": [],
+      "planned": [
+        "Core AI",
+        "LF",
+        "DX",
+        "YA",
+        "SR",
+        "Hymn"
+      ]
+    },
+    {
+      "id": "pdf-engine",
+      "category": "engines",
+      "path": "engines/pdf/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "Existing PyMuPDF operations in engines/ocr/recognize_pages.py and engines/education/tools/exam_pdf_triage.py",
+      "dependencies": [
+        "Python 3.11+",
+        "PyMuPDF 1.26.7; upstream license review required before publication"
+      ],
+      "tests": "engines/pdf/test_pdf_core.py; pending",
+      "consumers": [],
+      "planned": [
+        "OCR",
+        "Education",
+        "eBook document processing"
+      ]
+    },
+    {
+      "id": "execution-engine",
+      "category": "engines",
+      "path": "engines/execution/README.md",
+      "version": "0.1-design",
+      "status": "planned",
+      "source": "Compute resource strategy 2026-12-10",
+      "dependencies": [],
+      "tests": "No runtime yet",
+      "consumers": [],
+      "planned": [
+        "Testing",
+        "OCR",
+        "Education",
+        "PDF"
+      ]
     }
   ]
 }

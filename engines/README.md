@@ -1,6 +1,6 @@
 # engines
 
-可重用功能引擎；既有 testing-engine/ 為原始候選副本，Core AI 的 Testing Engine 契約仍為正本。
+可重用功能引擎；通用程式集中於此；Core AI 保留規則與驗收紀錄，舊路徑保持相容。
 
 新增前讀 [Shared Engines 入口](../README.md) 與 [分類索引](../INDEX.json)。新增項目記錄穩定 ID、用途、版本、依賴、來源、測試和狀態；未驗證不得標為正式。此目錄目前為分類入口，不代表所有實作已遷入。
 
@@ -16,3 +16,7 @@
 - [Education Engine](education/README.md) candidate: copied exam research tools; Core AI policy remains authoritative; consumers unchanged.
 
 - [Markup Engine](markup/README.md) v0.1 candidate: page-local, non-destructive annotation model and Konva / Perfect Freehand adapter; no live consumers yet.
+
+- [Testing Engine](testing/README.md): identical runner and self-test candidate; source-of-truth switch pending.
+- [PDF Engine](pdf/README.md): local PDF primitives candidate; consumer migration pending.
+- [Execution Engine](execution/README.md): design only; no runtime.

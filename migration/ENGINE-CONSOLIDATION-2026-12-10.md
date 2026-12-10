@@ -1,0 +1,13 @@
+# Engine consolidation — 2026-12-10
+Status: candidate; repository remains private. No production changes or visibility changes.
+## Ownership
+Shared Engines owns reusable executable implementations after acceptance. Core AI owns development/education policies, test level contracts and private acceptance evidence. Product repos own adapters, fixtures, manifests, data and deployment. Pinky-L remains independent (engine/); reference only.
+## Migration sequence
+1. Testing: import identical runner and original self-test into engines/testing; preserve source-locked DX snapshot and all consumers; verify Node 22 tests and blob parity, then update Core AI/consumer source references and pin immutable release. Do not remove existing regression suites.
+2. PDF: extract common local primitives into engines/pdf (hash, native text, page features, rendering); verify 300 DPI / scale 1.7 parity, then separately migrate OCR and education call sites and rerun old/new tests. No PDF viewer rewrite. License review required.
+3. Execution: design only; review mature runners and queues first; no remote arbitrary shell or new service in this change.
+4. Education: exam tooling already shared; curriculum/mastery scheduling, rewards and deterministic generation in LF need inventory and cross-subject parity. Keep original learning progress, storage keys, fixtures and UI. No private exams or student data.
+5. Offline/OCR/Markup/Games/Arcade/Scroll: retain current paths, candidate status and acceptance gates; do not duplicate engine sources. Arcade compatibility paths remain.
+## Public release gate
+Audit current tree AND all reachable Git history, branches/tags, PR/issues, Actions logs/artifacts/caches/releases and license rights; inspect legacy shared/auth, shared/platform, widgets, source-lock and site adapters. Remove private info from proposed public tree; if history cannot be safely disclosed, publish a clean separate public repository with only approved code and synthetic fixtures. No secrets, internal configs, real exams, private data or private endpoints. Review permission and fork workflows. Owner changes visibility only after approval.
+Public standard Actions are for legitimate CI; private caller reusable workflows still consume private quota. Public engine tests cannot replace private consumer integration/regression tests. No private data sent into public CI.
