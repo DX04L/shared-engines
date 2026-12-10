@@ -33,7 +33,7 @@
     {
       "id": "engines",
       "path": "engines/README.md",
-      "description": "可重用功能引擎；既有 testing-engine/ 為原始候選副本，Core AI 的 Testing Engine 契約仍為正本。"
+      "description": "可重用功能引擎；新增 Testing/PDF/Execution 分類；舊 testing-engine/ 是來源鎖定相容快照，正式正本切換待驗收。"
     },
     {
       "id": "integrations",
@@ -186,27 +186,39 @@
         "Hymn System",
         "other Apps by policy"
       ],
-      "revision": "6ad3ff76f18d3c7bc0c0c9784fdd3d49dcd75467"
+      "revision": "6ad3ff76f18d3c7bc0c0c9784fdd3d49dcd75467",
+      "releaseBranchAudit": {
+        "sharedRevision": "e64c1758e020ce8e10bd1a17551019c66f86d9f6",
+        "navigationBlob": "256bbcefffa02b7fb6b38093a54f687d1ee7f5a4",
+        "publicReadingBlob": "d2206a00cd186f662d732cbf0e5b77e8585f2198",
+        "matchingBranches": [
+          "LF",
+          "DX",
+          "YA",
+          "SR",
+          "Hymn"
+        ],
+        "status": "blob parity only; release branches not merged here"
+      }
     },
     {
       "id": "scroll-chain",
       "category": "engines",
       "path": "engines/scroll-chain/README.md",
-      "version": "2.0.0-candidate",
-      "status": "candidate",
+      "version": "2.0.0",
+      "status": "merged-pending-production-device-acceptance",
       "source": "CLC-Darren/clc-dx04@72836d0255ec34f46e298b6921ac398233458d52",
       "revision": "eac00218bfd18195b14701550affd2c1084c7fb5",
       "dependencies": [
         "browser DOM"
       ],
-      "tests": "Local Chromium 36/36; DX and LF GitHub browser CI 48/48 each; existing layout/visual checks pass; DX unrelated private checkout 404; preview/device acceptance pending",
+      "tests": "LF #109 and DX #119 preview CI success; 48 scroll + 48 Todo fixture checks, layout/visual, platform registry, Share URL/app cabinet. LF post-merge CI success. DX post-merge CI pending at this record. No actual Android PWA or live widget acceptance.",
       "consumers": [
-        "DX PR #119 candidate",
-        "LF PR #101 candidate"
+        "LF main b4dee4ccd6d4a029adbb09159d91ad663f92a069 (#109), pinned blob 743c9956190c97cd947e6e5ed33258f1b952011f",
+        "DX main cade8393458fc80d3dc1a2ac64db25585213379f (#119), pinned blob 743c9956190c97cd947e6e5ed33258f1b952011f"
       ],
       "planned": [
-        "LF",
-        "DX"
+        "LF/DX production asset and device acceptance"
       ]
     },
     {
@@ -252,13 +264,195 @@
       "path": "games-engine/README.md",
       "version": "1.0.0-candidate",
       "status": "candidate",
-      "source": "LF Arcade and SuperGame design",
+      "source": "Clean-room arcade recreation; existing arcade viewport and score adapters preserved",
       "dependencies": [
-        "Canvas"
+        "Canvas",
+        "browser DOM (host only)",
+        "optional cloud adapter"
       ],
-      "tests": "Pending integration",
+      "tests": "84 simulation cases, Pac-Man 244/244 pellet reachability, Kong six ladder sections and rescue progression; LF browser and production checks separate",
       "consumers": [
-        "LF Retro Arcade"
+        "LF Retro Arcade (pinned runtime 8dd27fdf)"
+      ],
+      "revision": "8dd27fdfe40b667025c255a2db27de1b60c6d3a7",
+      "compatibility": [
+        "engines/arcade/ (legacy consumer/pilot paths retained)"
+      ]
+    },
+    {
+      "id": "ocr-engine",
+      "category": "engines",
+      "path": "engines/ocr/README.md",
+      "version": "0.2.0-candidate",
+      "status": "candidate",
+      "source": "PaddleOCR 3.8.0 official SDK / VL v1.8 / PP-OCRv6 medium",
+      "dependencies": [
+        "Python 3.11+",
+        "PaddleOCR 3.8.0",
+        "compatible PaddlePaddle runtime",
+        "model weights"
+      ],
+      "tests": "Contract and actual-model synthetic smoke workflow submitted; runtime and Taiwan gold-page quality pending",
+      "consumers": [
+        "engines/education/analyze_exam_pair.py (candidate)"
+      ],
+      "planned": [
+        "Education",
+        "AI-eBook-Reader",
+        "Second Brain",
+        "document workflows"
+      ]
+    },
+    {
+      "id": "education-engine",
+      "category": "engines",
+      "path": "engines/education/README.md",
+      "version": "0.2.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/core-AI education/tools, exact blobs in README",
+      "dependencies": [
+        "Node.js",
+        "Python",
+        "PyMuPDF",
+        "authorized archive adapter",
+        "Shared OCR SDK"
+      ],
+      "tests": "OCR integration candidate CI submitted; no production switch",
+      "consumers": [],
+      "planned": [
+        "LinFamily learn-hannah"
+      ],
+      "examSelectionCandidate": {
+        "path": "engines/education/exam/exam-engine.js",
+        "source": "DX04L/LinFamily@0792641f1c248501bfbbac658ca8381f7721dec2",
+        "blob": "2adb4e6371c8998ef1ef3020aff6aa6173d0e23f",
+        "testBlob": "fbfcb14d8e7ed3dadcf08720369e23b12a4a70fe",
+        "status": "candidate",
+        "tests": "Original synthetic test, import path only adapted; 100 simulations and all four modes passed on Node 22 locally. No live consumer switch."
+      }
+    },
+    {
+      "id": "markup-engine",
+      "category": "engines",
+      "path": "engines/markup/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "New adapter around Konva and Perfect Freehand; Hymn roadmap H02/H03/H06",
+      "dependencies": [
+        "konva@10.2.1",
+        "perfect-freehand@1.2.3"
+      ],
+      "tests": "engines/markup/model.test.mjs, browser.test.mjs; CI required",
+      "consumers": [],
+      "planned": [
+        "Hymn System web",
+        "Hymn Editor desktop",
+        "AI eBook Reader"
+      ],
+      "persistence": "Host owned; temporary by default"
+    },
+    {
+      "id": "testing-engine",
+      "category": "engines",
+      "path": "engines/testing/README.md",
+      "version": "1.0.0-candidate",
+      "status": "implementation_source",
+      "source": "DX04L/core-AI testing-engine/runner.mjs blob 89f6461d76e31e680fe4a89bbd22b2fe67b208af",
+      "dependencies": [
+        "Node.js 22"
+      ],
+      "tests": "Node 22 local self-test 3/3; six consumer runner blob identities verified; Core AI PR 9 unit/browser passed",
+      "consumers": [
+        "Core AI vendored identical runner",
+        "LF vendored identical runner",
+        "DX vendored identical runner",
+        "YA vendored identical runner",
+        "SR vendored identical runner",
+        "Hymn vendored identical runner"
+      ],
+      "planned": [
+        "Core AI",
+        "LF",
+        "DX",
+        "YA",
+        "SR",
+        "Hymn"
+      ],
+      "implementationPin": "ee99829e702437953bb2e66a6c25cd501807cf5e"
+    },
+    {
+      "id": "pdf-engine",
+      "category": "engines",
+      "path": "engines/pdf/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "Existing PyMuPDF operations in engines/ocr/recognize_pages.py and engines/education/tools/exam_pdf_triage.py",
+      "dependencies": [
+        "Python 3.11+",
+        "PyMuPDF 1.26.7; upstream license review required before publication"
+      ],
+      "tests": "Local exact before/after synthetic PDF and image parity: manifests, native text, raster PNG, candidates, model options and output guards; real OCR and CI pending",
+      "consumers": [
+        "engines/ocr/recognize_pages.py",
+        "engines/education/tools/exam_pdf_triage.py"
+      ],
+      "planned": [
+        "OCR",
+        "Education",
+        "eBook document processing"
+      ]
+    },
+    {
+      "id": "execution-engine",
+      "category": "engines",
+      "path": "engines/execution/README.md",
+      "version": "0.1-design",
+      "status": "planned",
+      "source": "Compute resource strategy 2026-12-10",
+      "dependencies": [],
+      "tests": "No runtime yet",
+      "consumers": [],
+      "planned": [
+        "Testing",
+        "OCR",
+        "Education",
+        "PDF"
+      ]
+    },
+    {
+      "id": "hymn-core",
+      "category": "engines",
+      "path": "engines/hymn/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/hymn-system@30fb0aff826567eb9b6edd972136397f4fea340a js/hymn-chords.js; v1 document validation from existing desktop pilot",
+      "dependencies": [
+        "pdf-lib@1.17.1 (file codec evaluation)"
+      ],
+      "tests": "engines/hymn/hymn.test.mjs",
+      "consumers": [],
+      "planned": [
+        "Hymn System web",
+        "Hymn Editor desktop deferred",
+        "AI eBook Reader optional"
+      ]
+    },
+    {
+      "id": "export-core",
+      "category": "engines",
+      "path": "engines/export/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/hymn-system@30fb0aff826567eb9b6edd972136397f4fea340a js/hymn-chords.js + js/hymn-download.js",
+      "dependencies": [
+        "Canvas API"
+      ],
+      "tests": "engines/export/export.test.mjs",
+      "consumers": [],
+      "planned": [
+        "Hymn System",
+        "Shared Markup",
+        "other document hosts"
       ]
     }
   ]

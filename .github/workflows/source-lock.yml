@@ -1,10 +1,10 @@
 name: Shared Engines source lock
 on:
   pull_request:
-    paths: ['migration/**', 'shared/**', 'testing-engine/**', '.github/workflows/source-lock.yml']
+    paths: ['migration/**', 'shared/**', 'testing-engine/**', 'engines/testing/**', '.github/workflows/source-lock.yml']
   push:
     branches: [main, 'integration/platform-migration-20261209']
-    paths: ['migration/**', 'shared/**', 'testing-engine/**', '.github/workflows/source-lock.yml']
+    paths: ['migration/**', 'shared/**', 'testing-engine/**', 'engines/testing/**', '.github/workflows/source-lock.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,5 +19,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: node --test engines/testing/runner.test.mjs
       - run: node --test migration/sync-tool.test.mjs
       - run: node migration/sync-tool.mjs check

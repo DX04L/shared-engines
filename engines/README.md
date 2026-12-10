@@ -1,6 +1,6 @@
 # engines
 
-可重用功能引擎；既有 testing-engine/ 為原始候選副本，Core AI 的 Testing Engine 契約仍為正本。
+可重用功能引擎；通用程式集中於此；Core AI 保留規則與驗收紀錄，舊路徑保持相容。
 
 新增前讀 [Shared Engines 入口](../README.md) 與 [分類索引](../INDEX.json)。新增項目記錄穩定 ID、用途、版本、依賴、來源、測試和狀態；未驗證不得標為正式。此目錄目前為分類入口，不代表所有實作已遷入。
 
@@ -11,3 +11,16 @@
 - [Scroll Chaining Engine](scroll-chain/README.md) v2 candidate：LF/DX 垂直捲動接力、手機手勢及回歸測試。
 
 - [Arcade Engine](arcade/README.md) v1 candidate: fullscreen, adaptive layout, independent local/cloud TOP 10.
+
+- [OCR Engine](ocr/README.md) candidate: upstream high-quality local OCR/layout profiles; Taiwan gold-page acceptance pending.
+- [Education Engine](education/README.md) candidate: copied exam research tools; Core AI policy remains authoritative; consumers unchanged.
+
+- [Markup Engine](markup/README.md) v0.1 candidate: page-local, non-destructive annotation model and Konva / Perfect Freehand adapter; no live consumers yet.
+
+- [Testing Engine](testing/README.md): portable runner maintenance source; existing consumer copies pinned, Core AI governs policy.
+- [PDF Engine](pdf/README.md): local PDF primitives reused by shared OCR and education; actual-model acceptance pending.
+- [Execution Engine](execution/README.md): design only; no runtime.
+
+- [Hymn Core](hymn/README.md) v0.1 candidate: source-preserving document operations and multi-song file codec.
+
+- [Export Core](export/README.md) v0.1 candidate: existing canvas validation and JPG encoding.

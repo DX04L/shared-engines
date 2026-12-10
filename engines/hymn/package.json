@@ -1,0 +1,12 @@
+{
+  "name": "@dx04l/hymn-core",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test hymn.test.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}

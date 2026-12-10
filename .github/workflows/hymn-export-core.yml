@@ -1,0 +1,23 @@
+name: Hymn and Export core candidates
+on:
+  push:
+    paths: ['engines/hymn/**','engines/export/**','.github/workflows/hymn-export-core.yml']
+  pull_request:
+    paths: ['engines/hymn/**','engines/export/**','.github/workflows/hymn-export-core.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix engines/hymn ci --no-audit --no-fund
+      - name: Check runtime package license files
+        run: |
+          node -e "for (const n of ['pdf-lib','@pdf-lib/standard-fonts','@pdf-lib/upng','pako','tslib']) {const f=require('node:fs').readdirSync('engines/hymn/node_modules/'+n).filter(x=>/^licen[cs]e(?:[.]|$)/i.test(x));if (!f.length)throw Error(n+' license missing');console.log(n,f.join(','))}"
+      - run: npm --prefix engines/hymn test
+      - run: node --test engines/export/export.test.mjs

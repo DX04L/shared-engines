@@ -1,0 +1,19 @@
+/* Deterministic archive helper. No AI calls and no automatic answer approval.
+ * Inject an authenticated Drive adapter. Do not put credentials or raw exams in Git.
+ */
+'use strict';
+const flatten=(ledger,term)=>ledger.groups.filter(g=>!term||g.term===term).flatMap(g=>g.files.map(f=>({g,f})));
+const groupsBy=(rows,key)=>{const m=new Map();for(const row of rows){const k=key(row);if(!k)continue;if(!m.has(k))m.set(k,[]);m.get(k).push(row);}return m;};
+const identity=f=>String(f.title||'').normalize('NFKC').replace(/(?:答案卷|解答卷|答案|解答|試卷|考卷|題卷)/g,'').replace(/\s+/g,'').replace(/\.(pdf|docx?|odt)$/i,'').replace(/[()（）_-]/g,'').toLowerCase();
+const hash=f=>/^[a-f0-9]{64}$/i.test(f.sha256||'')?f.sha256.toLowerCase():null;
+async function batch(items,limit,fn){const results=[];for(let i=0;i<items.length;i+=limit){results.push(...await Promise.all(items.slice(i,i+limit).map(async row=>{try{return {id:row.f.id,ok:true,value:await fn(row)};}catch(e){return {id:row.f.id,ok:false,error:String(e)};}})));}return results;}
+function plan(ledger,term='a'){const rows=flatten(ledger,term);const sizes=groupsBy(rows,r=>r.f.bytes&&String(r.f.bytes));return {rows,hashCandidates:[...sizes.values()].filter(x=>x.length>1).flat().filter(r=>!hash(r.f)),missing:rows.filter(r=>!r.f.copyId&&!r.f.archiveDuplicateOf)};}
+async function metadata(ledger,adapter,term='a',max=40){const rows=plan(ledger,term).hashCandidates.slice(0,max);return batch(rows,8,async ({f})=>{const m=await adapter.metadata(f.id);if(!m||m.id!==f.id)throw Error('metadata ID mismatch');if(m.size!=null&&f.bytes!=null&&Number(m.size)!==Number(f.bytes))throw Error('size changed');if(!/^[a-f0-9]{64}$/i.test(m.sha256_checksum||''))throw Error('missing SHA256');f.sha256=m.sha256_checksum.toLowerCase();f.checksumSource='Drive provider SHA256 metadata';return f.sha256;});}
+function reconcile(ledger,term='a'){const rows=flatten(ledger,term);let duplicates=0,crossRole=0,pairs=0;for(const x of rows){delete x.f.archiveDuplicateOf;delete x.f.crossRoleHash;delete x.f.pairCandidateIds;}
+for(const rr of groupsBy(rows,r=>hash(r.f)).values()){if(rr.length<2)continue;if(new Set(rr.map(x=>x.f.role)).size>1){for(const x of rr)x.f.crossRoleHash=true;crossRole+=rr.length;}
+for(const same of groupsBy(rr,x=>[x.g.subject,x.g.term,x.g.exam,x.f.role].join('|')).values()){if(same.length<2)continue;const canonical=same.find(x=>x.f.copyId)||same[0];for(const x of same){if(x===canonical)continue;x.f.archiveDuplicateOf=canonical.f.id;duplicates++;}}}
+for(const g of ledger.groups.filter(g=>g.term===term)){const a=groupsBy(g.files.filter(f=>f.role==='answer'&&!f.archiveDuplicateOf),identity);for(const f of g.files.filter(f=>f.role==='paper'&&!f.archiveDuplicateOf)){const matches=a.get(identity(f))||[];if(matches.length){f.pairCandidateIds=matches.map(x=>x.id);pairs++;}}}
+return {duplicates,crossRole,pairs};}
+async function copy(ledger,adapter,term='a',max=30){const rows=plan(ledger,term).missing.sort((a,b)=>Number(a.g.exam!=='final')-Number(b.g.exam!=='final')||Number(a.f.editionStatus==='other-edition')-Number(b.f.editionStatus==='other-edition')).slice(0,max);return batch(rows,8,async ({f})=>{const r=await adapter.copy(f.id,ledger.archiveFolder);if(!r?.success||!r.id)throw Error('copy failed');f.copyId=r.id;if(f.status==='indexed')f.status='copied';return r.id;});}
+function report(ledger,term='a'){const a=flatten(ledger,term);const byId=new Map(a.map(r=>[r.f.id,r.f]));return {indexed:a.length,copied:a.filter(r=>r.f.copyId).length,duplicateAliases:a.filter(r=>r.f.archiveDuplicateOf).length,covered:a.filter(r=>r.f.copyId||byId.get(r.f.archiveDuplicateOf)?.copyId).length,uncovered:a.filter(r=>!r.f.copyId&&!byId.get(r.f.archiveDuplicateOf)?.copyId).length,hashes:a.filter(r=>hash(r.f)).length,pairCandidates:a.filter(r=>r.f.pairCandidateIds?.length).length,reviewedPapers:a.filter(r=>r.f.status==='partial-analysis').length};}
+module.exports={flatten,identity,plan,metadata,reconcile,copy,report};

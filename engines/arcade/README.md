@@ -10,3 +10,6 @@ Storage keys preserve original LF data when storagePrefix='lf-arcade-'. Separate
 Run node --test engines/arcade/arcade.test.cjs. Source syntax and mock adapter checks are not real-device or live Firebase verification. Consumer pilot must check portrait/landscape, fullscreen, offline and game state preservation. No runtime requests to private Shared Engines. Existing LF games and data remain authoritative until consumer verification.
 ## Optional SuperGame
 `supergame.v1.js`: opt-in mode URL, fixed-scale world sizing, connected procedural maze, platform floor geometry, runner camera and local separated score utility. Host chooses when a geometry change takes effect; fixed mazes/platforms lock geometry for a run/level to preserve state. Runner can expand camera on resize. No classic score writes from expanded modes until a separate cloud ruleset is authorized. Run `node --test engines/arcade/supergame.test.cjs`.
+
+## 2026-12-10 專區整合
+新 Retro Arcade 共用引擎正本集中在 [games-engine](../../games-engine/README.md)；本路徑保留為舊 LF／pilot 相容快照，不再新增分散的遊戲引擎。不得刪除既有 pin 或搬動 consumer 路徑，待逐站驗收。

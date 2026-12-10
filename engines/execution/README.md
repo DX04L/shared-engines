@@ -1,0 +1,2 @@
+# Execution Engine
+Design only. Owns execution environment selection, job contract, capability/availability, cost and privacy gates, retries, timeout, resource limits, logs and artifact lifecycle. Prefer existing CI/CLI/container tools, not a new scheduler by default. Candidate adapters: GitHub-hosted, self-hosted, local CLI, Cloud Run. Default deny paid overflow, no arbitrary remote shell or private inputs to public CI, no quality downgrade. Testing owns test logic, OCR recognition, Education interpretation. No implementation or infrastructure deployed.

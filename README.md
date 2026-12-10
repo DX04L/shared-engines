@@ -12,7 +12,7 @@
 - [configs](configs/README.md)：跨專案可覆寫的預設參數、設計 tokens、尺寸、RWD 斷點、功能開關；不存秘密或個人設定。
 - [policies](policies/README.md)：可執行的共用政策與限制，如權限預設、資料保留、安全及相容政策；不取代各站正式權限規則。
 - [utilities](utilities/README.md)：與產品無關的日期、格式轉換、資料處理及純函式。
-- [engines](engines/README.md)：可重用功能引擎；既有 testing-engine/ 為原始候選副本，Core AI 的 Testing Engine 契約仍為正本。
+- [engines](engines/README.md)：可重用功能引擎；Testing、PDF、Execution 的集中整理見 [遷移計畫](migration/ENGINE-CONSOLIDATION-2026-12-10.md)；舊 testing-engine/ 保留來源鎖定快照。Core AI 保留規則，Testing Runner 維護正本已集中，既有副本維持固定版本；其他引擎依各自驗收狀態切換。
 - [integrations](integrations/README.md)：外部服務通用介面與連接器；不放金鑰、正式帳號或使用者資料。
 - [schemas](schemas/README.md)：版本化 JSON Schema、資料交換格式與 API 契約。
 - [standards](standards/README.md)：跨專案技術、UI、品質、命名與驗收標準；引用既有正本而非製造衝突副本。

@@ -1,0 +1,19 @@
+name: Games Engine tests
+on:
+  push:
+    paths: ['games-engine/**', '.github/workflows/games-engine.yml']
+  pull_request:
+    paths: ['games-engine/**', '.github/workflows/games-engine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  games:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node games-engine/engine.test.cjs
+      - run: node games-engine/fidelity.test.cjs

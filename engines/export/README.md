@@ -1,0 +1,4 @@
+# Export Core — v0.1 candidate
+Exact existing Hymn canvas blank-content guard and JPG encoder, extracted from DX04L/hymn-system@30fb0aff826567eb9b6edd972136397f4fea340a. Generic functions; host owns capture, paper layout, file names, direct-link/ZIP strategy and storage. This is NOT yet the full export engine: PDF, DOM capture, typography, page layout, download adapters and shared Markup composite integration need real consumer parity. No runtime consumer yet; don't replace existing export before regression and browser acceptance.
+
+A4 capture adapter and per-page JPG preparation added. The caller supplies the existing html2pdf dependency and a detached clean page; no dependency on DOM globals or download UI. Existing native print and PDF pipeline remain host-specific until equivalence tests. The first consumer will be the opt-in Hymn Markup mode.

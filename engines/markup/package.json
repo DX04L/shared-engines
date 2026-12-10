@@ -1,0 +1,19 @@
+{
+  "name": "@dx04l/markup-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test model.test.mjs",
+    "build": "esbuild browser.mjs --bundle --platform=browser --format=iife --global-name=SharedMarkup --outfile=dist/markup.v1.js",
+    "test:browser": "node --test browser.test.mjs"
+  },
+  "dependencies": {
+    "konva": "10.2.1",
+    "perfect-freehand": "1.2.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright": "1.58.2"
+  }
+}
