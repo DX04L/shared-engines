@@ -76,8 +76,11 @@
     },
     {
       "path": "shared/desktop/dashboard-todos.v1.js",
-      "sha": "979cad31500281c89af6b9df3a74f8e31e17477f",
-      "classification": "dependency-review"
+      "sha": "dddbd7f25d0d9a5fef810eeef5abbb5eb61a2c7d",
+      "classification": "dependency-review",
+      "source": "DX04L/LinFamily@0648beb36259a4b4f20ef5925d1c5f94526d5813",
+      "previous_sha": "979cad31500281c89af6b9df3a74f8e31e17477f",
+      "note": "Migration candidate: card-local loading; same runtime as DX candidate. Other source-lock entries retain their original provenance."
     },
     {
       "path": "shared/desktop/dashboard-widgets.v1.css",
