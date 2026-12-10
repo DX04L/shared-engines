@@ -15,3 +15,5 @@ No raw exams, private ledger, private Drive IDs, credentials or output caches he
 
 ## Integrated exam-pair entry
 `python engines/education/analyze_exam_pair.py /private/paper.pdf /private/answer.pdf /private/new-run --device cpu` invokes the Shared OCR SDK, using both high profiles for both files, and then the existing deterministic pair candidate parser separately for each profile. Native text and raw OCR results remain available for AI comparison. Handoff status is always review-required or blocked; no ledger promotion, frequency counting, grading or production UI changes. No private source files sent to CI. Use the shared code directly for new research after runtime acceptance.
+
+Shared `exam_pdf_triage.py` now reuses `../../pdf/pdf_core.py`; original source hash above denotes provenance, not current blob. Original Core AI script retained for compatibility. Synthetic preflight JSON, text, and render bytes matched locally. No grading/heuristics changed.

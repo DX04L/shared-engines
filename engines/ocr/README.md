@@ -16,3 +16,5 @@ Education consumer: `../education/analyze_exam_pair.py`. Install in isolated Pyt
 
 ## Local gold-text benchmark
 `python engines/ocr/benchmark_text.py --test` checks the metrics; `python engines/ocr/benchmark_text.py /private/gold/manifest.json` compares model outputs against independently transcribed gold text. Manifest: `{"pages":[{"id":"p1","reference":"gold-p1.txt","candidates":{"document-high":"vl-p1.txt","text-high":"ocr-p1.txt"}}]}`. All paths relative to the manifest directory. Reports micro-averaged CER and separate Han, Zhuyin, math and other error counts. Whitespace ignored; no simplified conversion, no automatic acceptance. Gold geometry, layout, handwriting and exact answer alignment require separate AI/human review. No actual exam benchmarks yet. CI contracts of original integration passed (4 Python tests and Node parser) in run 48538870986; real inference is a separate job.
+
+PDF rendering/native text/hash now use `../pdf/pdf_core.py`; 300 DPI, both upstream OCR profiles, manifest and output guards unchanged. Synthetic parity passed locally; no actual model claim.

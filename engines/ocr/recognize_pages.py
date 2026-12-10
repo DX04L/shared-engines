@@ -1,8 +1,11 @@
 """Shared high-quality local OCR SDK. No network input or automatic approval."""
 from pathlib import Path
 import json
-import hashlib
+import sys
 from importlib.metadata import version
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pdf"))
+from pdf_core import sha256_file, native_text, render_page
 
 def private_dir(path):
     path = Path(path).resolve()
@@ -35,8 +38,7 @@ class HighOCR:
         if source.suffix.lower() not in {".pdf", ".png", ".jpg", ".jpeg", ".tif", ".tiff"}:
             raise ValueError("Unsupported input")
         output = private_dir(output)
-        with source.open("rb") as stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        digest = sha256_file(source)
         record = {"schema":"shared-ocr-pages-v1","sha256":digest,
                   "verified":False,"requiresReview":True,"pages":[]}
         try:
@@ -46,8 +48,8 @@ class HighOCR:
                         folder = output / f"page-{i:04d}"
                         folder.mkdir(mode=0o700)
                         image = folder / "source.png"
-                        page.get_pixmap(dpi=300, alpha=False).save(image)
-                        (folder / "native.txt").write_text(page.get_text("text",sort=True),encoding="utf-8")
+                        render_page(page, image, dpi=300)
+                        (folder / "native.txt").write_text(native_text(page),encoding="utf-8")
                         self._page(image, folder, record, i)
             else:
                 folder = output / "page-0001"
