@@ -12,3 +12,6 @@ Tools copied verbatim from Core AI blob SHAs:
 - exam_pdf_triage: mixed PDF preflight + exam-specific heuristics. Split generic PDF text/render operations into document engine only after tests; use [OCR Engine](../ocr/README.md) for actual recognition, never reimplement model.
 
 No raw exams, private ledger, private Drive IDs, credentials or output caches here. Source records remain Core AI; deployed apps retain existing code and data. Validate exact copied blobs and rerun regression before switching. AI handles content, answer correctness, visual ambiguities, curriculum, and quality gates. No reduction of research quality or automatic frequency eligibility.
+
+## Integrated exam-pair entry
+`python engines/education/analyze_exam_pair.py /private/paper.pdf /private/answer.pdf /private/new-run --device cpu` invokes the Shared OCR SDK, using both high profiles for both files, and then the existing deterministic pair candidate parser separately for each profile. Native text and raw OCR results remain available for AI comparison. Handoff status is always review-required or blocked; no ledger promotion, frequency counting, grading or production UI changes. No private source files sent to CI. Use the shared code directly for new research after runtime acceptance.
