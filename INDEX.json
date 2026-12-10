@@ -264,17 +264,19 @@
       "id": "ocr-engine",
       "category": "engines",
       "path": "engines/ocr/README.md",
-      "version": "0.1.0-candidate",
+      "version": "0.2.0-candidate",
       "status": "candidate",
-      "source": "PaddleOCR 3.8.0 / VL v1.8 / PP-OCRv6 medium; upstream CLI integration",
+      "source": "PaddleOCR 3.8.0 official SDK / VL v1.8 / PP-OCRv6 medium",
       "dependencies": [
         "Python 3.11+",
         "PaddleOCR 3.8.0",
         "compatible PaddlePaddle runtime",
         "model weights"
       ],
-      "tests": "Local runtime/model and Taiwan gold-page comparison pending; no auto approval",
-      "consumers": [],
+      "tests": "Contract and actual-model synthetic smoke workflow submitted; runtime and Taiwan gold-page quality pending",
+      "consumers": [
+        "engines/education/analyze_exam_pair.py (candidate)"
+      ],
       "planned": [
         "Education",
         "AI-eBook-Reader",
@@ -286,16 +288,17 @@
       "id": "education-engine",
       "category": "engines",
       "path": "engines/education/README.md",
-      "version": "0.1.0-candidate",
+      "version": "0.2.0-candidate",
       "status": "candidate",
       "source": "DX04L/core-AI education/tools, exact blobs in README",
       "dependencies": [
         "Node.js",
         "Python",
         "PyMuPDF",
-        "authorized archive adapter"
+        "authorized archive adapter",
+        "Shared OCR SDK"
       ],
-      "tests": "Source blob parity check; migration and integration regression pending",
+      "tests": "OCR integration candidate CI submitted; no production switch",
       "consumers": [],
       "planned": [
         "LinFamily learn-hannah"
