@@ -186,21 +186,20 @@
       "id": "scroll-chain",
       "category": "engines",
       "path": "engines/scroll-chain/README.md",
-      "version": "2.0.0-candidate",
-      "status": "candidate",
+      "version": "2.0.0",
+      "status": "merged-pending-production-device-acceptance",
       "source": "CLC-Darren/clc-dx04@72836d0255ec34f46e298b6921ac398233458d52",
       "revision": "eac00218bfd18195b14701550affd2c1084c7fb5",
       "dependencies": [
         "browser DOM"
       ],
-      "tests": "Local Chromium 36/36; DX and LF GitHub browser CI 48/48 each; existing layout/visual checks pass; DX unrelated private checkout 404; preview/device acceptance pending",
+      "tests": "LF #109 and DX #119 preview CI success; 48 scroll + 48 Todo fixture checks, layout/visual, platform registry, Share URL/app cabinet. LF post-merge CI success. DX post-merge CI pending at this record. No actual Android PWA or live widget acceptance.",
       "consumers": [
-        "DX PR #119 candidate",
-        "LF PR #101 candidate"
+        "LF main b4dee4ccd6d4a029adbb09159d91ad663f92a069 (#109), pinned blob 743c9956190c97cd947e6e5ed33258f1b952011f",
+        "DX main cade8393458fc80d3dc1a2ac64db25585213379f (#119), pinned blob 743c9956190c97cd947e6e5ed33258f1b952011f"
       ],
       "planned": [
-        "LF",
-        "DX"
+        "LF/DX production asset and device acceptance"
       ]
     },
     {
