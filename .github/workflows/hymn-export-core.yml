@@ -1,0 +1,20 @@
+name: Hymn and Export core candidates
+on:
+  push:
+    paths: ['engines/hymn/**','engines/export/**','.github/workflows/hymn-export-core.yml']
+  pull_request:
+    paths: ['engines/hymn/**','engines/export/**','.github/workflows/hymn-export-core.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix engines/hymn install --no-audit --no-fund
+      - run: npm --prefix engines/hymn test
+      - run: node --test engines/export/export.test.mjs

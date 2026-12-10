@@ -383,6 +383,42 @@
         "Education",
         "PDF"
       ]
+    },
+    {
+      "id": "hymn-core",
+      "category": "engines",
+      "path": "engines/hymn/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/hymn-system@30fb0aff826567eb9b6edd972136397f4fea340a js/hymn-chords.js; v1 document validation from existing desktop pilot",
+      "dependencies": [
+        "pdf-lib@1.17.1 (file codec evaluation)"
+      ],
+      "tests": "engines/hymn/hymn.test.mjs",
+      "consumers": [],
+      "planned": [
+        "Hymn System web",
+        "Hymn Editor desktop deferred",
+        "AI eBook Reader optional"
+      ]
+    },
+    {
+      "id": "export-core",
+      "category": "engines",
+      "path": "engines/export/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/hymn-system@30fb0aff826567eb9b6edd972136397f4fea340a js/hymn-chords.js + js/hymn-download.js",
+      "dependencies": [
+        "Canvas API"
+      ],
+      "tests": "engines/export/export.test.mjs",
+      "consumers": [],
+      "planned": [
+        "Hymn System",
+        "Shared Markup",
+        "other document hosts"
+      ]
     }
   ]
 }

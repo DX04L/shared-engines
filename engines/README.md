@@ -20,3 +20,6 @@
 - [Testing Engine](testing/README.md): identical runner and self-test candidate; source-of-truth switch pending.
 - [PDF Engine](pdf/README.md): local PDF primitives candidate; consumer migration pending.
 - [Execution Engine](execution/README.md): design only; no runtime.
+
+- [Hymn Core](hymn/README.md) v0.1 candidate: source-preserving document operations and multi-song file codec.
+- [Export Core](export/README.md) v0.1 candidate: existing canvas validation and JPG encoding.
