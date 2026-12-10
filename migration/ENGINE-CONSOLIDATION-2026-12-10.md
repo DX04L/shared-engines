@@ -14,3 +14,6 @@ Public standard Actions are for legitimate CI; private caller reusable workflows
 
 ## Local evidence
 Node 22.16.0 Testing Engine original 3/3 self-tests passed, Python 3.13/PyMuPDF 1.26.7 synthetic PDF parity 1/1 passed. All four Git blobs verified identical to tested files. Candidate-only additive merge is safe to consider; this does not authorize canonical switches, consumer migration or public visibility. No new Actions runs requested. Existing CI checks are not replaced.
+
+## Step 2: shared PDF consumers
+Local before/after synthetic two-page PDF and PNG input matched byte-for-byte outputs and manifests; model constructor settings, existing-output and Git-path guards verified. Node 22 original Testing self-test re-run 3/3, PDF unit 1/1. Shared OCR/education call sites only. Full existing integration CI and real models remain pending. No product or visibility changes.

@@ -356,8 +356,11 @@
         "Python 3.11+",
         "PyMuPDF 1.26.7; upstream license review required before publication"
       ],
-      "tests": "Local Python 3.13 / PyMuPDF 1.26.7: synthetic parity test passed, exact blob match; consumer integration pending",
-      "consumers": [],
+      "tests": "Local exact before/after synthetic PDF and image parity: manifests, native text, raster PNG, candidates, model options and output guards; real OCR and CI pending",
+      "consumers": [
+        "engines/ocr/recognize_pages.py",
+        "engines/education/tools/exam_pdf_triage.py"
+      ],
       "planned": [
         "OCR",
         "Education",
