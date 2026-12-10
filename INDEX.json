@@ -259,6 +259,47 @@
       "compatibility": [
         "engines/arcade/ (legacy consumer/pilot paths retained)"
       ]
+    },
+    {
+      "id": "ocr-engine",
+      "category": "engines",
+      "path": "engines/ocr/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "PaddleOCR 3.8.0 / VL v1.8 / PP-OCRv6 medium; upstream CLI integration",
+      "dependencies": [
+        "Python 3.11+",
+        "PaddleOCR 3.8.0",
+        "compatible PaddlePaddle runtime",
+        "model weights"
+      ],
+      "tests": "Local runtime/model and Taiwan gold-page comparison pending; no auto approval",
+      "consumers": [],
+      "planned": [
+        "Education",
+        "AI-eBook-Reader",
+        "Second Brain",
+        "document workflows"
+      ]
+    },
+    {
+      "id": "education-engine",
+      "category": "engines",
+      "path": "engines/education/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/core-AI education/tools, exact blobs in README",
+      "dependencies": [
+        "Node.js",
+        "Python",
+        "PyMuPDF",
+        "authorized archive adapter"
+      ],
+      "tests": "Source blob parity check; migration and integration regression pending",
+      "consumers": [],
+      "planned": [
+        "LinFamily learn-hannah"
+      ]
     }
   ]
 }
