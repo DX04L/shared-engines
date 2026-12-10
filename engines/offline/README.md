@@ -29,3 +29,5 @@ The generic fallback lists only fresh, explicitly approved public HTML cached in
 
 ## Static application shell (candidate)
 `static-app-shell.v1.js` is a separate dedicated child-scope service worker for local-file applications. Build supplies exact relative asset paths and SHA-256 content digests. Install verifies all bytes with omitted credentials before accepting the new version; no skipWaiting, no dynamic runtime caching, no local document/API access. Cache names include the exact scope; activation removes only old versions of that scope. An explicitly public static app shell is the only supported input, never personal content. Real consumer build, scoped parent-worker coexistence, cold-start and device acceptance required. Generic fixture only; no private consumer code stored here.
+
+Canonical index fetch uses the scope directory URL rather than requesting index.html, to accommodate static-host redirects without following redirects. The browser fixture simulates this canonical redirect.

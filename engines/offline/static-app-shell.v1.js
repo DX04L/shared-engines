@@ -13,7 +13,8 @@
   const prefix='clc-static-shell-v1:'+base.href+':',cacheName=prefix+manifest.version;
   function lookup(request){if(request.method!=='GET')return null;const u=new URL(request.url);if(u.search||u.hash)return null;const href=u.href===base.href&&request.mode==='navigate'?index:u.href;return entries.has(href)?href:null;}
   async function checked(url,fetcher,digest){
-   const r=await fetcher(url,{method:'GET',credentials:'omit',mode:'same-origin',cache:'reload',redirect:'error'});
+   // Static hosting may canonicalize index.html to the directory URL. Fetch that URL directly; never follow redirects.
+   const r=await fetcher(url===index?base.href:url,{method:'GET',credentials:'omit',mode:'same-origin',cache:'reload',redirect:'error'});
    if(!r.ok||r.status!==200||r.redirected||r.type==='opaque'||r.headers.get('cache-control')?.match(/(?:^|,)\s*(?:private|no-store)\b/i)||r.headers.has('set-cookie'))throw Error('Uncacheable asset');
    const bytes=await r.clone().arrayBuffer();if(await digest(bytes)!==entries.get(url))throw Error('Asset integrity mismatch');
    return r;
