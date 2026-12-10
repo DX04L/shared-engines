@@ -17,3 +17,6 @@ Node 22.16.0 Testing Engine original 3/3 self-tests passed, Python 3.13/PyMuPDF 
 
 ## Step 2: shared PDF consumers
 Local before/after synthetic two-page PDF and PNG input matched byte-for-byte outputs and manifests; model constructor settings, existing-output and Git-path guards verified. Node 22 original Testing self-test re-run 3/3, PDF unit 1/1. Shared OCR/education call sites only. Full existing integration CI and real models remain pending. No product or visibility changes.
+
+## Step 3: ownership and safe extraction
+Testing: six consumer blobs identical, canonical maintenance source in Shared Engines; Core AI policy and registry updated PR #9, unit/browser success. Existing Cloudflare build failure also on base; not repaired here. Education: unchanged SchoolExam selection/clock candidate + original synthetic regression with path-only adaptation, local 100 simulations/four modes passed. Do not migrate course content or storage. Offline: five pilot/release branches match shared release-branch navigation/public-reading blobs, but main still older; existing release work is separate and not force-merged here. Public release blocked by targeted audit findings and incomplete history/license review; see PUBLIC-RELEASE-AUDIT-2026-12-10.md.
