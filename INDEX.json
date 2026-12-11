@@ -457,6 +457,25 @@
         "Shared Markup",
         "other document hosts"
       ]
+    },
+    {
+      "id": "budget-engine",
+      "category": "engines",
+      "path": "engines/budget/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "CLC-Darren/clc-sr-portal Christmas budget adapter; new settlement logic",
+      "dependencies": [],
+      "tests": "engines/budget/budget.test.cjs",
+      "consumers": [
+        "SR Christmas candidate branch"
+      ],
+      "planned": [
+        "YA",
+        "SR",
+        "other activity projects"
+      ],
+      "revision": "ec1e267dbcd7e5f9203bdcee4b2851a8145461d1"
     }
   ]
 }
