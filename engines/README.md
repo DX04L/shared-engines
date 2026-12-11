@@ -24,3 +24,5 @@
 - [Hymn Core](hymn/README.md) v0.1 candidate: source-preserving document operations and multi-song file codec.
 
 - [Export Core](export/README.md) v0.1 candidate: existing canvas validation and JPG encoding.
+
+- [Budget Engine](budget/README.md) v1 candidate: forecast/actual, income, optional advance, settlement; SR Christmas branch, pending migration acceptance.
