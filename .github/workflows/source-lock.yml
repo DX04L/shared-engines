@@ -22,4 +22,4 @@ jobs:
       - run: node --test engines/testing/runner.test.mjs
       - run: node --test migration/sync-tool.test.mjs
       - run: node migration/sync-tool.mjs check
-      - run: node --test engines/offline/mounted-guides.test.cjs
+      - run: node --test engines/offline/mounted-guides.test.cjs engines/offline/guide-save.test.cjs
