@@ -280,8 +280,11 @@
     },
     {
       "path": "shared/widgets/assist/assist-bubble.v1.js",
-      "sha": "aa6dba1bdd7ba2ca55f0985fce4b3d258a2c252c",
-      "classification": "legacy-site-adapter-review"
+      "sha": "f24d9e61be11fea339158fa79753af9a94ac9bd3",
+      "classification": "legacy-site-adapter-review",
+      "previous_sha": "aa6dba1bdd7ba2ca55f0985fce4b3d258a2c252c",
+      "source_revision": "6a631acc8f05d04a85ce6063452f728820502110",
+      "note": "Carry latest DX assist runtime, including LF preview hover fix; do not overwrite newer live behavior with older snapshot."
     },
     {
       "path": "shared/widgets/assist/pinky-l.webp",
