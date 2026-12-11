@@ -76,8 +76,11 @@
     },
     {
       "path": "shared/desktop/dashboard-todos.v1.js",
-      "sha": "979cad31500281c89af6b9df3a74f8e31e17477f",
-      "classification": "dependency-review"
+      "sha": "dddbd7f25d0d9a5fef810eeef5abbb5eb61a2c7d",
+      "classification": "dependency-review",
+      "source": "DX04L/LinFamily@0648beb36259a4b4f20ef5925d1c5f94526d5813",
+      "previous_sha": "979cad31500281c89af6b9df3a74f8e31e17477f",
+      "note": "Migration candidate: card-local loading; same runtime as DX candidate. Other source-lock entries retain their original provenance."
     },
     {
       "path": "shared/desktop/dashboard-widgets.v1.css",
@@ -142,7 +145,7 @@
     },
     {
       "path": "shared/header/site-header.v1.js",
-      "sha": "6005aaef81c090528efa1f3da577059695963386",
+      "sha": "cbd75ee538d3235a3c6708e9652756f5cf864f75",
       "classification": "dependency-review"
     },
     {
@@ -277,8 +280,11 @@
     },
     {
       "path": "shared/widgets/assist/assist-bubble.v1.js",
-      "sha": "aa6dba1bdd7ba2ca55f0985fce4b3d258a2c252c",
-      "classification": "legacy-site-adapter-review"
+      "sha": "f24d9e61be11fea339158fa79753af9a94ac9bd3",
+      "classification": "legacy-site-adapter-review",
+      "previous_sha": "aa6dba1bdd7ba2ca55f0985fce4b3d258a2c252c",
+      "source_revision": "6a631acc8f05d04a85ce6063452f728820502110",
+      "note": "Carry latest DX assist runtime, including LF preview hover fix; do not overwrite newer live behavior with older snapshot."
     },
     {
       "path": "shared/widgets/assist/pinky-l.webp",

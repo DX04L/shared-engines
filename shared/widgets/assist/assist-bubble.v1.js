@@ -10,7 +10,8 @@
  *   - 還原預設：拖的時候，預設位置會出現虛線圓框，拖到框附近放開就吸回原位。
  *     另外電腦按右鍵、手機長按不動放開，會跳出小選單「回到預設位置」（長按後一移動就變拖曳，同 iPhone 主畫面圖示）。
  *
- *   const ab = CLCAssist.get({ key, side: 'left', bottom, color });  // 同一頁只有一顆；之後再呼叫回傳同一個（以第一次的設定為準）
+ *   圖示只有「從 LinFamily 進來」才會出現（見 fromLF）；其他地方就算有加選項也不顯示（隱藏功能）。
+ *   const ab = CLCAssist.get({ key, side: 'left', bottom, color, always });  // always: true＝不管從哪進來都顯示（測試頁用）  // 同一頁只有一顆；之後再呼叫回傳同一個（以第一次的設定為準）
  *     key：位置存在 localStorage 的名字（預設 clc_assist）；side：預設貼哪邊；bottom：預設時圓鈕中心離畫面底部幾 px（數字或函式，預設 130＋安全區）
  *   ab.add({ id, label, icon: '<svg…>', onSelect() {}, order: 0, hidden: false })   ab.update(id, { hidden: true, … })   ab.remove(id)
  *   ab.setActive(true|false)   // 音樂播放中：EVE 跟著節奏點頭
@@ -22,10 +23,11 @@
 (function (root) {
   'use strict';
   if (root.CLCAssist) return; // 同一頁被載入兩次（例如音樂和 Brain Dump 各載一次）時，沿用第一份，才不會出現兩顆鈕
-  var inst = null, BUILD = '22';   // 每次改這個檔、換載入網址的 ?v= 時一起加一
+  var inst = null, BUILD = '31';   // 每次改這個檔、換載入網址的 ?v= 時一起加一
   var SV = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
   var I = { reset: SV('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>') };
-  var W = 60, H = 48, B = 40;   // PINKY-L 主鈕寬高（貼邊展開時的標籤）、子按鈕圓直徑
+  var W = 60, H = 48, B = 40, CW = 150, CH = 209;   // CW/CH：浮動時全身貓的大小（頭約是貼邊小頭的兩倍）
+     // PINKY-L 主鈕寬高（貼邊展開時的標籤）、子按鈕圓直徑
   var FONT = 'font:500 14px/1.2 "CLC Arial",Arial,"Microsoft JhengHei","PingFang TC",sans-serif;';
   var CAB_REVEAL = 'width:' + W + 'px;--cab-head-opacity:1;--cab-peek:none;--cab-bg:rgba(102,102,108,.86);' +
     '--cab-blur:blur(10px);--cab-shadow:0 4px 14px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.24);';
@@ -47,11 +49,19 @@
     '.cab-main:focus-visible{' + CAB_REVEAL + 'outline:2px solid #fff;box-shadow:0 0 0 4px #ff3b84}' +
     '@media (hover:hover){.cab-main:hover{' + CAB_REVEAL + '}}' +
     '.cab-main.cab-lift{transition:transform .15s;--cab-peek:none;--cab-head-opacity:1;width:' + W + 'px;border-radius:' + H / 2 + 'px;transform:scale(1.1);--cab-shadow:0 6px 18px rgba(0,0,0,.3)}' +
+    // 貼邊展開＝只有底座色塊、沒有陰影；離開邊（浮動或被拖著）＝沒有色塊，只有一點點陰影，像飄在空中
+    '.cab-main.cab-open .cab-eve,.cab-main.cab-press .cab-eve{filter:none}@media (hover:hover){.cab-main.cab-l:hover .cab-eve,.cab-main.cab-r:hover .cab-eve{filter:none}}' +
+    '.cab-main.cab-free,.cab-main.cab-lift{--cab-bg:transparent;--cab-blur:none;--cab-shadow:none}' +
+    '.cab-main.cab-free .cab-eve,.cab-main.cab-lift .cab-eve{filter:drop-shadow(0 4px 5px rgba(0,0,0,.22))}' +
     // 頭比標籤大一點、往上提，耳朵破格露出標籤上緣；整顆頭輕輕飄（同原型），打開／hover 時開心晃
     '.cab-eve{width:54px;height:48px;margin-top:-9px;overflow:visible;filter:drop-shadow(0 2px 5px rgba(0,0,0,.22));transform:scaleX(var(--cab-facing,1));animation:cabFloat 3.4s ease-in-out infinite}' +
     '@keyframes cabFloat{0%,100%{transform:scaleX(var(--cab-facing,1)) translateY(0) rotate(0)}50%{transform:scaleX(var(--cab-facing,1)) translateY(-2px) rotate(1.2deg)}}' +
     '.cab-main.cab-open .cab-eve,.cab-main.cab-press .cab-eve{animation:cabBob .9s ease-in-out infinite}@media (hover:hover){.cab-main:hover .cab-eve{animation:cabBob .9s ease-in-out infinite}}' +
     '@keyframes cabBob{0%,100%{transform:scaleX(var(--cab-facing,1)) translateY(0) scale(1.03)}50%{transform:scaleX(var(--cab-facing,1)) translateY(-2.5px) scale(1.05)}}' +
+    // 浮動時變全身貓：不要底座色塊、不隨 hover／展開變寬，陰影是貓腳下那圈
+    '.cab-main.cab-cat{width:' + CW + 'px!important;height:' + CH + 'px!important;border-radius:0!important;transition:left .25s ease,top .25s ease,transform .15s!important}' +
+    '.cab-main.cab-cat.cab-lift{transition:transform .15s!important}' +
+    '.cab-main.cab-cat::after{display:none}.cab-main.cab-cat>.cab-cat-svg{width:100%;height:100%;overflow:visible;margin:0;filter:none}.cab-main.cab-cat:focus-visible{box-shadow:none;outline:none}' +
     '.cab-ghost{position:fixed;z-index:2147482999;width:' + W + 'px;height:' + H + 'px;box-sizing:border-box;border-radius:' + H / 2 + 'px;border:2px dashed rgba(120,120,120,.75);' +
     'background:rgba(255,255,255,.18);pointer-events:none;opacity:0;transition:opacity .15s,transform .15s,border-color .15s}' +
     '.cab-ghost.cab-show{opacity:1}.cab-ghost.cab-near{transform:scale(1.15);border-color:#ff3b84;background:rgba(255,59,132,.12)}' +
@@ -59,19 +69,24 @@
     'background:rgba(28,28,28,.9);color:#fff;' + FONT + 'box-shadow:0 4px 14px rgba(0,0,0,.3);white-space:nowrap;-webkit-tap-highlight-color:transparent}' +
     '.cab-ctx svg{width:18px;height:18px}.cab-ctx:disabled{opacity:.6;cursor:default}.cab-ctx:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
     // 弧形子按鈕：從頭像中心彈出來（--fx/--fy＝頭像中心相對這顆的位置）
-    '.cab-item{position:fixed;z-index:2147483001;display:flex;align-items:center;gap:8px;min-height:44px;border:0;margin:0;padding:0;background:none;cursor:pointer;color:#fff;' +
+    '.cab-item{touch-action:none;position:fixed;z-index:2147483001;display:flex;align-items:center;gap:8px;min-height:44px;border:0;margin:0;padding:0;background:none;cursor:pointer;color:#fff;' +
     FONT + '-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;' +
     'opacity:0;transform:rotate(var(--rot,-50deg)) scale(.5);transition:transform .45s cubic-bezier(.22,1.12,.36,1),opacity .22s ease}' +
-    '.cab-item.cab-in{opacity:1;transform:none}.cab-item.cab-rr{flex-direction:row-reverse}.cab-item:focus-visible{outline:none}' +
+    '.cab-item.cab-in{opacity:var(--o,1);transform:none}.cab-item.cab-far .cab-lab{opacity:0!important}.cab-item.cab-far{pointer-events:none}.cab-item.cab-snap{transition:top .28s cubic-bezier(.22,1,.36,1),left .28s cubic-bezier(.22,1,.36,1),right .28s cubic-bezier(.22,1,.36,1),opacity .28s ease,transform .28s ease}.cab-item.cab-rr{flex-direction:row-reverse}.cab-item:focus-visible{outline:none}' +
     '.cab-dot{width:' + B + 'px;height:' + B + 'px;border-radius:50%;display:grid;place-items:center;flex:none;box-sizing:border-box;border:1px solid rgba(255,255,255,.24);' +
     'background:rgba(88,88,94,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .2s,background .2s,border-color .2s}.cab-dot svg{width:18px;height:18px}' +
-    '.cab-lab{padding:5px 11px;border-radius:999px;background:rgba(62,62,68,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.16);font-size:13px}' +
+    '.cab-lab{position:absolute;top:50%;left:calc(100% + 6px);transform:translateY(-50%);padding:3px 8px;border-radius:999px;background:rgba(62,62,68,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);white-space:nowrap;box-shadow:0 1px 5px rgba(0,0,0,.14);font-size:11px;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .15s ease}.cab-rr .cab-lab{left:auto;right:calc(100% + 6px)}' +
+    '.cab-item:focus-visible .cab-lab{opacity:1}' +
     '.cab-item:focus-visible .cab-dot{outline:2px solid #fff;outline-offset:2px;border-color:#ff8ab6}' +
-    '@media (hover:hover){.cab-item:hover .cab-dot{background:rgba(65,65,72,.95);border-color:#ff8ab6;transform:scale(1.08)}.cab-item:hover .cab-lab{background:rgba(42,42,48,.96)}}' +
+    '@media (hover:hover){.cab-item:hover .cab-dot{background:rgba(65,65,72,.95);border-color:#ff8ab6;transform:scale(1.08)}.cab-item:hover .cab-lab{opacity:1;background:rgba(42,42,48,.96)}}' +
     '.cab-item:active .cab-dot{transform:scale(.94)}' +
     '@media (prefers-reduced-motion:reduce){.cab-main,.cab-main::after,.cab-main>*,.cab-item{transition:none}.cab-eve{animation:none!important}}';
 
   // ---------- PINKY-L 的臉：貓耳 EVE（插畫 pinky-l.webp＋SVG 眼睛／耳朵動畫） ----------
+  var BASE = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    try { return new URL('./', s || 'https://clc-dx04.pages.dev/shared/widgets/assist/').href; } catch (_) { return 'https://clc-dx04.pages.dev/shared/widgets/assist/'; }
+  })();
   var ART = (function () {
     var s = document.currentScript && document.currentScript.src;
     try { return new URL('pinky-l.webp?v=1', s || 'https://clc-dx04.pages.dev/shared/widgets/assist/').href; } catch (_) { return 'https://clc-dx04.pages.dev/shared/widgets/assist/pinky-l.webp?v=1'; }
@@ -191,10 +206,37 @@
 
   function create(o) {
     var key = o.key || 'clc_assist';
+    // 規則（Darren 2026-12-07）：PINKY-L 圖示只有「從 LinFamily 進來」才會出現；其他地方（例如直接開 DX）就算頁面有加選項，也是隱藏功能，不顯示。
+    // 判斷方式同 lf-back.js：在 LF 自己的網站、網址帶 ?lfhome=、或這個分頁記得從 LF 進來。測試頁可傳 always: true。
+    function fromLF() {
+      if (o.always === true) return true;
+      try {
+        if ((/^(?:[a-z0-9-]{1,63}\.)?linfamily\.pages\.dev$/.test(location.hostname)) || /^\/lf(?:\/|$)/.test(location.pathname)) return true;
+        if (new URLSearchParams(location.search).get('lfhome')) return true;
+        if (sessionStorage.getItem('lfHome') || sessionStorage.getItem('clc_entry_site') === 'lf') return true;
+      } catch (_) {}
+      return false;
+    }
     var DEF_EDGE = o.side === 'right' ? 'right' : 'left';
-    var hoverMode = /^\/lf(?:\/|$)/.test(location.pathname) || location.hostname === 'linfamily.pages.dev';
+    var hoverMode = /^\/lf(?:\/|$)/.test(location.pathname) || (/^(?:[a-z0-9-]{1,63}\.)?linfamily\.pages\.dev$/.test(location.hostname));
     var hoverTimer = null, hoverOpened = false;
-    var items = [], active = false, hidden = false, isOpen = false, nodes = [];
+    var items = [{ id: 'copy-link', order: 90, label: '複製網址', icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>', onSelect: copyLink }], active = false, hidden = false, isOpen = false, nodes = [], extra = [], off = 0, swiped = false;
+    var MAXV = 4;   // 一次最多顯示 4 格，其餘像滑軌（carousel）往上滑才看得見
+    function pageUrl() {
+      var raw = (document.body && document.body.dataset.lfShareUrl) || window.CLC_SHARE_URL || location.href;
+      try { var r = window.CLCShareURL && window.CLCShareURL.resolve(raw, location.href); if (r) return r; } catch (_) {}
+      try { return new URL(raw, location.href).href; } catch (_) { return location.href; }
+    }
+    function copyLink() {
+      var u = pageUrl();
+      function ok() { fx.emote('happy', 1200); }
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(u).then(ok, fallback); } else fallback();
+      function fallback() {
+        var a = document.createElement('textarea'); a.value = u; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select();
+        var done = false; try { done = document.execCommand('copy'); } catch (_) {} a.remove();
+        if (done) ok(); else window.prompt('請手動複製網址', u);
+      }
+    }
     var sb = safeBottom();
     function defBottom() { var b = o.bottom; return b == null ? 130 + sb : typeof b === 'function' ? b() : b; }   // 130：展開的弧形整條放得下，最下面那顆不會貼底
     // pos：edge＝'left'|'right'（吸邊）或 ''（浮動，用 x）；y＝圓心高度占畫面比例；y＝null＝預設高度
@@ -214,27 +256,62 @@
     document.body.appendChild(main);
     var eve = makeEve(), eveOn = false, oneIcon = null;
 
+    // ---------- 浮動（不貼邊）時換成全身貓：pinky-l-cat.v1.js 第一次需要時才載入，載好前先用小頭 ----------
+    var cat = null, catOn = false, catLoading = false;
+    function wantCat() { return pos.edge === '' && !!cat; }
+    function mw() { return wantCat() ? CW : W; }
+    function mh() { return wantCat() ? CH : H; }
+    var fx = {
+      emote: function (t, ms) { eve.emote(t, ms); if (cat) cat.emote(t, ms); },
+      hold: function (t) { eve.hold(t); if (cat) cat.hold(t); },
+      talk: function (v) { eve.talk(v); if (cat) cat.talk(v); },
+      music: function (v) { eve.music(v); if (cat) cat.music(v); }
+    };
+    function loadCat() {
+      if (cat || catLoading) return; catLoading = true;
+      function done() { if (root.PinkyCat) { cat = root.PinkyCat.make(BASE); cat.music(active); place(); if (isOpen) layout(); } }
+      if (root.PinkyCat) return done();
+      var sc = document.createElement('script'); sc.src = BASE + 'pinky-l-cat.v1.js?v=1'; sc.onload = done; sc.onerror = function () { catLoading = false; };
+      document.head.appendChild(sc);
+    }
+    function syncBody() {
+      if (pos.edge === '') loadCat();
+      var c = wantCat();
+      main.classList.toggle('cab-cat', c);
+      // 小頭和全身貓都留在按鈕裡、只切換顯示（拿掉再放回去，Safari 會把頭殼圖畫成透明、只剩眼睛）
+      if (!eveOn) { main.innerHTML = ''; main.appendChild(eve.el); eveOn = true; oneIcon = null; }
+      if (c && cat.el.parentNode !== main) main.appendChild(cat.el);
+      eve.el.style.display = c ? 'none' : ''; if (cat) cat.el.style.display = c ? '' : 'none'; catOn = c;
+      if (catOn && !main.hidden) cat.wake(); else if (eveOn && !main.hidden) eve.wake();
+    }
     function centerY() { return pos.y == null ? innerHeight - defBottom() : pos.y * innerHeight; }
     function place() {
       main.classList.toggle('cab-l', pos.edge === 'left');
+      main.classList.toggle('cab-free', pos.edge === '');
       main.classList.toggle('cab-r', pos.edge === 'right');
-      main.style.top = Math.min(innerHeight - H - 8, Math.max(8, centerY() - H / 2)) + 'px';
+      syncBody();
+      main.style.top = Math.min(innerHeight - mh() - 8, Math.max(8, centerY() - mh() / 2)) + 'px';
       if (pos.edge === 'left') { main.style.left = '0px'; main.style.right = ''; }
       else if (pos.edge === 'right') { main.style.left = ''; main.style.right = '0px'; }
-      else { main.style.right = ''; main.style.left = Math.min(innerWidth - W - 8, Math.max(8, pos.x * innerWidth - W / 2)) + 'px'; }
+      else { main.style.right = ''; main.style.left = Math.min(innerWidth - mw() - 8, Math.max(8, pos.x * innerWidth - mw() / 2)) + 'px'; }
     }
 
-    function shown() { return items.filter(function (it) { return !it.hidden; }).sort(function (a, b) { return (a.order || 0) - (b.order || 0); }); }
+    // 「複製網址」是每頁都有的內建選項：只有頁面還有別的選項時才出現，不單獨撐出 Pinky 頭像
+    function shown() {
+      var RK = { home: 1, dump: 2, music: 3, 'pinky-ai': 4, 'copy-link': 5 };
+      function rk(it) { return RK[it.id] || 10 + (it.order || 0); }
+      var v = items.filter(function (it) { return !it.hidden; }).sort(function (a, b) { return rk(a) - rk(b); });
+      return v.every(function (it) { return it.id === 'copy-link'; }) ? [] : v;
+    }
     function choices() { return shown(); }
     function render() {
       var v = shown();
-      main.hidden = hidden || !v.length;
+      main.hidden = hidden || !v.length || !fromLF();
       if (!v.length && isOpen) close();
       var one = false;   // 一律顯示 PINKY-L（以前只有一個選項時會改成那個圖示、點了直接執行，看起來像舊版的淡淡小鈕）
       if (one) { if (oneIcon !== v[0].icon) { main.innerHTML = oneIcon = v[0].icon; eveOn = false; } }   // 只有一個選項：顯示那個圖示
-      else if (!eveOn) { main.innerHTML = ''; main.appendChild(eve.el); eveOn = true; oneIcon = null; }
-      if (eveOn && !main.hidden) eve.wake();
-      eve.music(active);
+      else syncBody();
+      fx.music(active);
       main.setAttribute('aria-label', isOpen ? '收起 PINKY-L 選單' : one ? v[0].label : 'PINKY-L 快捷選單');
       main.title = main.getAttribute('aria-label');
       if (one) main.removeAttribute('aria-haspopup'); else main.setAttribute('aria-haspopup', 'menu');
@@ -242,78 +319,164 @@
     }
 
     // ---------- 展開選單：子按鈕排成弧形圍著頭像，朝畫面中間；靠上／靠下時整條弧轉向，避免超出畫面 ----------
-    function clear() { nodes.forEach(function (n) { n.remove(); }); nodes = []; }
+    function clear() { wheel = null; nodes.forEach(function (n) { n.remove(); }); nodes = []; extra.forEach(function (n) { n.remove(); }); extra = []; }
     function center() {   // 用最後位置算（展開動畫中量 rect 會量到一半）
       var r = main.getBoundingClientRect(), my = r.top + r.height / 2;
       if (pos.edge === 'left') return { x: W / 2, y: my, side: 'left' };
       if (pos.edge === 'right') return { x: innerWidth - W / 2, y: my, side: 'right' };
-      var mx = r.left + r.width / 2; return { x: mx, y: my, side: mx < innerWidth / 2 ? 'left' : 'right' };
+      var mx = r.left + r.width / 2, sd = mx < innerWidth / 2 ? 'left' : 'right';
+      if (wantCat()) mx += (sd === 'left' ? 1 : -1) * (CW - W) / 2;   // 全身貓比小頭寬：弧形圓心往外推，選項才不會疊在貓身上
+      return { x: mx, y: my, side: sd };
+    }
+    // ---------- 弧形滾輪：項目沿弧線排，沿弧拖動（手機）／滾輪（桌機）轉動；超出的在邊緣淡出露一點，表示還有 ----------
+    var VIS = 4, MAXN = 8, wheel = null;   // 一次顯示 4 格；最多 8 個項目
+    function wrapRel(rel, N) {   // 7 個以上才繞一整圈：把相對位置折進 [1.5-N/2, 1.5+N/2)
+      var lo = 1.5 - N / 2; return rel - Math.floor((rel - lo) / N) * N;
+    }
+    function wheelPlace(animate) {
+      if (!wheel) return;
+      var N = wheel.list.length, loop = N >= 7, W2 = wheel;
+      W2.nodes.forEach(function (b, i) {
+        var rel = i - off; if (loop) rel = wrapRel(rel, N);
+        var d = Math.max(0, -rel, rel - (VIS - 1));   // 超出 4 格視窗的距離
+        var ang = (W2.a0 + rel * W2.th) * Math.PI / 180;   // 一律沿圓弧排：圓心到圓心的弧距相等
+        var x = W2.cc.x + W2.dir * W2.R * Math.cos(ang), y = W2.cc.y + W2.R * Math.sin(ang);
+        var vis = d < 1.2;
+        b.style.setProperty('--o', vis ? Math.max(0, 1 - d * 0.6).toFixed(2) : '0');
+        b.style.setProperty('--s', vis ? (1 - Math.min(d, 1) * 0.2).toFixed(2) : '.6');
+        b.classList.toggle('cab-far', !vis || d > 0.5);
+        b.tabIndex = d > 0.5 ? -1 : 0;
+        b.classList.toggle('cab-snap', !!animate);
+        b.style.top = (y - 22) + 'px';
+        if (W2.c.side === 'left') b.style.left = (x - B / 2) + 'px'; else b.style.right = (innerWidth - x - B / 2) + 'px';
+      });
     }
     function layout() {
       clear();
-      var c = center(), dir = c.side === 'left' ? 1 : -1, list = choices(), n = list.length;
-      // 弧上固定至少 3 格（上、中、下），從最上面一格開始放；只有 2 個時下面那格空著，弧形才看得出來
-      var N = Math.max(3, n), R = N > 3 ? 88 : 75, span = Math.min(140, 55 * (N - 1)), lo = B / 2 + 16, hi = innerHeight - B / 2 - 32 - sb;   // 底部多留一點（含 iPhone 安全區），太貼底不自然
-      // 角度：0＝水平朝畫面中間，正＝往下；order 大的在最上面（Brain Dump、音樂、🏠 由上往下）
-      var angs = list.map(function (_, i) { return -span / 2 + (n - 1 - i) * span / (N - 1); });
-      // 等高的列：上下間距一樣（純等角度時中間兩顆會隔得比較開，看起來不平均）。
-      // 頭像靠上／靠下放不下時，整排一起往畫面中間平移，弧的半徑跟著放大、圓心仍是頭像，不再整條轉歪。
-      var G = 2 * R * Math.sin(span / 2 * Math.PI / 180) / (N - 1), bias = 0;
-      var dys = angs.map(function (a) { return R * Math.sin(a * Math.PI / 180); });
-      var top = Math.min.apply(null, dys), bot = Math.max.apply(null, dys);
-      dys = dys.map(function (_, j) { return bot - j * G; });   // j＝0（order 最小，🏠）在最下面，一列一列往上
-      top = dys[n - 1]; bot = dys[0];
-      var shift = Math.min(0, hi - (c.y + bot)) || Math.max(0, lo - (c.y + top));
-      dys = dys.map(function (d) { return d + shift; });
-      R = Math.max(R, Math.max.apply(null, dys.map(Math.abs)) / 0.92);
-      angs = dys.map(function (d) { return Math.asin(d / R) * 180 / Math.PI; });
+      var c = center(), dir = c.side === 'left' ? 1 : -1, list = choices().slice(0, MAXN), n = list.length;
+      if (!n) return;
+      off = Math.max(0, Math.min(Math.max(0, n - VIS), off));
+      var lo = B / 2 + 16, hi = innerHeight - B / 2 - 32 - sb;   // 底部多留一點（含 iPhone 安全區）
+      var slots = Math.max(3, Math.min(n, VIS));   // 弧上至少 3 格（上、中、下），從最上面開始放；少於 4 個時下面留空
+      // 圓弧距離照 Henry 調好的舊版（f8ea055）：3 格 R=75、相鄰 55°（弦長 69）；4 格 R=88、同樣弦長 69
+      var R = slots > 3 ? 88 : 75, th = 2 * Math.asin(69 / (2 * R)) * 180 / Math.PI, a0 = -(slots - 1) / 2 * th;
+      var top = R * Math.sin(a0 * Math.PI / 180), bot = R * Math.sin((a0 + (slots - 1) * th) * Math.PI / 180);
+      var shift = Math.min(0, hi - (c.y + bot)) || Math.max(0, lo - (c.y + top));   // 靠上／靠下放不下時，整個圓弧平移（不轉歪）
+      var cc = { x: c.x, y: c.y + shift };
+      var nodesNew = [];
       list.forEach(function (it, i) {
-        var a = (angs[i] + bias) * Math.PI / 180;
-        var x = c.x + dir * R * Math.cos(a), y = Math.max(lo, Math.min(hi, c.y + R * Math.sin(a)));
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'cab-item' + (c.side === 'right' ? ' cab-rr' : ''); b.setAttribute('role', 'menuitem');
-        b.innerHTML = '<span class="cab-dot">' + it.icon + '</span><span class="cab-lab"></span>';
+        b.setAttribute('aria-label', it.label); b.innerHTML = '<span class="cab-dot">' + it.icon + '</span><span class="cab-lab"></span>';
         b.querySelector('.cab-lab').textContent = it.label;
-        b.style.top = (y - 22) + 'px';
-        if (c.side === 'left') b.style.left = (x - B / 2) + 'px'; else b.style.right = (innerWidth - x - B / 2) + 'px';
-        b.style.setProperty('--rot', (-dir * 55) + 'deg');   // 繞著頭像中心從上面沿弧線滑下來
+        var rot0 = -dir * (115 + a0 + i * th);   // 從畫面邊緣（圓弧延長線 115°）沿弧滑進來；收起走同一條路反向
+        b.style.setProperty('--rot', rot0 + 'deg');
         if (hoverMode) {
-          // Begin above Pinky and sweep around its center as a single radial fan.
-          b.style.setProperty('--rot', (-dir * 85) + 'deg');
           b.style.transform = 'rotate(var(--rot)) scale(.82)';
           b.style.transition = 'transform .48s cubic-bezier(.25,.75,.25,1),opacity .32s ease';
           b.style.transitionDelay = '120ms';
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            b.style.transition = 'none'; b.style.transitionDelay = '0ms';
-          }
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) { b.style.transition = 'none'; b.style.transitionDelay = '0ms'; }
           b.addEventListener('pointerenter', cancelHoverClose);
           b.addEventListener('pointerleave', scheduleHoverClose);
-        } else b.style.transitionDelay = ((n - 1 - i) * 45) + 'ms';   // 由上往下依序
-        b.addEventListener('click', function () { close(); if (it.onSelect) it.onSelect(); });
-        document.body.appendChild(b); nodes.push(b);
-        b.style.transformOrigin = (c.x - b.offsetLeft) + 'px ' + (c.y - b.offsetTop) + 'px';   // offset＝未旋轉前的位置
+        } else b.style.transitionDelay = (i * 45) + 'ms';
+        b.addEventListener('click', function () { if (swiped) { swiped = false; return; } close(); if (it.onSelect) it.onSelect(); });
+        b.addEventListener('pointerdown', function (e) { startSwipe(e); });
+        document.body.appendChild(b); nodes.push(b); nodesNew.push(b);
       });
-      requestAnimationFrame(function () { requestAnimationFrame(function () { nodes.forEach(function (n) { n.classList.add('cab-in'); if (hoverMode) n.style.transform = 'none'; }); }); });
+      wheel = { list: list, nodes: nodesNew, c: c, cc: cc, dir: dir, R: R, th: th, a0: a0, D: 69 };
+      wheelPlace(false);
+      nodes.forEach(function (b) { b.style.transformOrigin = (cc.x - b.offsetLeft) + 'px ' + (cc.y - b.offsetTop) + 'px'; });
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        nodes.forEach(function (n) { n.classList.add('cab-in'); if (hoverMode) n.style.transform = 'none'; });
+        setTimeout(function () { wheelPlace(true); }, 700 + nodes.length * 45);   // 進場動畫跑完後才開啟滑動動畫
+      }); });
     }
+    function scroll(d) {   // d＝+1：往下轉一格（露出後面的項目）
+      var n = nodes.length; if (n <= VIS) return;
+      var loop = n >= 7, nx = off + d;
+      if (loop) nx = ((nx % n) + n) % n; else nx = Math.max(0, Math.min(n - VIS, nx));
+      if (nx === off) return; off = nx; wheelPlace(true);
+    }
+    var sw = null;
+    function startSwipe(e) { if (!wheel || nodes.length <= VIS) return; sw = { y: e.clientY, off0: off, moved: false }; }
+    function swipeEnd() {
+      if (!sw) return; var s = sw; sw = null;
+      if (!s.moved) return;
+      var n = nodes.length, loop = n >= 7, t = Math.round(off);
+      off = loop ? ((t % n) + n) % n : Math.max(0, Math.min(n - VIS, t));
+      wheelPlace(true); setTimeout(function () { swiped = false; }, 350);
+    }
+    document.addEventListener('pointermove', function (e) {
+      if (!sw || !isOpen || !wheel) return;
+      var dy = sw.y - e.clientY;   // 往上拖＝往後面的項目走
+      if (!sw.moved && Math.abs(dy) < 8) return;
+      sw.moved = true; swiped = true;
+      var n = nodes.length, v = sw.off0 + dy / wheel.D;
+      if (n >= 7) v = ((v % n) + n) % n; else v = Math.max(-0.3, Math.min(n - VIS + 0.3, v));
+      off = v; wheelPlace(false);
+    });
+    document.addEventListener('pointerup', swipeEnd);
+    document.addEventListener('pointercancel', swipeEnd);
+    // 滾輪：整個選單範圍（貓／頭像＋所有選項外圍再多 36px）都能轉；連續平滑滑動，停下來才靠到最近的一格
+    var wheelSnapT = null;
+    function wheelZone(x, y) {
+      var r = main.getBoundingClientRect(), L = r.left, T = r.top, R = r.right, Bm = r.bottom;
+      nodes.forEach(function (n) { var q = n.getBoundingClientRect(); L = Math.min(L, q.left); T = Math.min(T, q.top); R = Math.max(R, q.right); Bm = Math.max(Bm, q.bottom); });
+      return x >= L - 36 && x <= R + 36 && y >= T - 36 && y <= Bm + 36;
+    }
+    document.addEventListener('wheel', function (e) {
+      if (!isOpen || !nodes.length || !wheelZone(e.clientX, e.clientY)) return;
+      e.preventDefault();
+      var n = nodes.length; if (n <= VIS || !e.deltaY) return;
+      var dy = Math.max(-120, Math.min(120, e.deltaY * (e.deltaMode === 1 ? 33 : 1)));
+      off += dy / 320;   // 一格滾輪約轉 0.3 個項目；觸控板的小幅度會連續累加
+      off = n >= 7 ? ((off % n) + n) % n : Math.max(0, Math.min(n - VIS, off));
+      wheelPlace(false);
+      clearTimeout(wheelSnapT);
+      wheelSnapT = setTimeout(function () {
+        off = Math.round(off); off = n >= 7 ? ((off % n) + n) % n : Math.max(0, Math.min(n - VIS, off));
+        wheelPlace(true);
+      }, 160);
+    }, { passive: false });
+    // 展開後 8 秒沒人碰（沒有點、拖、滾、按鍵，滑鼠也不在選單上）就自動收回
+    var idleTimer = null, IDLE_MS = 8000;
+    function armIdle() {
+      clearTimeout(idleTimer); if (!isOpen) return;
+      idleTimer = setTimeout(function () {
+        if (!isOpen) return;
+        if (sw || main.matches(':hover') || nodes.some(function (n) { return n.matches(':hover'); })) return armIdle();
+        close();
+      }, IDLE_MS);
+    }
+    ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart'].forEach(function (t) {
+      document.addEventListener(t, function (e) { if (isOpen && e.target && e.target.closest && (e.target === main || main.contains(e.target) || e.target.closest('.cab-item'))) armIdle(); }, { passive: true, capture: true });
+    });
     function open(focusFirst) {
       if (isOpen || main.hidden) return;
-      isOpen = true; main.classList.add('cab-open'); main.setAttribute('aria-expanded', 'true');
-      eve.emote('happy', 1500);
+      isOpen = true; off = 0; main.classList.add('cab-open'); main.setAttribute('aria-expanded', 'true');
+      fx.emote('happy', 1500);
+      armIdle();
       render();
-      if (focusFirst && nodes.length) nodes[nodes.length - 1].focus();
+      if (focusFirst && nodes.length) nodes[0].focus();
     }
     function close() {
-      cancelHoverClose(); hoverOpened = false;
+      cancelHoverClose(); hoverOpened = false; clearTimeout(idleTimer);
       if (!isOpen) return;
       var had = nodes.indexOf(document.activeElement) >= 0;
       isOpen = false; main.classList.remove('cab-open'); main.setAttribute('aria-expanded', 'false');
-      if (hoverMode && nodes.length) {
-        var outgoing = nodes; nodes = [];
-        outgoing.forEach(function (n) {
-          n.style.pointerEvents = 'none'; n.tabIndex = -1; n.style.transitionDelay = '0ms';
-          n.style.transform = 'rotate(var(--rot)) scale(.82)'; n.classList.remove('cab-in');
+      extra.forEach(function (n) { n.remove(); }); extra = [];
+      if (nodes.length) {   // 收起：沿進場同一條弧反向滑回頭像（順序也反過來）
+        var outgoing = nodes, cc = wheel && wheel.cc, n = outgoing.length; nodes = []; wheel = null;
+        extra.forEach(function (x) { x.remove(); }); extra = [];
+        outgoing.forEach(function (b, i) {
+          if (cc) b.style.transformOrigin = (cc.x - b.offsetLeft) + 'px ' + (cc.y - b.offsetTop) + 'px';
+          b.style.pointerEvents = 'none'; b.tabIndex = -1;
+          b.classList.remove('cab-snap');
+          if (hoverMode) b.style.transition = 'transform .48s cubic-bezier(.25,.75,.25,1),opacity .32s ease';
+          b.style.transitionDelay = ((n - 1 - i) * 45) + 'ms';
+          b.style.transform = 'rotate(var(--rot)) scale(.5)'; b.classList.remove('cab-in');
         });
-        setTimeout(function () { outgoing.forEach(function (n) { n.remove(); }); }, 500);
+        setTimeout(function () { outgoing.forEach(function (b) { b.remove(); }); }, 600 + n * 45);
       } else clear();
       render();
       if (had) main.focus();
@@ -324,7 +487,7 @@
     }
     function cancelHoverClose() { clearTimeout(hoverTimer); hoverTimer = null; }
     function scheduleHoverClose(e) {
-      if (!hoverMode || !hoverOpened || (e && e.pointerType !== 'mouse')) return;
+      return;   // 選單展開後不因為滑鼠離開就縮回，只有點外面、Esc 或選了項目才收（要來得及點選單）
       cancelHoverClose();
       hoverTimer = setTimeout(function () {
         if (hold || lifted) return;
@@ -335,7 +498,7 @@
       if (e.pointerType !== 'mouse' || lifted || hold || ctx) return;
       cancelHoverClose();
       if (!isOpen && hoverMode) { hoverOpened = true; open(false); }
-      else if (!isOpen) eve.emote('happy', 1300);
+      else if (!isOpen) fx.emote('happy', 1300);
     });
     main.addEventListener('pointerleave', scheduleHoverClose);
     // ---------- 拖曳：手機按住 0.3 秒、電腦直接拖 ----------
@@ -371,9 +534,12 @@
       sx = e.clientX; sy = e.clientY; dx = sx - (r.left + r.width / 2); dy = sy - (r.top + r.height / 2);
       lifted = false; moved = false; dragged = false; hideCtx(); main.classList.add('cab-press');
       try { main.setPointerCapture(e.pointerId); } catch (_) {}
+      if (cat && wantCat()) cat.press(e.clientX, e.clientY);
       hold = e.pointerType === 'mouse' ? 'mouse' : setTimeout(lift, 300);
     });
     main.addEventListener('pointermove', function (e) {
+      if (cat && wantCat() && !lifted && e.pointerType === 'mouse') cat.hover(e.clientX, e.clientY);
+      if (lifted && moved && cat && wantCat()) cat.sway(e.movementX || 0);
       if (!hold) return;
       var d = Math.hypot(e.clientX - sx, e.clientY - sy);
       if (hold === 'mouse' && !lifted && d > 6) lift();
@@ -381,28 +547,29 @@
       if (!moved && d < 10) return;   // 長按後還沒移動：先不動（放開＝跳出小選單）
       moved = true; e.preventDefault();
       main.classList.remove('cab-l', 'cab-r');
-      var cx = Math.min(innerWidth - W / 2, Math.max(W / 2, e.clientX - dx)), cy = Math.min(innerHeight - H / 2, Math.max(H / 2, e.clientY - dy));
-      main.style.right = ''; main.style.left = (cx - W / 2) + 'px'; main.style.top = (cy - H / 2) + 'px';
+      var cx = Math.min(innerWidth - mw() / 2, Math.max(mw() / 2, e.clientX - dx)), cy = Math.min(innerHeight - mh() / 2, Math.max(mh() / 2, e.clientY - dy));
+      main.style.right = ''; main.style.left = (cx - mw() / 2) + 'px'; main.style.top = (cy - mh() / 2) + 'px';
       var h = home(), n = Math.hypot(cx - h.x, cy - h.y) < 56;
       if (n !== near) { near = n; ghost.classList.toggle('cab-near', n); if (n && navigator.vibrate) navigator.vibrate(8); }
     });
     function drop() {
-      main.classList.remove('cab-press');
+      main.classList.remove('cab-press'); if (cat) { cat.pet(false); cat.sway(0); }
       if (hold && hold !== 'mouse') clearTimeout(hold);
       hold = null;
       if (!lifted) return;
       lifted = false; dragged = true; main.classList.remove('cab-lift'); ghost.classList.remove('cab-show', 'cab-near'); ghost.remove();
       if (!moved) { near = false; place(); showCtx(); return; }   // 長按不動放開：小選單
       var r = main.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-      // 拖到虛線框附近＝回預設；其他一律吸到最近的一邊
-      pos = near ? { edge: DEF_EDGE, y: null } : { edge: cx < innerWidth / 2 ? 'left' : 'right', y: cy / innerHeight };
+      // 拖到虛線框附近＝回預設；靠近左右邊（SNAP 內）＝吸邊；放在畫面中間＝不吸附，變成全身貓飄在那裡
+      var SNAP = 90;
+      pos = near ? { edge: DEF_EDGE, y: null } : (cx < SNAP || cx > innerWidth - SNAP) ? { edge: cx < innerWidth / 2 ? 'left' : 'right', y: cy / innerHeight } : { edge: '', x: cx / innerWidth, y: cy / innerHeight };
       near = false; save(); place(); render();
     }
     main.addEventListener('pointerup', drop);
     main.addEventListener('pointercancel', drop);
     main.addEventListener('contextmenu', function (e) { e.preventDefault(); if (ptype !== 'touch' && ptype !== 'pen') showCtx(); });   // 電腦右鍵
     // 快速回首頁（只限電腦）：滑鼠雙擊頭像，或按 Alt＋H；執行選單裡的「回主畫面」（沒有這一項＝已經在首頁，就只開心一下）
-    function goHome() { var h = items.filter(function (it) { return it.id === 'home' && !it.hidden; })[0]; close(); if (h && h.onSelect) h.onSelect(); else eve.emote('happy', 1200); }
+    function goHome() { var h = items.filter(function (it) { return it.id === 'home' && !it.hidden; })[0]; close(); if (h && h.onSelect) h.onSelect(); else fx.emote('happy', 1200); }
     main.addEventListener('dblclick', function (e) { if (ptype !== 'mouse' || dragged) return; e.preventDefault(); goHome(); });
     document.addEventListener('keydown', function (e) {
       if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.code !== 'KeyH' || main.hidden) return;
@@ -414,7 +581,8 @@
     // 點外面就收起（不擋住被點的東西）；Esc 收起；方向鍵在選項間移動
     document.addEventListener('pointerdown', function (e) {
       if (ctx && e.target !== ctx && !ctx.contains(e.target)) hideCtx();
-      if (isOpen && e.target !== main && nodes.indexOf(e.target.closest && e.target.closest('.cab-item')) < 0) close();
+      var ci = e.target.closest && e.target.closest('.cab-item');
+      if (isOpen && e.target !== main && nodes.indexOf(ci) < 0 && extra.indexOf(ci) < 0) close();
     }, true);
     // 點到頁面裡的 iframe（影片、嵌入的頁面）時，點擊不會傳到這一頁；焦點跑進 iframe 也算點外面
     addEventListener('blur', function () {
@@ -427,7 +595,8 @@
       var i = nodes.indexOf(document.activeElement);
       if (i < 0 || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
       e.preventDefault();
-      var step = e.key === 'ArrowUp' ? 1 : -1;   // 弧上 order 小的在下面
+      var step = e.key === 'ArrowUp' ? -1 : 1;
+      var j = i + step; if (j >= 0 && j < nodes.length && nodes[j].tabIndex < 0) { scroll(step); }
       nodes[(i + step + nodes.length) % nodes.length].focus();
     });
     addEventListener('resize', function () { hideCtx(); place(); if (isOpen) layout(); });
@@ -440,9 +609,9 @@
       update: function (id, patch) { var i = find(id); if (i >= 0) { Object.assign(items[i], patch); render(); } return this; },
       remove: function (id) { var i = find(id); if (i >= 0) { items.splice(i, 1); render(); } return this; },
       setActive: function (v) { active = !!v; render(); return this; },
-      setTalking: function (v) { eve.talk(v); return this; },
-      emote: function (type, ms) { eve.emote(type, ms); return this; },
-      mood: function (type) { eve.hold(type); return this; },
+      setTalking: function (v) { fx.talk(v); return this; },
+      emote: function (type, ms) { fx.emote(type, ms); return this; },
+      mood: function (type) { fx.hold(type); return this; },
       faces: function () { return eve.list(); },
       hide: function (v) { hidden = !!v; if (hidden) close(); render(); return this; },
       open: function () { open(false); }, close: close,

@@ -165,22 +165,28 @@
       "dependencies": [
         "Service Worker",
         "Cache Storage API",
-        "explicit public response opt-in"
+        "explicit public response opt-in",
+        "IndexedDB (explicit public raster pages)"
       ],
-      "tests": "6 shared unit + 2 scope integration tests, real Chromium offline navigation on all 4 consumer pilot branches (2026-12-09); production preview/device acceptance pending",
+      "tests": "LF real two-scope browser worker upgrade, offline JS execution, downloaded page/timestamp preservation, deployed five-scope public reading, QT, Hymn, and original Proverbs ebook offline page turning: CI 48399983955. All five candidate vendor integration suites passed; signed-in device and release gates pending.",
       "consumers": [
-        "LF pilot",
-        "DX pilot",
-        "SR pilot",
-        "YA pilot"
+        "LF integration",
+        "DX integration",
+        "SR integration",
+        "YA integration",
+        "Hymn System pilot",
+        "LF Daily QT public reading pilot",
+        "LF Proverbs ebook"
       ],
       "planned": [
         "LF",
         "DX",
         "SR",
-        "YA"
+        "YA",
+        "Hymn System",
+        "other Apps by policy"
       ],
-      "revision": "d6d0873deb63c9e707e1f7537657225d4c19adcf",
+      "revision": "6ad3ff76f18d3c7bc0c0c9784fdd3d49dcd75467",
       "releaseBranchAudit": {
         "sharedRevision": "e64c1758e020ce8e10bd1a17551019c66f86d9f6",
         "navigationBlob": "256bbcefffa02b7fb6b38093a54f687d1ee7f5a4",

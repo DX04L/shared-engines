@@ -1,9 +1,42 @@
+/* Scope-aware, explicitly known platform origins. Never use arbitrary lfhome values. */
+function offlineHomeURLs(base) {
+  const lf = 'linfamily.pages.dev', dx = 'clc-dx04.pages.dev';
+  const host = base.hostname;
+  const match = /^([a-z0-9-]{1,63})\.(linfamily|clc-dx04|clc-sr-portal|clc-ya-portal)\.pages\.dev$/.exec(host);
+  const alias = match ? match[1] + '.' : '';
+  const lfOrigin = 'https://' + alias + lf;
+  const dxOrigin = 'https://' + alias + dx;
+  const allowed = [lfOrigin + '/', dxOrigin + '/lf/'];
+  const defaultHome = host === alias + lf ? base.origin + '/' : host === alias + dx ? base.origin + '/lf/' : lfOrigin + '/';
+  return {allowed, defaultHome};
+}
+// Expose only prepared, still-valid public guides in explicitly configured child scopes.
+// Never fetch, register or clear a child's worker/cache from its parent.
+async function mountedOfflineGuides(base, entries) {
+  const result=[];
+  for(const item of entries||[]){
+    if(!/^(?:[a-z0-9-]+\/)+$/.test(item.path))continue;
+    const child=new URL(item.path,base);
+    if(child.origin!==base.origin||!child.pathname.startsWith(base.pathname)||child.pathname===base.pathname)continue;
+    const key='clc-offline-'+child.pathname+'-5-integration';
+    try{
+      if(!(await caches.keys()).includes(key))continue;
+      const guide=createOfflineReading([{path:'offline/',kind:'page',label:item.label}],child,key);
+      result.push(...await guide.availablePages());
+    }catch(_){}
+  }
+  return result;
+}
+
 /* CLC 離線導覽 v2 candidate. Load public-reading.v1.js first. */
 function installOfflineNavigation(config) {
   const base = new URL('./', self.registration.scope);
   const urlFor = path => new URL(path, base).href;
   const prefix = 'clc-offline-' + base.pathname + '-';
-  const cacheName = prefix + config.version;
+  // The old mixed cache name is now a stable public-reading namespace for compatibility.
+  // Only program assets follow the release version; user downloads are not release assets.
+  const publicCacheName = prefix + '5-integration';
+  const cacheName = prefix + 'assets-' + config.version;
   const assets = new Map((config.assets || []).map(path => [urlFor(path), path]));
 
   const publicReading = config.publicReading || [];
@@ -11,7 +44,7 @@ function installOfflineNavigation(config) {
     const section = new URL(item.path, base).pathname.slice(base.pathname.length).split('/')[0];
     if ((config.exclude || []).includes(section)) throw new Error('Offline entry crosses excluded section');
   }
-  const reading = createOfflineReading(publicReading, base, cacheName);
+  const reading = createOfflineReading(publicReading, base, publicCacheName);
   const safeHtml = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
   self.addEventListener('install', event => {
@@ -31,7 +64,8 @@ function installOfflineNavigation(config) {
   self.addEventListener('activate', event => {
     event.waitUntil((async () => {
       const keys = await caches.keys();
-      await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)));
+      await reading.prune(); // Keep only fresh, still-allowed public copies, preserve original timestamps.
+      await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName && key !== publicCacheName).map(key => caches.delete(key)));
       await self.clients.claim();
     })());
   });
@@ -68,6 +102,9 @@ function installOfflineNavigation(config) {
       }
 
       const savedPages = await reading.availablePages();
+      // Only links from child guides explicitly prepared in this same origin.
+      const childGuides = await mountedOfflineGuides(base, config.mountedReading);
+      savedPages.push(...childGuides);
       const library = savedPages.length ? '<section aria-label="已儲存的公開頁面"><h2>可離線閱讀</h2><ul>' +
         savedPages.map(item => '<li><a href="' + safeHtml(item.url) + '">' + safeHtml(item.label) + '</a><br><small>上次更新：' +
           safeHtml(new Date(item.updatedAt).toLocaleString('zh-TW', {timeZone:'Asia/Taipei'})) + '</small></li>').join('') +
@@ -75,23 +112,19 @@ function installOfflineNavigation(config) {
       const entrance = /^(index(?:\.html)?)?$/.test(path);
       const family = config.family && entrance;
       const retry = urlFor('./');
-      const lfOrigin = config.familyOrigin || 'https://linfamily.pages.dev';
-      const dxOrigin = config.desktopOrigin || 'https://clc-dx04.pages.dev';
-      const familyHome = base.origin === dxOrigin ? dxOrigin + '/lf/' : lfOrigin + '/';
-      let home = config.family ? retry : familyHome;
-      if (!config.family) {
-        const requested = url.searchParams.get('lfhome');
-        try {
-          const target = new URL(requested);
-          if (target.origin === lfOrigin && /^\/(?:index(?:\.html)?)?$/.test(target.pathname)) home = lfOrigin + '/';
-          if (target.origin === dxOrigin && /^\/lf(?:\/(?:index(?:\.html)?)?)?$/.test(target.pathname)) home = dxOrigin + '/lf/';
+      const homes = offlineHomeURLs(base);
+      const requestedHome = url.searchParams.get('lfhome');
+      let home = config.family ? retry : homes.defaultHome;
+      if (!config.family && requestedHome) {
+        try { const target = new URL(requestedHome); const normalized = target.origin + target.pathname.replace(/index\.html$/, '');
+          if (!target.username && !target.password && homes.allowed.includes(normalized)) home = normalized;
         } catch (_) {}
       }
       const scripts = family ? [...assets.keys()].map(src => '<script defer src="' + src + '"></script>').join('') : '';
-      const homeLink = family ? '' : '<p><a id="offline-home" href="' + home + '">🏠 回 LinFamily 首頁</a></p>';
+      const homeLink = family ? '' : '<p><a id="offline-home" href="' + safeHtml(home) + '">🏠 回 LinFamily 首頁</a></p>';
       const retryLink = entrance ? '' : '<p><a href="' + retry + '">回本站入口</a></p>';
       const sessionHome = config.family || url.searchParams.has('lfhome') ? '' :
-        `<script>try{const h=sessionStorage.getItem('lfHome');if(['https://linfamily.pages.dev/','https://clc-dx04.pages.dev/lf/'].includes(h))document.getElementById('offline-home').href=h}catch(_){}</script>`;
+        `<script>try{const h=sessionStorage.getItem('lfHome');if(${JSON.stringify(homes.allowed)}.includes(h))document.getElementById('offline-home').href=h}catch(_){}</script>`;
       return new Response(`<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
 <title>${config.title} · 離線</title><style>body{font:16px system-ui;margin:2rem auto;padding:0 1rem;max-width:42rem}li{margin:.7rem 0}</style>
@@ -104,3 +137,5 @@ ${library}${homeLink}${retryLink}</main>${sessionHome}${scripts}</html>`, {
     })());
   });
 }
+
+if (typeof module !== 'undefined') module.exports = {offlineHomeURLs};
