@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict'),B=require('./budget.v1.js');
+const base=()=>B.normalize({raffle:6000,misc:3000,donation:10000});
+test('legacy and empty arrays',()=>{assert.equal(base().expenses[0].amount,6000);assert.equal(B.normalize({expenses:[]}).expenses.length,0)});
+test('blank vs zero and copy missing only',()=>{const b=base();assert.equal(B.summarize(20000,b).actualNet,null);b.expenses[0].actual=0;B.copyMissing(b,20000);assert.equal(b.expenses[0].actual,0);assert.equal(b.expenses[1].actual,3000)});
+test('variance, deficit, refund, balance and pending advance',()=>{const b=base();b.expenses[0].actual=0;B.copyMissing(b,20000);assert.equal(B.summarize(20000,b).variance,-6000);assert.equal(B.summarize(20000,b).reimburse,13000);b.advanceEnabled=true;b.advance=15000;assert.equal(B.summarize(20000,b).refund,2000);b.advance=13000;assert.equal(B.summarize(20000,b).settlement,0);b.advance=null;assert.equal(B.summarize(20000,b).settlement,null)});
+test('income types, amount validation',()=>{assert.equal(B.summarize(20000,{...base(),fees:1000}).income,11000);assert.equal(B.amount(-1),null);assert.equal(B.amount(0),0);assert.equal(B.amount(''),null)});
+test('surplus without advance is not a refund',()=>{const b=B.normalize({expenses:[],donation:12000,mealActual:10000});const t=B.summarize(10000,b);assert.equal(t.surplus,2000);assert.equal(t.refund,null);assert.equal(t.reimburse,0)});
