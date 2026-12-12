@@ -11,7 +11,7 @@
       const members=[...new Set((Array.isArray(f.members)?f.members:[]).filter(isId))].filter(id=>!seen.has(id));
       if(members.length<2)continue;
       ids.add(f.id);members.forEach(id=>seen.add(id));
-      out.push({id:f.id,name:title(f.name),color:COLORS.includes(f.color)?f.color:"default",members});
+      out.push({id:f.id,name:title(f.name),color:COLORS.includes(f.color)?f.color:"default",members,anchor:members.includes(f.anchor)?f.anchor:members[0]});
     }
     return out;
   }
@@ -22,7 +22,7 @@
     switch(a.type){
       case "create":
         if(!isId(a.id)||folders.some(x=>x.id===a.id)||a.source===a.target||!permitted(a.source)||!permitted(a.target)||owner(a.source)||owner(a.target))return folders;
-        return [...folders,{id:a.id,name:"",color:"default",members:[a.target,a.source]}];
+        return [...folders,{id:a.id,name:"",color:"default",members:[a.target,a.source],anchor:a.target}];
       case "add":
         if(!f)return folders;
         for(const id of Array.isArray(a.members)?a.members:[])if(permitted(id)&&!owner(id))f.members.push(id);
@@ -106,6 +106,7 @@
       for(const id of f.members){
         const app=available.get(id);if(!app)continue;
         const b=node(doc,"div","af-app");
+        let suppressUntil=0;
         b.dataset.appId=id;
         const real=typeof app.makeTile==="function"?app.makeTile():null;
         if(real){
@@ -113,7 +114,7 @@
           b.addEventListener("click",e=>{
             const link=e.target.closest("a[href]");
             if(activeDrag){e.preventDefault();e.stopPropagation();return;}
-            if(link && !link.classList.contains("dk-entry-trigger"))close();
+            if(link && !link.classList.contains("dk-entry-trigger") && Date.now()>=suppressUntil)close();
           },true);
         }else{
           const trigger=button(doc,"af-launch","",()=>{if(activeDrag)return;const current=apps().get(id);if(!current)return;close();current.launch?.();});
@@ -122,9 +123,9 @@
         if(editable){
           b.draggable=true;
           b.addEventListener("dragstart",e=>{activeDrag=id;e.dataTransfer?.setData("text/plain",id);if(e.dataTransfer)e.dataTransfer.effectAllowed="move";});
-          b.addEventListener("dragend",()=>{activeDrag=null;});
+          b.addEventListener("dragend",e=>{const dragged=activeDrag;activeDrag=null;if(dragged===id&&e.dataTransfer?.dropEffect==="none"&&e.clientX&&e.clientY&&!doc.elementFromPoint(e.clientX,e.clientY)?.closest(".af-panel")){apply({type:"remove",folderId:f.id,member:id});paint();}});
           b.addEventListener("dragover",e=>{if(activeDrag)e.preventDefault();});
-          b.addEventListener("drop",e=>{if(!activeDrag)return;e.preventDefault();const next=f.members.filter(x=>x!==activeDrag);next.splice(f.members.indexOf(id),0,activeDrag);activeDrag=null;apply({type:"reorder",folderId:f.id,members:next});paint();});
+          b.addEventListener("drop",e=>{if(!activeDrag)return;e.preventDefault();if(activeDrag===id){activeDrag=null;return;}const next=f.members.filter(x=>x!==activeDrag);next.splice(f.members.indexOf(id),0,activeDrag);activeDrag=null;apply({type:"reorder",folderId:f.id,members:next});paint();});
           const memberMenu=()=>{
             d.querySelectorAll(".af-member-menu").forEach(m=>m.remove());
             const menu=node(doc,"div","af-member-menu"),pos=f.members.indexOf(id);
@@ -134,7 +135,7 @@
             menu.append(button(doc,"","移出資料夾",()=>{apply({type:"remove",folderId:f.id,member:id});paint();}),button(doc,"","取消",()=>menu.remove()));b.after(menu);
           };
           b.addEventListener("contextmenu",e=>{e.preventDefault();memberMenu();});
-          let hold=null,touch=null,suppressUntil=0;
+          let hold=null,touch=null;
           b.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||e.target.closest(".af-member-control"))return;touch={x:e.clientX,y:e.clientY};hold=setTimeout(()=>{activeDrag=id;suppressUntil=Date.now()+1000;root.navigator?.vibrate?.(12);b.classList.add("af-moving");},500);});
           b.addEventListener("pointermove",e=>{if(touch&&!activeDrag&&Math.hypot(e.clientX-touch.x,e.clientY-touch.y)>12){clearTimeout(hold);touch=null;}});
           b.addEventListener("pointerup",e=>{clearTimeout(hold);if(activeDrag===id&&touch){const hit=doc.elementFromPoint(e.clientX,e.clientY),target=hit?.closest(".af-app[data-app-id]");const far=Math.hypot(e.clientX-touch.x,e.clientY-touch.y)>20;activeDrag=null;b.classList.remove("af-moving");suppressUntil=Date.now()+700;if(far&&target&&target.dataset.appId!==id){const next=f.members.filter(x=>x!==id);next.splice(f.members.indexOf(target.dataset.appId),0,id);apply({type:"reorder",folderId:f.id,members:next});paint();}else if(far&&!hit?.closest(".af-panel")){apply({type:"remove",folderId:f.id,member:id});paint();}else memberMenu();}touch=null;});
