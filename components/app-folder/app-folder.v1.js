@@ -57,7 +57,7 @@
     const apps=()=>new Map(o.getApps().filter(x=>x&&isId(x.id)).map(x=>[x.id,x]));
     const get=id=>folders().find(f=>f.id===id);
     const label=f=>f.name||"資料夾";
-    const apply=a=>{if(!canEdit())return;return o.onChange(change(folders(),a,new Set(apps().keys())),a);};
+    const apply=a=>{if(!canEdit())return;const allowed=new Set(apps().keys());const current=folders();const prepared=a.type==="create"||a.type==="add"?change(current,{type:"prune"},allowed):current;return o.onChange(change(prepared,a,allowed),a);};
     function icon(app){
       const e=node(doc,"span","af-icon");
       if(app&&typeof app.makeIcon==="function"){const i=app.makeIcon();if(i)e.append(i);}
@@ -105,15 +105,42 @@
       const grid=node(doc,"div","af-grid");
       for(const id of f.members){
         const app=available.get(id);if(!app)continue;
-        const b=button(doc,"af-app","",()=>{if(activeDrag)return;const current=apps().get(id);if(!current)return;close();current.launch();});
-        b.dataset.appId=id;b.append(icon(app),node(doc,"span","af-label",app.name||id));
+        const b=node(doc,"div","af-app");
+        b.dataset.appId=id;
+        const real=typeof app.makeTile==="function"?app.makeTile():null;
+        if(real){
+          b.append(real);
+          b.addEventListener("click",e=>{
+            const link=e.target.closest("a[href]");
+            if(activeDrag){e.preventDefault();e.stopPropagation();return;}
+            if(link && !link.classList.contains("dk-entry-trigger"))close();
+          },true);
+        }else{
+          const trigger=button(doc,"af-launch","",()=>{if(activeDrag)return;const current=apps().get(id);if(!current)return;close();current.launch?.();});
+          trigger.append(icon(app),node(doc,"span","af-label",app.name||id));b.append(trigger);
+        }
         if(editable){
           b.draggable=true;
           b.addEventListener("dragstart",e=>{activeDrag=id;e.dataTransfer?.setData("text/plain",id);if(e.dataTransfer)e.dataTransfer.effectAllowed="move";});
           b.addEventListener("dragend",()=>{activeDrag=null;});
           b.addEventListener("dragover",e=>{if(activeDrag)e.preventDefault();});
           b.addEventListener("drop",e=>{if(!activeDrag)return;e.preventDefault();const next=f.members.filter(x=>x!==activeDrag);next.splice(f.members.indexOf(id),0,activeDrag);activeDrag=null;apply({type:"reorder",folderId:f.id,members:next});paint();});
-          b.addEventListener("contextmenu",e=>{e.preventDefault();const menu=node(doc,"div","af-member-menu");menu.append(button(doc,"","移出資料夾",()=>{apply({type:"remove",folderId:f.id,member:id});paint();}),button(doc,"","取消",()=>menu.remove()));b.after(menu);});
+          const memberMenu=()=>{
+            d.querySelectorAll(".af-member-menu").forEach(m=>m.remove());
+            const menu=node(doc,"div","af-member-menu"),pos=f.members.indexOf(id);
+            const move=offset=>{const next=f.members.slice(),j=pos+offset;[next[pos],next[j]]=[next[j],next[pos]];apply({type:"reorder",folderId:f.id,members:next});paint();};
+            if(pos>0)menu.append(button(doc,"","往前移動",()=>move(-1)));
+            if(pos<f.members.length-1)menu.append(button(doc,"","往後移動",()=>move(1)));
+            menu.append(button(doc,"","移出資料夾",()=>{apply({type:"remove",folderId:f.id,member:id});paint();}),button(doc,"","取消",()=>menu.remove()));b.after(menu);
+          };
+          b.addEventListener("contextmenu",e=>{e.preventDefault();memberMenu();});
+          let hold=null,touch=null,suppressUntil=0;
+          b.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"||e.target.closest(".af-member-control"))return;touch={x:e.clientX,y:e.clientY};hold=setTimeout(()=>{activeDrag=id;suppressUntil=Date.now()+1000;root.navigator?.vibrate?.(12);b.classList.add("af-moving");},500);});
+          b.addEventListener("pointermove",e=>{if(touch&&!activeDrag&&Math.hypot(e.clientX-touch.x,e.clientY-touch.y)>12){clearTimeout(hold);touch=null;}});
+          b.addEventListener("pointerup",e=>{clearTimeout(hold);if(activeDrag===id&&touch){const hit=doc.elementFromPoint(e.clientX,e.clientY),target=hit?.closest(".af-app[data-app-id]");const far=Math.hypot(e.clientX-touch.x,e.clientY-touch.y)>20;activeDrag=null;b.classList.remove("af-moving");suppressUntil=Date.now()+700;if(far&&target&&target.dataset.appId!==id){const next=f.members.filter(x=>x!==id);next.splice(f.members.indexOf(target.dataset.appId),0,id);apply({type:"reorder",folderId:f.id,members:next});paint();}else if(far&&!hit?.closest(".af-panel")){apply({type:"remove",folderId:f.id,member:id});paint();}else memberMenu();}touch=null;});
+          b.addEventListener("pointercancel",()=>{clearTimeout(hold);touch=null;activeDrag=null;b.classList.remove("af-moving");});
+          b.addEventListener("click",e=>{if(Date.now()<suppressUntil&&!e.target.closest(".af-member-menu,.af-member-control")){e.preventDefault();e.stopImmediatePropagation();}},true);
+          const manage=button(doc,"af-member-control","⋮",e=>{e.stopPropagation();memberMenu();});manage.setAttribute("aria-label","管理 "+(app.name||id));b.append(manage);
         }
         grid.append(b);
       }
@@ -127,9 +154,9 @@
         for(const app of available.values())if(!taken.has(app.id)){const l=node(doc,"label","af-option"),c=node(doc,"input");c.type="checkbox";c.addEventListener("change",()=>{if(c.checked)chosen.add(app.id);else chosen.delete(app.id);});l.append(c,node(doc,"span","",app.name||app.id));picker.append(l);}
         picker.append(button(doc,"af-confirm","完成",()=>{apply({type:"add",folderId:f.id,members:[...chosen]});paint();}));
       }
-      wrap.append(picker);d.append(wrap);
+      wrap.append(picker);if(editable)wrap.append(button(doc,"af-dissolve","解除資料夾",()=>{apply({type:"dissolve",folderId:f.id});close();}));d.append(wrap);
     }
-    return {tile,open,close,refresh:paint,change:apply};
+    return {tile,open,close,refresh:paint,change:apply,opened:()=>opened};
   }
   const api={normalize,change,mount,COLORS};
   if(typeof module==="object"&&module.exports)module.exports=api;
