@@ -7,8 +7,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy.ndimage import distance_transform_edt
 from skimage.morphology import skeletonize
 from fontTools.fontBuilder import FontBuilder
-import stroke_style
+import stroke_style, alignment, repertoire
 import shape_style
+import topology_guard
+import input_quality
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 N=160
@@ -101,52 +103,79 @@ def glyph(b):
         p.moveTo(xy[0]); [p.lineTo(t) for t in xy[1:]]; p.closePath()
     return p.glyph()
 
-def compile_font(masks,path,name):
+def compile_font(masks,path,name,symbols=None):
     glyphs={'.notdef':TTGlyphPen(None).glyph(),'space':TTGlyphPen(None).glyph()}; cmap={32:'space'}
     for c,b in masks.items():
         key=f'uni{ord(c):04X}'; glyphs[key]=glyph(b); cmap[ord(c)]=key
+    metrics,names=repertoire.add_symbols(*symbols,glyphs,cmap) if symbols else ({},{})
     fb=FontBuilder(1000,isTTF=True); fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
-    fb.setupHorizontalMetrics({k:(1000,getattr(g,'xMin',0)) for k,g in glyphs.items()})
+    fb.setupHorizontalMetrics({k:(1000,getattr(g,'xMin',0)) for k,g in glyphs.items()} | metrics)
     fb.setupHorizontalHeader(ascent=850,descent=-150)
     ps=re.sub('[^A-Za-z0-9]','',name) or 'FontStudioPilot'
-    fb.setupNameTable({'familyName':name,'styleName':'Regular','uniqueFontIdentifier':ps+'-Pilot','fullName':name+' Regular','psName':ps+'-Regular','version':'Version 0.3'})
+    fb.setupNameTable({'familyName':name,'styleName':'Regular','uniqueFontIdentifier':ps+'-Pilot','fullName':name+' Regular','psName':ps+'-Regular','version':'Version 0.4'} | names)
     fb.setupOS2(sTypoAscender=850,sTypoDescender=-150,usWinAscent=850,usWinDescent=150); fb.setupPost(); fb.save(path)
 
-def generate(image,labels,candidates,target,output,name='Font Studio Pilot'):
+def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guard_topology=False,delivery=False,progress=None):
     from fontTools.ttLib import TTFont
-    im=Image.open(image); labels=labels or ocr(im)
+    im=Image.open(image); source_type="manual" if labels else "ocr"; ocr_confidence=None
+    if not labels: labels,ocr_confidence=input_quality.read_ocr(im)
     labels=''.join(re.findall(r'[\u3400-\u9fff]',labels))
-    samples=split(mask(im))
+    if delivery and len(labels)>40: raise ValueError("Too many characters")
+    binary=mask(im)
+    samples=split(binary)
+    if labels and len(samples)!=len(labels):
+        grouped=input_quality.group_by_count(binary,len(labels))
+        if grouped is not None: samples=[normalize(b) for b in grouped]
     if len(samples)!=len(labels) or not labels: raise ValueError(f'Segmentation found {len(samples)} glyphs; transcription has {len(labels)}. Use clear spacing, or correct transcription.')
-    sources=[]; wanted=list(dict.fromkeys(target+labels))
+    sources=[]; full_cjk=target is None; wanted=list(dict.fromkeys((target or "")+labels))
     for path,index in candidates:
         with TTFont(path,fontNumber=index,lazy=True) as tt: cmap=tt.getBestCmap()
         if not all(ord(c) in cmap for c in labels): continue
         f=ImageFont.truetype(str(path),N,index=index)
         bases=[render(f,c) for c in labels]
         score=float(np.mean([distance(a,b) for a,b in zip(samples,bases)]))
-        coverage=sum(ord(c) in cmap for c in wanted)
+        coverage=sum(0x3400<=cp<=0x9fff for cp in cmap) if full_cjk else sum(ord(c) in cmap for c in wanted)
         sources.append((score,-coverage,str(path),index,f,cmap,bases))
     if not sources: raise ValueError('No candidate covers the sample transcription')
-    sources.sort(key=lambda a:(a[1],a[0])); score,_,path,index,f,cmap,bases=sources[0]
+    sources.sort(key=(lambda a:(a[0],a[1])) if full_cjk else (lambda a:(a[1],a[0]))); score,_,path,index,f,cmap,bases=sources[0]
+    if full_cjk: wanted=list(dict.fromkeys(labels+"".join(chr(cp) for cp in sorted(cmap) if 0x3400<=cp<=0x9fff)))
     ratios=np.clip(np.median([width(a)/width(b) for a,b in zip(samples,bases)],axis=0),.4,2.4)
     shape=shape_style.fit(samples,bases)
     profile=stroke_style.fit(samples,[shape_style.warp(b,shape['shear']) for b in bases])
-    known=dict(zip(labels,samples)); generated={}; missing=[]; direct=[]; inferred=[]
-    for c in wanted:
+    if guard_topology:
+        shape["alignment"]=alignment.validated(labels,[shape_style.warp(b,shape["shear"]) for b in bases],samples,distance)
+    known=dict(zip(labels,samples)); generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]
+    registered=[]
+    for i,c in enumerate(wanted):
+        if progress and i%32==0: progress(i,len(wanted))
         if c in known: generated[c]=known[c]; direct.append(c)
-        elif ord(c) in cmap: generated[c]=stroke_style.apply(shape_style.warp(render(f,c),shape['shear']),profile); inferred.append(c)
+        elif ord(c) in cmap:
+            base=render(f,c)
+            if guard_topology:
+                field=alignment.guide_field(c,shape["alignment"]) if shape["alignment"]["enabled"] else None
+                if field is not None: registered.append(c)
+                specific=dict(shape,alignment=dict(shape['alignment'],local=field))
+                generated[c],strength=topology_guard.guarded_apply(base,specific,profile)
+            else: generated[c],strength=stroke_style.apply(shape_style.warp(base,shape['shear']),profile),1.
+            inferred.append(c)
+            if strength==0: fallback.append(c)
+            elif strength<1: reduced.append({'char':c,'strength':strength})
         else: missing.append(c)
-    compile_font(generated,output,name)
-    report={'version':'0.3','shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
+    compile_font(generated,output,name,(path,index) if delivery else None)
+    report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'charset_scope':'selected base font BMP CJK (U+3400–U+9FFF)' if full_cjk else 'explicit target','target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
+    if delivery:
+        report['method']='paired skeleton landmarks, optional median-guided curvature and endpoint profiles, topology guard'
+        report['guide_applied']=[c for c in registered if c not in fallback]
+        report.update(repertoire.audit(output,wanted+list(repertoire.EXTRA)),characters="".join(generated)+repertoire.EXTRA,unstyled_symbols=repertoire.EXTRA)
+        report['moe_covered']=sum(c in generated and c not in report['invalid'] for c in repertoire.MOE)
     Path(str(output)+'.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8'); return report
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('image'); p.add_argument('--text',default=''); p.add_argument('--base',action='append',required=True,help='FONT_PATH or FONT_PATH::TTC_FACE_INDEX'); p.add_argument('--target-file'); p.add_argument('--out',default='FontStudioPilot.ttf'); p.add_argument('--name',default='Font Studio Pilot'); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('image'); p.add_argument('--text',default=''); p.add_argument('--base',action='append',required=True,help='FONT_PATH or FONT_PATH::TTC_FACE_INDEX'); charset=p.add_mutually_exclusive_group(); charset.add_argument('--target-file'); charset.add_argument('--all-cjk',action='store_true'); p.add_argument('--out',default='FontStudioPilot.ttf'); p.add_argument('--name',default='Font Studio Pilot'); p.add_argument('--guard-topology',action='store_true'); a=p.parse_args()
     candidates=[]
     for v in a.base:
         path,sep,index=v.rpartition('::'); candidates.append((path,int(index)) if sep else (v,0))
-    target=Path(a.target_file).read_text(encoding='utf-8') if a.target_file else TARGET
-    target=''.join(re.findall(r'[\u3400-\u9fff]',target))
-    print(json.dumps(generate(a.image,a.text,candidates,target,a.out,a.name),ensure_ascii=False,indent=2))
+    target=None if a.all_cjk else Path(a.target_file).read_text(encoding='utf-8') if a.target_file else TARGET
+    if target is not None: target=''.join(re.findall(r'[\u3400-\u9fff]',target))
+    print(json.dumps(generate(a.image,a.text,candidates,target,a.out,a.name,guard_topology=a.guard_topology),ensure_ascii=False,indent=2))
 if __name__=='__main__': main()

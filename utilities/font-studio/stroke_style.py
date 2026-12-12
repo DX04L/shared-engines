@@ -53,8 +53,9 @@ def fit(samples,bases):
 def apply(mask,profile):
     s,r,direction,near,reliable=features(mask); ratios=np.array(profile['ratios'])
     out=np.zeros(s.shape,np.uint8)
-    for y,x in np.argwhere(s):
-        factor=ratios[direction[y,x],int(near[y,x])] if reliable[y,x] else profile['global_ratio']
-        radius=max(1,min(22,round(r[y,x]*factor)))
-        cv2.circle(out,(int(x),int(y)),radius,255,-1)
+    y,x=np.where(s)
+    factors=np.where(reliable[y,x],ratios[direction[y,x],near[y,x].astype(int)],profile['global_ratio'])
+    radii=np.clip(np.rint(r[y,x]*factors),1,22).astype(int)
+    for cy,cx,radius in zip(y.tolist(),x.tolist(),radii.tolist()):
+        cv2.circle(out,(cx,cy),radius,255,-1)
     return cv2.GaussianBlur(out,(3,3),.65)>127
