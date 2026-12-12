@@ -25,4 +25,6 @@
 
 - [Export Core](export/README.md) v0.1 candidate: existing canvas validation and JPG encoding.
 
+- [Snapshot Engine](snapshot/README.md) v1 candidate: entry snapshot lifecycle, version, expiry, owner validation and safe diagnostics; separate from Offline Engine.
+
 - [Reminder Engine](reminders/README.md) v0.2.0 candidate：獨立排程、取消與本人推播，App 和 Second Brain 分庫鎖版。
