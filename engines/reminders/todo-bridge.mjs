@@ -33,7 +33,7 @@ export function createTodoBridge({source,endpoint,getUser}){
    const r=rows.get(b.id)
    b.el.title=active(r)?'提醒：'+fmt.format(r.due):'設定提醒'
    b.el.setAttribute('aria-label',b.el.title)
-   b.el.textContent=active(r)?'🔔 '+fmt.format(r.due):'♧'
+   b.el.textContent=active(r)?'🔔 '+fmt.format(r.due):'🔔'
    b.el.dataset.active=active(r)?'1':'0'
   }
  }
@@ -95,7 +95,7 @@ export function createTodoBridge({source,endpoint,getUser}){
   const u=check();if(!u||signal?.aborted||!label.isConnected)return
   const e=epoch,linked=link(todo.id,u),id=await linked.id
   if(u!==getUser()||e!==epoch||signal?.aborted||!label.isConnected)return
-  const b=button('♧');b.className='clc-todo-reminder';b.title='設定提醒';b.setAttribute('aria-label','設定提醒')
+  const b=button('🔔');b.className='clc-todo-reminder';b.title='設定提醒';b.setAttribute('aria-label','設定提醒')
   b.addEventListener('pointerdown',ev=>ev.stopPropagation())
   b.addEventListener('click',async ev=>{
    ev.stopPropagation();if(signal?.aborted||u!==getUser())return
@@ -108,8 +108,10 @@ export function createTodoBridge({source,endpoint,getUser}){
  async function cancelForTask(id){
   if(!check())return false
   const linked=link(id),r=await linked.read()
-  if(!active(r))return false
-  await linked.cancel(r.rev);refresh(true).catch(()=>{});return true
+  if(r?.state==='cancelled')return false
+  if(r&&!active(r))return false
+  // Tombstone even if absent, preventing an already opened stale editor from creating rev 1 after task deletion.
+  await linked.cancel(r?.rev||0);refresh(true).catch(()=>{});return true
  }
  function onFocus(){if(document.visibilityState==='visible'&&getUser())refresh(true).catch(()=>{})}
  window.addEventListener('focus',onFocus);document.addEventListener('visibilitychange',onFocus)
