@@ -1,5 +1,5 @@
 import {createWorker} from './worker.mjs'
-import {sendPush} from './webpush.mjs'
+import {sendPush,b64u} from './webpush.mjs'
 import {resolveIdentity} from './firebase-auth.mjs'
 const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}})
 const jsonType=req=>req.headers.get('Content-Type')?.split(';')[0].trim()==='application/json'
@@ -7,6 +7,28 @@ function vapid(env){
  const v=JSON.parse(env.REMINDER_VAPID_JSON||'null')
  if(!v||typeof v.publicKey!=='string'||typeof v.privateKey!=='string'||typeof v.subject!=='string')throw Error('missing VAPID')
  return v
+}
+// Authenticated read-only deployment diagnostic. Never return keys, account IDs or reminder text.
+async function preflight(env){
+ const db=env.DB
+ if(!db?.prepare)return reply({ready:false,error:'database binding'},503)
+ try{
+  await db.prepare('SELECT uid,id,rev,source,title,due,state,available,lease FROM reminders LIMIT 0').all()
+  await db.prepare('SELECT uid,id,rev,device,outcome,status,attempted,tries FROM reminder_delivery LIMIT 0').all()
+  await db.prepare('SELECT uid,device_id,endpoint,p256dh,auth,key,expires FROM reminder_devices LIMIT 0').all()
+ }catch{return reply({ready:false,error:'database schema'},503)}
+ try{
+  const v=vapid(env),p=b64u.dec(v.publicKey),d=b64u.dec(v.privateKey)
+  if(p.length!==65||p[0]!==4||d.length!==32||!(/^(https:\/\/|mailto:)/.test(v.subject)))throw Error('key format')
+  const algorithm={name:'ECDSA',namedCurve:'P-256'}
+  const pub=await crypto.subtle.importKey('raw',p,algorithm,false,['verify'])
+  const priv=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:b64u.enc(p.slice(1,33)),y:b64u.enc(p.slice(33)),d:v.privateKey,ext:true},algorithm,false,['sign'])
+  const data=new TextEncoder().encode('reminder-deployment-check')
+  const sig=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},priv,data)
+  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},pub,sig,data))throw Error('key mismatch')
+ }catch{return reply({ready:false,error:'notification key'},503)}
+ if(!env.REMINDER_DEVICE_SITE||!env.REMINDER_DEVICE_PROJECT)return reply({ready:false,error:'device scope'},503)
+ return reply({ready:true,deliveryEnabled:env.REMINDER_DELIVERY_ENABLED==='1'})
 }
 function decode(v){
  if(!v)return undefined
@@ -69,6 +91,11 @@ export default {
    const body=await req.clone().text()
    if(body.length>4096)return reply({error:'size'},413)
    let p;try{p=JSON.parse(body)}catch{return reply({error:'json'},400)}
+   if(p?.action==='preflight'){
+    if(Object.keys(p).length!==1)return reply({error:'command'},400)
+    if(!await resolveIdentity(req,env))return reply({error:'forbidden'},403)
+    return await preflight(env)
+   }
    if(['device_enable','device_disable','device_status'].includes(p?.action)){
     const identity=await resolveIdentity(req,env)
     if(!identity)return reply({error:'forbidden'},403)
@@ -78,6 +105,7 @@ export default {
   }catch{return reply({error:'unavailable'},503)}
  },
  async scheduled(event,env){
+  if(env.REMINDER_DELIVERY_ENABLED!=='1')return {paused:true}
   return service.scheduled(event,{...env,VAPID:vapid(env)})
  }
 }
