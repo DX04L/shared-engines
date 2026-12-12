@@ -17,6 +17,12 @@ def signature(mask):
 
 
 def guarded_apply(base,shape,profile):
+    # Neutral learned style must not rasterize a perfect base outline again.
+    ap=shape.get('alignment',{})
+    if (not ap.get('enabled') and abs(shape['shear'])<1e-9
+            and abs(profile['global_ratio']-1.)<1e-9
+            and np.allclose(profile['ratios'],1.,rtol=0,atol=1e-9)):
+        return np.asarray(base,dtype=bool).copy(),0.
     expected=signature(base)
     for strength in (1.,.75,.5,.25):
         p=dict(profile)
