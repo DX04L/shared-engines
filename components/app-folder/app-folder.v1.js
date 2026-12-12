@@ -295,9 +295,9 @@
       }
       function place(cell,slot){cell.style.gridColumn=String(slot%4+1);cell.style.gridRow=String(Math.floor(slot%PAGE_SIZE/4)+1);}
       function showPositions(next,animate=true){
-        const oldRects=new Map();if(animate)for(const [id,cell] of cells)if(id!==activeDrag)oldRects.set(id,cell.getBoundingClientRect());
+        const oldRects=new Map();if(animate)for(const [id,cell] of cells)if(id!==activeDrag){oldRects.set(id,cell.getBoundingClientRect());cell.getAnimations?.().forEach(a=>a.cancel());}
         for(const [id,cell] of cells)place(cell,next[id]);
-        if(animate&&!root.matchMedia?.("(prefers-reduced-motion: reduce)").matches)for(const [id,cell] of cells){if(!oldRects.has(id))continue;const a=oldRects.get(id),b=cell.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if((dx||dy)&&cell.animate){cell.getAnimations?.().forEach(a=>a.cancel());cell.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:145,easing:"ease-out"});}}
+        if(animate&&!root.matchMedia?.("(prefers-reduced-motion: reduce)").matches)for(const [id,cell] of cells){if(!oldRects.has(id))continue;const a=oldRects.get(id),b=cell.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;if((dx||dy)&&cell.animate){cell.animate([{transform:"translate("+dx+"px,"+dy+"px)"},{transform:"translate(0,0)"}],{duration:145,easing:"ease-out"});}}
       }
       function hitSlot(x,y){const rects=slotEls.map(e=>e.getBoundingClientRect());const inside=grid.getBoundingClientRect();if(x<inside.left||x>inside.right||y<inside.top||y>inside.bottom)return -1;let best=-1,bd=Infinity;rects.forEach((r,i)=>{const dx=x-(r.left+r.right)/2,dy=y-(r.top+r.bottom)/2,dist=dx*dx+dy*dy;if(dist<bd){best=i;bd=dist;}});return best<0?-1:page*PAGE_SIZE+best;}
       function stopGesture(restore=true){
