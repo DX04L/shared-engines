@@ -7,6 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy.ndimage import distance_transform_edt
 from skimage.morphology import skeletonize
 from fontTools.fontBuilder import FontBuilder
+import stroke_style
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 N=160
@@ -107,7 +108,7 @@ def compile_font(masks,path,name):
     fb.setupHorizontalMetrics({k:(1000,getattr(g,'xMin',0)) for k,g in glyphs.items()})
     fb.setupHorizontalHeader(ascent=850,descent=-150)
     ps=re.sub('[^A-Za-z0-9]','',name) or 'FontStudioPilot'
-    fb.setupNameTable({'familyName':name,'styleName':'Regular','uniqueFontIdentifier':ps+'-Pilot','fullName':name+' Regular','psName':ps+'-Regular','version':'Version 0.1'})
+    fb.setupNameTable({'familyName':name,'styleName':'Regular','uniqueFontIdentifier':ps+'-Pilot','fullName':name+' Regular','psName':ps+'-Regular','version':'Version 0.2'})
     fb.setupOS2(sTypoAscender=850,sTypoDescender=-150,usWinAscent=850,usWinDescent=150); fb.setupPost(); fb.save(path)
 
 def generate(image,labels,candidates,target,output,name='Font Studio Pilot'):
@@ -128,13 +129,14 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot'):
     if not sources: raise ValueError('No candidate covers the sample transcription')
     sources.sort(key=lambda a:(a[1],a[0])); score,_,path,index,f,cmap,bases=sources[0]
     ratios=np.clip(np.median([width(a)/width(b) for a,b in zip(samples,bases)],axis=0),.4,2.4)
+    profile=stroke_style.fit(samples,bases)
     known=dict(zip(labels,samples)); generated={}; missing=[]; direct=[]; inferred=[]
     for c in wanted:
         if c in known: generated[c]=known[c]; direct.append(c)
-        elif ord(c) in cmap: generated[c]=restyle(render(f,c),ratios); inferred.append(c)
+        elif ord(c) in cmap: generated[c]=stroke_style.apply(render(f,c),profile); inferred.append(c)
         else: missing.append(c)
     compile_font(generated,output,name)
-    report={'version':'0.1','sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'raster skeleton radius transfer; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
+    report={'version':'0.2','stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
     Path(str(output)+'.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8'); return report
 
 def main():
