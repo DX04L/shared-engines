@@ -1,4 +1,4 @@
-const test=require('node:test'), assert=require('node:assert/strict'), {normalize,change}=require('./app-folder.v1.js');
+const test=require('node:test'), assert=require('node:assert/strict'), {normalize,change,pageCount,pageSlice,moveMember}=require('./app-folder.v1.js');
 const allowed=new Set(['a','b','c','d']);
 const make=()=>change([],{type:'create',id:'f',source:'b',target:'a'},allowed);
 test('create target-first and reject invalid sources',()=>{assert.deepEqual(make()[0].members,['a','b']);assert.deepEqual(change([],{type:'create',id:'f',source:'x',target:'a'},allowed),[]);});
@@ -11,3 +11,6 @@ test('stable anchor and unavailable members retained',()=>{const x=change(make()
 
 test('multi-create keeps selected source anchor and saves all members atomically',()=>{const x=change([],{type:'createMany',id:'f',source:'a',members:['b','c','b','a','x']},allowed);assert.deepEqual(x[0].members,['a','b','c']);assert.equal(x[0].anchor,'a');});
 test('multi-create requires one eligible app and does not steal members',()=>{const x=make();assert.deepEqual(change(x,{type:'createMany',id:'g',source:'c',members:['a','b','x']},allowed),x);assert.deepEqual(change(x,{type:'createMany',id:'g',source:'a',members:['c']},allowed),x);assert.deepEqual(change(x,{type:'createMany',id:'g',source:'c',members:[]},allowed),x);const y=change(x,{type:'createMany',id:'g',source:'c',members:['d','a']},allowed);assert.deepEqual(y[1].members,['c','d']);});
+
+test('fixed sixteen-member pages preserve order and all members',()=>{const a=Array.from({length:34},(_,i)=>'app-'+i);assert.equal(pageCount(a),3);assert.deepEqual(pageSlice(a,0),a.slice(0,16));assert.deepEqual(pageSlice(a,1),a.slice(16,32));assert.deepEqual(pageSlice(a,9),a.slice(32));assert.equal(pageCount([]),1);assert.deepEqual(pageSlice([],0),[]);});
+test('cross-page move preserves all members',()=>{const a=Array.from({length:34},(_,i)=>'app-'+i);const b=moveMember(a,'app-0',16);assert.equal(b[16],'app-0');assert.equal(b.length,34);assert.equal(new Set(b).size,34);assert.equal(a[0],'app-0');assert.deepEqual(moveMember(a,'unknown',2),a);});
