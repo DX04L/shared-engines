@@ -3,7 +3,8 @@
   "version": "0.2.0",
   "private": true,
   "scripts": {
-    "test": "node test.mjs && node push.test.mjs && node d1.test.mjs"
+    "test": "node test.mjs && node push.test.mjs && node d1.test.mjs && node link.test.mjs && node brain-command.test.mjs && node firebase-auth.test.mjs",
+    "test:local": "node --test integration.test.mjs"
   },
   "devDependencies": {
     "miniflare": "4.20260730.0"
