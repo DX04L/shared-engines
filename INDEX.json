@@ -493,16 +493,16 @@
       "id": "reminders",
       "category": "engines",
       "path": "engines/reminders",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "candidate",
       "description": "單次提醒排程與本人投遞，各服務獨立使用",
       "source": "LinFamily reminder prototype",
       "dependencies": [
-        "D1-compatible DB",
-        "crypto.randomUUID",
-        "injected devices and send"
+        "D1",
+        "Web Crypto",
+        "injected authorization and device directory"
       ],
-      "tests": "Node 24 SQLite simulation passed; production pending",
+      "tests": "Node 24 SQLite, Miniflare D1, mock Web Push passed; production pending",
       "consumers": []
     }
   ]

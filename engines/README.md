@@ -25,4 +25,4 @@
 
 - [Export Core](export/README.md) v0.1 candidate: existing canvas validation and JPG encoding.
 
-- [Reminder Engine](reminders/README.md) v0.1.0 candidate：獨立排程、取消與本人推播，App 和 Second Brain 分庫鎖版。
+- [Reminder Engine](reminders/README.md) v0.2.0 candidate：獨立排程、取消與本人推播，App 和 Second Brain 分庫鎖版。

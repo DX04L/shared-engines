@@ -1,0 +1,11 @@
+{
+  "name": "shared-reminders",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "test": "node test.mjs && node push.test.mjs && node d1.test.mjs"
+  },
+  "devDependencies": {
+    "miniflare": "4.20260730.0"
+  }
+}
