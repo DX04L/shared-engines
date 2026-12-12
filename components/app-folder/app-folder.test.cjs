@@ -1,0 +1,8 @@
+const test=require('node:test'), assert=require('node:assert/strict'), {normalize,change}=require('./app-folder.v1.js');
+const allowed=new Set(['a','b','c','d']);
+const make=()=>change([],{type:'create',id:'f',source:'b',target:'a'},allowed);
+test('create target-first and reject invalid sources',()=>{assert.deepEqual(make()[0].members,['a','b']);assert.deepEqual(change([],{type:'create',id:'f',source:'x',target:'a'},allowed),[]);});
+test('unique app ownership and no mutation',()=>{const x=make();const y=change(x,{type:'add',folderId:'f',members:['c','c','x']},allowed);assert.deepEqual(x[0].members,['a','b']);assert.deepEqual(y[0].members,['a','b','c']);assert.equal(change(y,{type:'create',id:'g',source:'d',target:'b'},allowed).length,1);});
+test('safe reorder rename and color',()=>{const x=make();assert.deepEqual(change(x,{type:'reorder',folderId:'f',members:['b','a']},allowed)[0].members,['b','a']);assert.deepEqual(change(x,{type:'reorder',folderId:'f',members:['b','b']},allowed)[0].members,['a','b']);assert.equal(change(x,{type:'rename',folderId:'f',name:' test '},allowed)[0].name,'test');assert.equal(change(x,{type:'color',folderId:'f',color:'bad'},allowed)[0].color,'default');});
+test('dissolve and prune never alter app catalog',()=>{assert.deepEqual(change(make(),{type:'remove',folderId:'f',member:'a'},allowed),[]);assert.deepEqual(change(make(),{type:'dissolve',folderId:'f'},allowed),[]);assert.deepEqual(change(make(),{type:'prune'},new Set(['a'])),[]);assert.equal(allowed.size,4);});
+test('normalize untrusted persisted state',()=>{assert.equal(normalize([null,{id:'f',members:['a','a','b']},{id:'g',members:['b','c']}]).length,1);});
