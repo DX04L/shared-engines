@@ -488,6 +488,26 @@
       ],
       "persistence": "local temporary files only; no Firebase",
       "integration": "Reuse Shared OCR and ai-gateway when validated; not yet connected"
+    },
+    {
+      "id": "snapshot-engine",
+      "category": "engines",
+      "path": "engines/snapshot/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "LF last-home + DX station cards; lifecycle extracted without changing UI",
+      "dependencies": [
+        "browser localStorage adapter"
+      ],
+      "tests": "14 core assertions executed during development; node test and consumer regression pending",
+      "consumers": [],
+      "planned": [
+        "LF",
+        "DX",
+        "YA",
+        "SR"
+      ],
+      "diagnostics": "inspect(): revision, age, reason; no private payload"
     }
   ]
 }
