@@ -517,8 +517,8 @@
       "id": "photo-input",
       "category": "components",
       "path": "components/photo-input/README.md",
-      "version": "0.1.0-planned",
-      "status": "planned",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
       "source": "Core AI PHOTO-INPUT-001 (2026-12-13)",
       "dependencies": [
         "Browser DOM",
@@ -527,14 +527,18 @@
         "clipboard events",
         "native camera"
       ],
-      "tests": "not implemented; browser and real-device acceptance required",
-      "consumers": [],
+      "tests": "2026-12-13 built-in JS runtime: exact shared/LF blob parity, syntax, crop geometry/type validation, and simulated DOM multi-select, source menu, drop/paste, text field protection, thumbnail selection, camera auto-crop, apply/cancel, disabled guard, removal and resource cleanup passed. Real browser, camera hardware, PWA, full OCR/font generation and production deployment not verified; GitHub checkout blocked by container DNS. GitHub Actions not relied on.",
+      "consumers": [
+        "LF Font Studio candidate"
+      ],
       "planned": [
         "LF Font Studio",
         "Quick Drop",
         "Education photo inputs",
         "LF/DX/YA/SR"
-      ]
+      ],
+      "revision": "e0bc776346cfa45ef4aa50f0884cf1132c6e7e59",
+      "blob": "49a354a03508cf8c1d9b3f800fb04e37157e5c1a"
     }
   ]
 }
