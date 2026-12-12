@@ -120,6 +120,7 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
     im=Image.open(image); source_type="manual" if labels else "ocr"; ocr_confidence=None
     if not labels: labels,ocr_confidence=input_quality.read_ocr(im)
     labels=''.join(re.findall(r'[\u3400-\u9fff]',labels))
+    if delivery and len(labels)>40: raise ValueError("Too many characters")
     binary=mask(im)
     samples=split(binary)
     if labels and len(samples)!=len(labels):
@@ -142,14 +143,19 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
     shape=shape_style.fit(samples,bases)
     profile=stroke_style.fit(samples,[shape_style.warp(b,shape['shear']) for b in bases])
     if guard_topology:
-        shape["alignment"]=alignment.fit(labels,[shape_style.warp(b,shape["shear"]) for b in bases],samples)
+        shape["alignment"]=alignment.validated(labels,[shape_style.warp(b,shape["shear"]) for b in bases],samples,distance)
     known=dict(zip(labels,samples)); generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]
+    registered=[]
     for i,c in enumerate(wanted):
         if progress and i%32==0: progress(i,len(wanted))
         if c in known: generated[c]=known[c]; direct.append(c)
         elif ord(c) in cmap:
             base=render(f,c)
-            if guard_topology: generated[c],strength=topology_guard.guarded_apply(base,shape,profile)
+            if guard_topology:
+                field=alignment.guide_field(c,shape["alignment"]) if shape["alignment"]["enabled"] else None
+                if field is not None: registered.append(c)
+                specific=dict(shape,alignment=dict(shape['alignment'],local=field))
+                generated[c],strength=topology_guard.guarded_apply(base,specific,profile)
             else: generated[c],strength=stroke_style.apply(shape_style.warp(base,shape['shear']),profile),1.
             inferred.append(c)
             if strength==0: fallback.append(c)
@@ -158,6 +164,8 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
     compile_font(generated,output,name,(path,index) if delivery else None)
     report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'charset_scope':'selected base font BMP CJK (U+3400–U+9FFF)' if full_cjk else 'explicit target','target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
     if delivery:
+        report['method']='paired skeleton landmarks, optional median-guided curvature and endpoint profiles, topology guard'
+        report['guide_applied']=[c for c in registered if c not in fallback]
         report.update(repertoire.audit(output,wanted+list(repertoire.EXTRA)),characters="".join(generated)+repertoire.EXTRA,unstyled_symbols=repertoire.EXTRA)
         report['moe_covered']=sum(c in generated and c not in report['invalid'] for c in repertoire.MOE)
     Path(str(output)+'.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8'); return report

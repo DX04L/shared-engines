@@ -476,7 +476,7 @@
         "optional Tesseract chi_tra / pytesseract",
         "user-supplied licensed base fonts"
       ],
-      "tests": "v0.3 CI 48909993498: 5/5, 4808 and 13000 synthetic coverage passed; v0.4 local 11/11, 14-glyph selected-base scope passed; new CI pending; real handwriting / official charset / deployment pending",
+      "tests": "Font Studio v0.4 private preview: regression, browser, MOE 4808 and extended 13000 checks. See utilities/font-studio/PREVIEW.md for limitations.",
       "consumers": [],
       "planned": [
         "LF Apps",
