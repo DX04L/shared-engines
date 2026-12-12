@@ -462,7 +462,7 @@
       "id": "font-studio",
       "category": "utilities",
       "path": "utilities/font-studio/README.md",
-      "version": "0.2.0-candidate",
+      "version": "0.3.0-candidate",
       "status": "candidate",
       "source": "DX04L/ideas-incubator@676eea3c8030f61bd825d651bb2028c4a88dc01f apps/font-studio; local UI adapter added",
       "dependencies": [
@@ -476,7 +476,7 @@
         "optional Tesseract chi_tra / pytesseract",
         "user-supplied licensed base fonts"
       ],
-      "tests": "Local synthetic tests 4/4; 104 glyph end-to-end; 1,000 glyph volume test (994 inferred, no missing or empty glyphs); 4,808 timed out, real handwriting/UI/consumer acceptance pending",
+      "tests": "Local synthetic 5/5 including shear recovery and 104 glyph end-to-end; prior v0.2 1000 glyph test passed; 4808 timed out; real handwriting, UI, consumer acceptance pending",
       "consumers": [],
       "planned": [
         "LF Apps",
