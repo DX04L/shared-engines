@@ -16,3 +16,8 @@ Optional OFL WenKai TC v1.530 candidate (Git blob badae37821982559892cd32082e139
 
 ## Remaining release gates
 Actual browser Pyodide/WASM dependencies and optional WenKai download/output, full canonical guide data, genuine handwritten/ancient high-res pages with known labels, held-out style quality, real browser review/crop/cancel and device/download/install. Container DNS blocks GitHub/CDN checkout; Python sources manually copied and verified. Candidate PRs remain draft, main has advanced, reconcile before release. Do not claim complete semantic stroke learning or production readiness.
+
+## 2026-12-13 follow-up: registration regression
+- Exact prior registration and family blobs were reconstructed in local Python and hash-verified. Native tests reproduced an IndexError on empty skeletons and false acceptance of a truncated stroke. Added empty-skeleton guard and conservative forward-travel/arc-length gate to reject collapsed matches; this is geometric validation, not semantic stroke decomposition.
+- Seven native regression tests passed (empty, truncated, shifted, slanted, diagonal, turn, short dot). The new registration blob `285475d6ad262e30b9ff47a66f9a286c3d175f6b` was committed identically to both PR branches. Test blob `037310a7961b92e7d81046bac2ff169784a75d86`; run `python -m unittest -v test_stroke_registration_v2`.
+- The thresholds (65% forward travel, 180% maximum arc length, 1.5 px tolerance) are provisional; remeasure full output, fallback rates and real held-out handwriting before release. All previous release gates remain open. No UI, Actions settings, production or main branch changes.
