@@ -539,6 +539,26 @@
       ],
       "revision": "e0bc776346cfa45ef4aa50f0884cf1132c6e7e59",
       "blob": "49a354a03508cf8c1d9b3f800fb04e37157e5c1a"
+    },
+    {
+      "id": "APP-FOLDER-001",
+      "category": "components",
+      "path": "components/app-folder/README.md",
+      "version": "1.0.0-candidate",
+      "status": "integration_candidate",
+      "source": "shared-engines/components/app-folder",
+      "dependencies": [
+        "browser DOM",
+        "host desktop adapter",
+        "host persistence"
+      ],
+      "tests": [
+        "components/app-folder/app-folder.test.cjs"
+      ],
+      "consumers": [
+        "DX04L/LinFamily",
+        "CLC-Darren/clc-dx04"
+      ]
     }
   ]
 }
