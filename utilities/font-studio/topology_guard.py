@@ -1,3 +1,4 @@
+import alignment
 """Conservative glyph topology guard; detects obvious merged/lost strokes and holes."""
 import cv2
 import numpy as np
@@ -21,7 +22,8 @@ def guarded_apply(base,shape,profile):
         p=dict(profile)
         p['global_ratio']=1.+strength*(profile['global_ratio']-1.)
         p['ratios']=(1.+strength*(np.asarray(profile['ratios'])-1.)).tolist()
-        out=stroke_style.apply(shape_style.warp(base,shape['shear']*strength),p)
+        aligned=alignment.warp(shape_style.warp(base,shape['shear']*strength),shape.get('alignment',{}),strength)
+        out=stroke_style.apply(aligned,p)
         if expected[0]>0 and signature(out)==expected and not (out[0].any() or out[-1].any() or out[:,0].any() or out[:,-1].any()):
             return out,strength
     return np.asarray(base,dtype=bool).copy(),0.

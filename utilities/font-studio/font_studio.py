@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy.ndimage import distance_transform_edt
 from skimage.morphology import skeletonize
 from fontTools.fontBuilder import FontBuilder
-import stroke_style
+import stroke_style, alignment, repertoire
 import shape_style
 import topology_guard
 import input_quality
@@ -103,18 +103,19 @@ def glyph(b):
         p.moveTo(xy[0]); [p.lineTo(t) for t in xy[1:]]; p.closePath()
     return p.glyph()
 
-def compile_font(masks,path,name):
+def compile_font(masks,path,name,symbols=None):
     glyphs={'.notdef':TTGlyphPen(None).glyph(),'space':TTGlyphPen(None).glyph()}; cmap={32:'space'}
     for c,b in masks.items():
         key=f'uni{ord(c):04X}'; glyphs[key]=glyph(b); cmap[ord(c)]=key
+    metrics,names=repertoire.add_symbols(*symbols,glyphs,cmap) if symbols else ({},{})
     fb=FontBuilder(1000,isTTF=True); fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
-    fb.setupHorizontalMetrics({k:(1000,getattr(g,'xMin',0)) for k,g in glyphs.items()})
+    fb.setupHorizontalMetrics({k:(1000,getattr(g,'xMin',0)) for k,g in glyphs.items()} | metrics)
     fb.setupHorizontalHeader(ascent=850,descent=-150)
     ps=re.sub('[^A-Za-z0-9]','',name) or 'FontStudioPilot'
-    fb.setupNameTable({'familyName':name,'styleName':'Regular','uniqueFontIdentifier':ps+'-Pilot','fullName':name+' Regular','psName':ps+'-Regular','version':'Version 0.4'})
+    fb.setupNameTable({'familyName':name,'styleName':'Regular','uniqueFontIdentifier':ps+'-Pilot','fullName':name+' Regular','psName':ps+'-Regular','version':'Version 0.4'} | names)
     fb.setupOS2(sTypoAscender=850,sTypoDescender=-150,usWinAscent=850,usWinDescent=150); fb.setupPost(); fb.save(path)
 
-def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guard_topology=False):
+def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guard_topology=False,delivery=False,progress=None):
     from fontTools.ttLib import TTFont
     im=Image.open(image); source_type="manual" if labels else "ocr"; ocr_confidence=None
     if not labels: labels,ocr_confidence=input_quality.read_ocr(im)
@@ -140,8 +141,11 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
     ratios=np.clip(np.median([width(a)/width(b) for a,b in zip(samples,bases)],axis=0),.4,2.4)
     shape=shape_style.fit(samples,bases)
     profile=stroke_style.fit(samples,[shape_style.warp(b,shape['shear']) for b in bases])
+    if guard_topology:
+        shape["alignment"]=alignment.fit(labels,[shape_style.warp(b,shape["shear"]) for b in bases],samples)
     known=dict(zip(labels,samples)); generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]
-    for c in wanted:
+    for i,c in enumerate(wanted):
+        if progress and i%32==0: progress(i,len(wanted))
         if c in known: generated[c]=known[c]; direct.append(c)
         elif ord(c) in cmap:
             base=render(f,c)
@@ -151,8 +155,11 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
             if strength==0: fallback.append(c)
             elif strength<1: reduced.append({'char':c,'strength':strength})
         else: missing.append(c)
-    compile_font(generated,output,name)
+    compile_font(generated,output,name,(path,index) if delivery else None)
     report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'charset_scope':'selected base font BMP CJK (U+3400–U+9FFF)' if full_cjk else 'explicit target','target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
+    if delivery:
+        report.update(repertoire.audit(output,wanted+list(repertoire.EXTRA)),characters="".join(generated)+repertoire.EXTRA,unstyled_symbols=repertoire.EXTRA)
+        report['moe_covered']=sum(c in generated and c not in report['invalid'] for c in repertoire.MOE)
     Path(str(output)+'.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8'); return report
 
 def main():
