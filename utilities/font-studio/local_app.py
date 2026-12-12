@@ -48,7 +48,10 @@ def handler(candidates,target,port=8765,guard_topology=False):
                 with tempfile.TemporaryDirectory() as tmp:
                     source=Path(tmp)/'sample'; source.write_bytes(fields['image']); output=Path(tmp)/'result.ttf'
                     r=generate(source,text,candidates,target,output,name,guard_topology=guard_topology)
-                    preview=''.join(c for c in dict.fromkeys(TARGET if target is None else target) if c not in r['missing'] and c not in r['sample_text'])[:40]
+                    from fontTools.ttLib import TTFont
+                    with TTFont(output) as tt: cmap=tt.getBestCmap()
+                    preview=''.join(c for c in dict.fromkeys(TARGET if target is None else target) if ord(c) in cmap and c not in r['sample_text'])[:40]
+                    if not preview: preview=''.join(chr(cp) for cp in cmap if 0x3400<=cp<=0x9fff and chr(cp) not in r['sample_text'])[:40] or r['sample_text']
                     data={'report':r,'preview':preview,'font':base64.b64encode(output.read_bytes()).decode('ascii')}
                 self.send(200,json.dumps(data,ensure_ascii=False).encode(),'application/json; charset=utf-8')
             except Exception as e:
