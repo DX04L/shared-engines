@@ -10,6 +10,7 @@ from fontTools.fontBuilder import FontBuilder
 import stroke_style
 import shape_style
 import topology_guard
+import input_quality
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 
 N=160
@@ -115,9 +116,14 @@ def compile_font(masks,path,name):
 
 def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guard_topology=False):
     from fontTools.ttLib import TTFont
-    im=Image.open(image); labels=labels or ocr(im)
+    im=Image.open(image); source_type="manual" if labels else "ocr"; ocr_confidence=None
+    if not labels: labels,ocr_confidence=input_quality.read_ocr(im)
     labels=''.join(re.findall(r'[\u3400-\u9fff]',labels))
-    samples=split(mask(im))
+    binary=mask(im)
+    samples=split(binary)
+    if labels and len(samples)!=len(labels):
+        grouped=input_quality.group_by_count(binary,len(labels))
+        if grouped is not None: samples=[normalize(b) for b in grouped]
     if len(samples)!=len(labels) or not labels: raise ValueError(f'Segmentation found {len(samples)} glyphs; transcription has {len(labels)}. Use clear spacing, or correct transcription.')
     sources=[]; wanted=list(dict.fromkeys(target+labels))
     for path,index in candidates:
@@ -145,7 +151,7 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
             elif strength<1: reduced.append({'char':c,'strength':strength})
         else: missing.append(c)
     compile_font(generated,output,name)
-    report={'version':'0.4','topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
+    report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
     Path(str(output)+'.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8'); return report
 
 def main():
