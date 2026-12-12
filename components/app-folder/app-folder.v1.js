@@ -261,7 +261,11 @@
         grid.append(cell);
       }
       // Empty slots keep the same four rows even when only two apps are present.
-      for(let i=pageSlice(members,page).length;i<PAGE_SIZE;i++){const empty=node(doc,"div","af-empty");empty.setAttribute("aria-hidden","true");grid.append(empty);}
+      for(let i=pageSlice(members,page).length;i<PAGE_SIZE;i++){
+        const empty=node(doc,"div","af-empty");empty.setAttribute("aria-hidden","true");
+        if(editable){empty.addEventListener("dragover",e=>{if(activeDrag)e.preventDefault();});empty.addEventListener("drop",e=>{if(!activeDrag)return;e.preventDefault();e.stopPropagation();const id=activeDrag;activeDrag=null;reorder(id,get(f.id).members.length-1);});}
+        grid.append(empty);
+      }
       grid.addEventListener("pointerdown",e=>{
         if(e.pointerType==="mouse"||e.target.closest(".dk-entry-menu"))return;
         stopGesture();const cell=e.target.closest(".af-app[data-app-id]");
@@ -280,6 +284,7 @@
           suppressUntil=Date.now()+800;
           const hit=doc.elementFromPoint(e.clientX,e.clientY),target=hit?.closest(".af-app[data-app-id]");
           if(Math.hypot(dx,dy)>20&&target&&target.dataset.appId!==id)reorder(id,get(f.id).members.indexOf(target.dataset.appId));
+          else if(Math.hypot(dx,dy)>20&&hit?.closest(".af-empty"))reorder(id,get(f.id).members.length-1);
           else if(Math.hypot(dx,dy)>20&&!hit?.closest(".af-panel"))moveOut(id);
           else memberMenu(id,g.cell);
         }else if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.2){
