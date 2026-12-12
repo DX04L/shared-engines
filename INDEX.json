@@ -512,6 +512,29 @@
       "revision": "7eefb7628877d9e59521b9eab5d20bdcc27484de",
       "blob": "2e32c6e42f0e6281bd6a809ff5d4e0bb1dbdd2fb",
       "releaseSmoke": "engines/snapshot/release-smoke.mjs"
+    },
+    {
+      "id": "photo-input",
+      "category": "components",
+      "path": "components/photo-input/README.md",
+      "version": "0.1.0-planned",
+      "status": "planned",
+      "source": "Core AI PHOTO-INPUT-001 (2026-12-13)",
+      "dependencies": [
+        "Browser DOM",
+        "File/Blob",
+        "Canvas",
+        "clipboard events",
+        "native camera"
+      ],
+      "tests": "not implemented; browser and real-device acceptance required",
+      "consumers": [],
+      "planned": [
+        "LF Font Studio",
+        "Quick Drop",
+        "Education photo inputs",
+        "LF/DX/YA/SR"
+      ]
     }
   ]
 }
