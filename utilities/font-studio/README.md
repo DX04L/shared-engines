@@ -1,4 +1,4 @@
-# Font Studio v0.2 — 繁體中文技術驗證版
+# Font Studio v0.3 — 繁體中文技術驗證版
 
 狀態：High Priority / Pilot，尚未正式部署。目標：一張手寫照片輸入，自動比對骨架、抽取筆畫風格、生成含未見字的可安裝 TTF。先繁體中文，多語言保留擴充。
 
@@ -27,7 +27,10 @@ python -m unittest -v test_pilot
 研究參考：https://github.com/beastt1992/fangcuntw 、https://github.com/skishore/makemeahanzi 、https://glyphwiki.org/ 、https://github.com/fonttools/fonttools 。各來源授權須分別審核。
 
 ## 維護與來源
-穩定 ID：`font-studio`；版本 `0.2.0-candidate`。2026-12-12 依使用者指示直接將維護正本定位在 Shared Engines utilities。來源 DX04L/ideas-incubator@676eea3c8030f61bd825d651bb2028c4a88dc01f（核心、依賴及測試檔位元組一致）。本機 UI adapter 由原型補入並加強 Host 驗證，尚需重新驗收。公開庫僅放程式與合成測試，不放使用者照片、字體檔、金鑰或生成結果。舊來源僅為歷史快照。瀏覽器純靜態版本尚待研究，不宣稱已部署。
+穩定 ID：`font-studio`；版本 `0.3.0-candidate`。2026-12-12 依使用者指示直接將維護正本定位在 Shared Engines utilities。來源 DX04L/ideas-incubator@676eea3c8030f61bd825d651bb2028c4a88dc01f（核心、依賴及測試檔位元組一致）。本機 UI adapter 由原型補入並加強 Host 驗證，尚需重新驗收。公開庫僅放程式與合成測試，不放使用者照片、字體檔、金鑰或生成結果。舊來源僅為歷史快照。瀏覽器純靜態版本尚待研究，不宣稱已部署。
 
 ## v0.2 2026-12-12
 新增 `stroke_style.py`：四個不分書寫方向的局部筆畫角度、端點／中段半徑、樣本支持數及低支持回退；以新 profile 生成未見字，保留原報告 width_ratio 欄位。不是筆順、真實筆壓或語意筆畫辨識。局部測試 `python -m unittest -v test_stroke_style test_pilot`：4/4 通過；104 字、98 未見、零缺字。`python stress_test.py --base /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc --count 1000`：1,000 字（994 未見），零缺字、零空輪廓、TTF 567,660 bytes，約 7.34 秒。4,808 字測試在執行環境時間限制內未完成，不列為通過；均為基礎字體合成樣本，非教育部正式字表、非真實手寫驗收。真實照片筆跡相似度、完整字庫、網站部署與 OCR/AI 串接仍待驗收。
+
+## v0.3
+新增保守全局斜度估測，配對骨架以中位誤差比較候選 shear，至少三字且改善超過門檻才套用；不聲稱筆順、語意筆畫或個人字形完全還原。本機合成測試 5/5 通過（104 字、98 未見、零缺字）；4,808 字批次仍逾時，未通過。需補真實手寫及大字庫驗收。
