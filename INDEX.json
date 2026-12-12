@@ -488,6 +488,22 @@
       ],
       "persistence": "local temporary files only; no Firebase",
       "integration": "Reuse Shared OCR and ai-gateway when validated; not yet connected"
+    },
+    {
+      "id": "reminders",
+      "category": "engines",
+      "path": "engines/reminders",
+      "version": "0.1.0",
+      "status": "candidate",
+      "description": "單次提醒排程與本人投遞，各服務獨立使用",
+      "source": "LinFamily reminder prototype",
+      "dependencies": [
+        "D1-compatible DB",
+        "crypto.randomUUID",
+        "injected devices and send"
+      ],
+      "tests": "Node 24 SQLite simulation passed; production pending",
+      "consumers": []
     }
   ]
 }
