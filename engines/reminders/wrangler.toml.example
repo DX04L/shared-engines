@@ -16,3 +16,6 @@ database_id = "REPLACE_WITH_D1_UUID"
 [vars]
 REMINDER_DEVICE_SITE = "lf"
 REMINDER_DEVICE_PROJECT = "REPLACE_WITH_LF_FIREBASE_PROJECT"
+
+# Keep the production scheduler paused until approved preview and device enrollment.
+REMINDER_DELIVERY_ENABLED = "0"
