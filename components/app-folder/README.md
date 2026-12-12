@@ -6,3 +6,5 @@ Folder anchor is stable across member reorder. Original application IDs and laun
 Additional checks: 19 assertions exercised the committed folder model and desktop script with a mock DOM/GridStack. GridStack v10.3.1 source confirms drag event coordinate contract. Full real GridStack/browser and Firebase acceptance not established. Escape/cancel does not remove apps. Missing member records are retained rather than pruned during partial catalog loads.
 
 Chromium component acceptance: desktop and mobile viewport/touch, rename, palette, add/reorder/remove, original anchor navigation, Escape, read-only, dissolve; all passed with actual source checksum verified. Consumer integration remains opt-in preview; no default deployment until full real GridStack and live persistence tests pass.
+
+Picker v1.1 preview: long-press create (source fixed, multi-select with search), existing folder plus uses same picker, move to existing folder. One atomic membership action on Done; cancel has no writes. Eight model test cases executed in JS; no actual device or full GridStack regression claim.
