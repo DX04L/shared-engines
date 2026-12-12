@@ -12,3 +12,7 @@ database_name = "reminder-db"
 database_id = "REPLACE_WITH_D1_UUID"
 # Set REMINDER_IDENTITIES_JSON and REMINDER_VAPID_JSON with wrangler secret put.
 # Bind LF Pages REMINDER_SERVICE to this Worker; no public HTTP route.
+
+[vars]
+REMINDER_DEVICE_SITE = "lf"
+REMINDER_DEVICE_PROJECT = "REPLACE_WITH_LF_FIREBASE_PROJECT"
