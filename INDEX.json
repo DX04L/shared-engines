@@ -457,6 +457,37 @@
         "Shared Markup",
         "other document hosts"
       ]
+    },
+    {
+      "id": "font-studio",
+      "category": "utilities",
+      "path": "utilities/font-studio/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/ideas-incubator@676eea3c8030f61bd825d651bb2028c4a88dc01f apps/font-studio; local UI adapter added",
+      "dependencies": [
+        "Python 3.10+",
+        "NumPy",
+        "OpenCV",
+        "Pillow",
+        "SciPy",
+        "scikit-image",
+        "FontTools",
+        "optional Tesseract chi_tra / pytesseract",
+        "user-supplied licensed base fonts"
+      ],
+      "tests": "utilities/font-studio/test_pilot.py; source parity verified; migrated runtime and UI acceptance pending",
+      "consumers": [],
+      "planned": [
+        "LF Apps",
+        "DX",
+        "YA",
+        "SR",
+        "Hymn System",
+        "AI eBook Reader"
+      ],
+      "persistence": "local temporary files only; no Firebase",
+      "integration": "Reuse Shared OCR and ai-gateway when validated; not yet connected"
     }
   ]
 }
