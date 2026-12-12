@@ -1,5 +1,14 @@
 # Reminder Engine v0.1.0（候選）
 
+## 下次評估先提醒 Darren（2026-12-12 暫停）
+
+當 Darren 回來詢問提醒引擎、Second Brain 私人提醒或 LinFamily 推播進度時，先核對 [PR #17](https://github.com/DX04L/shared-engines/pull/17) 與最新部署狀態，再提醒他以下決定與待評估事項。
+
+- 已選定共用程式、分開運作。各 App 與 Second Brain 各自管理資料、排程、授權及版本。更新模式叫 Build-time Vendoring + Version Pinning（建置時引入並鎖版）。定期檢查新版、分別開升級 PR 的自動化尚未啟用。
+- 暫停時 v0.1.0 已通過本機模擬及跨庫隔離測試，尚未合併或上線。下一步先評估私人 Worker 與 LinFamily 的接入順序，並用本人手機驗證關閉網頁後仍能收到通知。
+- 特別提醒：Core AI 當時仍規定一般提醒走 AI 原生排程。待評估如何經本人授權，讓「晚上九點提醒我」從 ChatGPT、GPE 或 Brain Dump 寫進私人 Second Brain，避免重複排程。另需接入網頁、行事曆與待辦的改期和取消。此紀錄不變更現行路由。
+
+
 穩定 ID：reminders。由 LinFamily 提醒原型抽出，僅提供單次排程和投遞核心。此庫不部署服務、不持有私密資料。尚無正式消費端。
 
 ## 整合邊界
