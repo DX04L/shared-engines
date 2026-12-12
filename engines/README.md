@@ -24,3 +24,5 @@
 - [Hymn Core](hymn/README.md) v0.1 candidate: source-preserving document operations and multi-song file codec.
 
 - [Export Core](export/README.md) v0.1 candidate: existing canvas validation and JPG encoding.
+
+- [Snapshot Engine](snapshot/README.md) v1 candidate: entry snapshot lifecycle, version, expiry, owner validation and safe diagnostics; separate from Offline Engine.
