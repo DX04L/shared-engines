@@ -555,6 +555,26 @@
       ],
       "tests": "Node 24 SQLite, Miniflare D1, mock Web Push passed; production pending",
       "consumers": []
+    },
+    {
+      "id": "APP-FOLDER-001",
+      "category": "components",
+      "path": "components/app-folder/README.md",
+      "version": "1.0.0-candidate",
+      "status": "integration_candidate",
+      "source": "shared-engines/components/app-folder",
+      "dependencies": [
+        "browser DOM",
+        "host desktop adapter",
+        "host persistence"
+      ],
+      "tests": [
+        "components/app-folder/app-folder.test.cjs"
+      ],
+      "consumers": [
+        "DX04L/LinFamily",
+        "CLC-Darren/clc-dx04"
+      ]
     }
   ]
 }
