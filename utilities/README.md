@@ -7,6 +7,6 @@
 ## 使用者可操作的 Utilities（2026-12-12 核准分類）
 完整小工具與 Components / Engines 區分；原有純函式及既有路徑暫不改名。[搬遷清單及驗收閘門](MIGRATION-2026-12-12.md)。
 - [Quick Drop](quick-drop/README.md)：已複製前端候選，正式位置未切換。
-- Font Studio：獨立候選 PR #14。
+- [Font Studio](font-studio/README.md)：PR #14 已合併 v0.3 候選；v0.4 開發中。
 - 94s、LINE Reader：外部工具，先保護現有版本，不公開私人程式或資料。
 - Quick Reader、YouTube 音樂播放器：規劃項目，保留需求正本。

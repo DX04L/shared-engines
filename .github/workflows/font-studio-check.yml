@@ -20,7 +20,7 @@ jobs:
       - run: python -m pip install -r utilities/font-studio/requirements.txt
       - name: Synthetic regression
         working-directory: utilities/font-studio
-        run: python -m unittest -v test_pilot test_stroke_style test_shape_style
+        run: python -m unittest -v test_pilot test_stroke_style test_shape_style test_topology_guard test_input_quality test_delivery
       - name: 4808 synthetic CJK coverage (not Taiwan official list)
         working-directory: utilities/font-studio
         run: python stress_test.py --base /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc --count 4808
