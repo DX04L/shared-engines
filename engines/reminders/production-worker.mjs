@@ -72,9 +72,9 @@ export default {
    if(['device_enable','device_disable','device_status'].includes(p?.action)){
     const identity=await resolveIdentity(req,env)
     if(!identity)return reply({error:'forbidden'},403)
-    return device(req,env,p,identity)
+    return await device(req,env,p,identity)
    }
-   return service.fetch(req,env)
+   return await service.fetch(req,env)
   }catch{return reply({error:'unavailable'},503)}
  },
  async scheduled(event,env){
