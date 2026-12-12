@@ -1,0 +1,14 @@
+# Copy to wrangler.toml in a PRIVATE consumer repo/folder. Replace the UUID.
+name = "reminder-engine"
+main = "production-worker.mjs"
+compatibility_date = "2026-12-12"
+workers_dev = false
+preview_urls = false
+[triggers]
+crons = ["* * * * *"]
+[[d1_databases]]
+binding = "DB"
+database_name = "reminder-db"
+database_id = "REPLACE_WITH_D1_UUID"
+# Set REMINDER_IDENTITIES_JSON and REMINDER_VAPID_JSON with wrangler secret put.
+# Bind LF Pages REMINDER_SERVICE to this Worker; no public HTTP route.
