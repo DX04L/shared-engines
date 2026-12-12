@@ -127,6 +127,13 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
         grouped=input_quality.group_by_count(binary,len(labels))
         if grouped is not None: samples=[normalize(b) for b in grouped]
     if len(samples)!=len(labels) or not labels: raise ValueError(f'Segmentation found {len(samples)} glyphs; transcription has {len(labels)}. Use clear spacing, or correct transcription.')
+    return generate_samples(labels,samples,candidates,target,output,name,guard_topology,delivery,progress,source_type,ocr_confidence)
+
+def generate_samples(labels,samples,candidates,target,output,name='Font Studio Pilot',guard_topology=False,delivery=False,progress=None,source_type='reviewed_samples',ocr_confidence=None):
+    """Fit existing style engine to already identified, normalized glyph masks."""
+    from fontTools.ttLib import TTFont
+    if not labels or len(labels)!=len(samples): raise ValueError('FS-SAMPLE-001: invalid sample pairing')
+    if any(b.shape!=(N,N) or b.sum()<8 for b in samples): raise ValueError('FS-SAMPLE-002: invalid glyph masks')
     sources=[]; full_cjk=target is None; wanted=list(dict.fromkeys((target or "")+labels))
     for path,index in candidates:
         with TTFont(path,fontNumber=index,lazy=True) as tt: cmap=tt.getBestCmap()
@@ -144,7 +151,14 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
     profile=stroke_style.fit(samples,[shape_style.warp(b,shape['shear']) for b in bases])
     if guard_topology:
         shape["alignment"]=alignment.validated(labels,[shape_style.warp(b,shape["shear"]) for b in bases],samples,distance)
-    known=dict(zip(labels,samples)); generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]
+    known=dict(zip(labels,samples))
+    if source_type=='reviewed_samples':
+        # Pick a representative observed glyph, not an average image which can add phantom strokes.
+        for char in dict.fromkeys(labels):
+            group=[b for c,b in zip(labels,samples) if c==char]
+            if len(group)>1:
+                known[char]=min(group,key=lambda a:sum(distance(a,b) for b in group))
+    generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]
     registered=[]
     for i,c in enumerate(wanted):
         if progress and i%32==0: progress(i,len(wanted))
