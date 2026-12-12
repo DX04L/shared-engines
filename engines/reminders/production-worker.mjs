@@ -19,7 +19,7 @@ function fields(d){return Object.fromEntries(Object.entries(d?.fields||{}).map((
 const endpointOK=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['fcm.googleapis.com','updates.push.services.mozilla.com','web.push.apple.com'].includes(u.hostname)}catch{return false}}
 const keyOK=(s,min,max)=>typeof s==='string'&&s.length>=min&&s.length<=max&&/^[A-Za-z0-9_-]+$/.test(s)
 async function device(req,env,p,identity){
- if(!identity.deviceSite||identity.deviceSite!=='lf'||identity.project!=='linfamily-31cb6')return reply({error:'device scope'},403)
+ if(!env.REMINDER_DEVICE_SITE||!env.REMINDER_DEVICE_PROJECT||identity.deviceSite!==env.REMINDER_DEVICE_SITE||identity.project!==env.REMINDER_DEVICE_PROJECT)return reply({error:'device scope'},403)
  const {deviceId,action}=p
  if(!/^[a-f0-9]{40}$/.test(deviceId||'')||Object.keys(p).some(k=>!['action','deviceId'].includes(k)))return reply({error:'device id'},400)
  const uid=identity.principal
@@ -54,7 +54,7 @@ const service=createWorker({
  devices:async(uid,{signal},env)=>{
   if(signal.aborted)throw Error('aborted')
   const identities=JSON.parse(env.REMINDER_IDENTITIES_JSON||'[]')
-  if(!identities.some(x=>x.principal===uid&&x.deviceSite==='lf'))return []
+  if(!identities.some(x=>x.principal===uid&&x.deviceSite===env.REMINDER_DEVICE_SITE&&x.project===env.REMINDER_DEVICE_PROJECT))return []
   const {results}=await env.DB.prepare('SELECT endpoint,p256dh,auth,key FROM reminder_devices WHERE uid=? AND expires>? LIMIT 20').bind(uid,Date.now()).all()
   return results.map(r=>({uid,enabled:true,endpoint:r.endpoint,keys:{p256dh:r.p256dh,auth:r.auth},key:r.key}))
  },
