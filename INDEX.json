@@ -494,19 +494,19 @@
       "category": "engines",
       "path": "engines/snapshot/README.md",
       "version": "1.0.0",
-      "status": "merged-pending-production-smoke-and-device-acceptance",
+      "status": "production-assets-verified-device-acceptance-pending",
       "source": "LF last-home + DX station cards; lifecycle extracted without changing UI",
       "dependencies": [
         "browser localStorage adapter"
       ],
-      "tests": "Core 3 Node tests in both consumers; LF adapter structural test; DX adapter unit + Chromium mobile/desktop fixture; all premerge GitHub Actions workflows passed. Production smoke pending.",
+      "tests": "LF/DX pre/postmerge CI passed; core Node tests; LF adapter structural; DX adapter unit and mobile/desktop Chromium fixture; production HTTP smoke 14/14 passed, 09:43 Taipei 2026-12-12, run 48914694896",
       "consumers": [
         "LF main d6feb71edae08a932e67ce591e6fa86ee81a578f (#141)",
         "DX main fec3758df91c36312814ab070ad7693735f34eab (#127), mounted YA/SR"
       ],
       "planned": [
-        "production smoke",
-        "real-device acceptance"
+        "real-device authenticated acceptance",
+        "automated Cloudflare release revision"
       ],
       "diagnostics": "inspect(): revision, age, reason; no private payload",
       "revision": "7eefb7628877d9e59521b9eab5d20bdcc27484de",
