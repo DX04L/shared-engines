@@ -539,6 +539,22 @@
       ],
       "revision": "e0bc776346cfa45ef4aa50f0884cf1132c6e7e59",
       "blob": "49a354a03508cf8c1d9b3f800fb04e37157e5c1a"
+    },
+    {
+      "id": "reminders",
+      "category": "engines",
+      "path": "engines/reminders",
+      "version": "0.2.0",
+      "status": "candidate",
+      "description": "單次提醒排程與本人投遞，各服務獨立使用",
+      "source": "LinFamily reminder prototype",
+      "dependencies": [
+        "D1",
+        "Web Crypto",
+        "injected authorization and device directory"
+      ],
+      "tests": "Node 24 SQLite, Miniflare D1, mock Web Push passed; production pending",
+      "consumers": []
     }
   ]
 }
