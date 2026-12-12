@@ -493,21 +493,25 @@
       "id": "snapshot-engine",
       "category": "engines",
       "path": "engines/snapshot/README.md",
-      "version": "1.0.0-candidate",
-      "status": "candidate",
+      "version": "1.0.0",
+      "status": "merged-pending-production-smoke-and-device-acceptance",
       "source": "LF last-home + DX station cards; lifecycle extracted without changing UI",
       "dependencies": [
         "browser localStorage adapter"
       ],
-      "tests": "14 core assertions executed during development; node test and consumer regression pending",
-      "consumers": [],
-      "planned": [
-        "LF",
-        "DX",
-        "YA",
-        "SR"
+      "tests": "Core 3 Node tests in both consumers; LF adapter structural test; DX adapter unit + Chromium mobile/desktop fixture; all premerge GitHub Actions workflows passed. Production smoke pending.",
+      "consumers": [
+        "LF main d6feb71edae08a932e67ce591e6fa86ee81a578f (#141)",
+        "DX main fec3758df91c36312814ab070ad7693735f34eab (#127), mounted YA/SR"
       ],
-      "diagnostics": "inspect(): revision, age, reason; no private payload"
+      "planned": [
+        "production smoke",
+        "real-device acceptance"
+      ],
+      "diagnostics": "inspect(): revision, age, reason; no private payload",
+      "revision": "7eefb7628877d9e59521b9eab5d20bdcc27484de",
+      "blob": "2e32c6e42f0e6281bd6a809ff5d4e0bb1dbdd2fb",
+      "releaseSmoke": "engines/snapshot/release-smoke.mjs"
     }
   ]
 }
