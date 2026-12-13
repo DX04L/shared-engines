@@ -20,6 +20,12 @@ No further investment in compulsory OCR, complex reading order, mandatory per-ch
 
 ---
 
+## Delivery hardening after Luxun V1 regression (2026-12-13)
+- Canonical `delivery_quality.py` and `test_delivery_quality.py` are the shared source of the Preview 4 LF overlay. Unicode family/full/typographic names and collision-resistant ASCII PostScript name; relative aspect/extent/ink checks and provisional skeleton distance threshold. Five native isolated tests passed including actual TTF name roundtrip. Blob identities 3319d8febd7f4c5b2c65e0bd34a55f34612a76d4 and 535005cdf7e35a03d91d27c24eff2914206b1de9.
+- Private user export regression: 4,808 CJK entries, 月 width 75/1000 em, height 707. Actual local raster comparison at normalized 160px against both local AR PL KaitiM Big5 and Noto Sans TC flagged 月 as aspect-mismatch; 一中人春夏秋冬 passed the geometric check with both bases. Small diagnostic only, not complete glyph correctness, not identical WenKai source. No private artifacts committed.
+- LF Preview 4 candidate integrates guard before style fit (after base selection), prevents direct reviewed OCR crop substitution, guards inferred geometry and counts unchanged/fallback, adds font name field and cache keys. Both manual/page mock workers pass the name and quality module correctly; JS source parsed. Not actual Pyodide or complete TTF acceptance.
+- No changes to legacy native runtime in this canonical module-only change. Stroke-first research PR #25 is independent; full OCR-free reconstruction and authentic calligraphy quality remain open.
+
 ## Historical implementation and validation notes
 
 私人預覽、字表授權、驗收與目前限制見 [PREVIEW.md](PREVIEW.md)。下方保留原型使用與歷史紀錄。
