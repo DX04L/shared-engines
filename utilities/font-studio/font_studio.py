@@ -104,9 +104,12 @@ def glyph(b):
     return p.glyph()
 
 def compile_font(masks,path,name,symbols=None):
+    return compile_glyphs({c:glyph(b) for c,b in masks.items()},path,name,symbols)
+
+def compile_glyphs(outlines,path,name,symbols=None):
     glyphs={'.notdef':TTGlyphPen(None).glyph(),'space':TTGlyphPen(None).glyph()}; cmap={32:'space'}
-    for c,b in masks.items():
-        key=f'uni{ord(c):04X}'; glyphs[key]=glyph(b); cmap[ord(c)]=key
+    for c,g in outlines.items():
+        key=f'uni{ord(c):04X}'; glyphs[key]=g; cmap[ord(c)]=key
     metrics,names=repertoire.add_symbols(*symbols,glyphs,cmap) if symbols else ({},{})
     fb=FontBuilder(1000,isTTF=True); fb.setupGlyphOrder(list(glyphs)); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
     fb.setupHorizontalMetrics({k:(1000,getattr(g,'xMin',0)) for k,g in glyphs.items()} | metrics)
@@ -127,42 +130,114 @@ def generate(image,labels,candidates,target,output,name='Font Studio Pilot',guar
         grouped=input_quality.group_by_count(binary,len(labels))
         if grouped is not None: samples=[normalize(b) for b in grouped]
     if len(samples)!=len(labels) or not labels: raise ValueError(f'Segmentation found {len(samples)} glyphs; transcription has {len(labels)}. Use clear spacing, or correct transcription.')
+    return generate_samples(labels,samples,candidates,target,output,name,guard_topology,delivery,progress,source_type,ocr_confidence)
+
+def generate_samples(labels,samples,candidates,target,output,name='Font Studio Pilot',guard_topology=False,delivery=False,progress=None,source_type='reviewed_samples',ocr_confidence=None):
+    """Fit existing style engine to already identified, normalized glyph masks."""
+    from fontTools.ttLib import TTFont
+    if not labels or len(labels)!=len(samples): raise ValueError('FS-SAMPLE-001: invalid sample pairing')
+    if any(b.shape!=(N,N) or b.sum()<8 for b in samples): raise ValueError('FS-SAMPLE-002: invalid glyph masks')
     sources=[]; full_cjk=target is None; wanted=list(dict.fromkeys((target or "")+labels))
+    reviewed=source_type=='reviewed_samples'
+    required=set(target or '')|set(repertoire.EXTRA+' ') if reviewed and target is not None else set()
+    candidate_diagnostics=[]
+    if reviewed:
+        import base_selection
     for path,index in candidates:
+        if reviewed:
+            source,detail=base_selection.reviewed_candidate(path,index,labels,samples,required,wanted,full_cjk,render,distance,N)
+            candidate_diagnostics.append(detail)
+            if source is not None:
+                sources.append(source)
+            continue
         with TTFont(path,fontNumber=index,lazy=True) as tt: cmap=tt.getBestCmap()
-        if not all(ord(c) in cmap for c in labels): continue
+        if required and any(ord(c) not in cmap for c in required): continue
+        accepted=[i for i,c in enumerate(labels) if ord(c) in cmap]
+        if reviewed:
+            if len({labels[i] for i in accepted})<4: continue
+        elif len(accepted)!=len(labels): continue
         f=ImageFont.truetype(str(path),N,index=index)
-        bases=[render(f,c) for c in labels]
-        score=float(np.mean([distance(a,b) for a,b in zip(samples,bases)]))
+        bases=[render(f,labels[i]) for i in accepted]
+        score=float(np.mean([distance(samples[i],b) for i,b in zip(accepted,bases)]))
         coverage=sum(0x3400<=cp<=0x9fff for cp in cmap) if full_cjk else sum(ord(c) in cmap for c in wanted)
-        sources.append((score,-coverage,str(path),index,f,cmap,bases))
-    if not sources: raise ValueError('No candidate covers the sample transcription')
-    sources.sort(key=(lambda a:(a[0],a[1])) if full_cjk else (lambda a:(a[1],a[0]))); score,_,path,index,f,cmap,bases=sources[0]
+        sources.append((score,-coverage,str(path),index,f,cmap,bases,accepted))
+    if not sources:
+        if reviewed: raise ValueError('FS-BASE-008: no base covers the target repertoire and four distinct samples')
+        raise ValueError('No candidate covers the sample transcription')
+    if reviewed:
+        sources=base_selection.rank_reviewed(sources,candidate_diagnostics,labels)
+    else:
+        sources.sort(key=(lambda a:(a[0],a[1])) if full_cjk else (lambda a:(a[1],a[0])))
+    score,_,path,index,f,cmap,bases,accepted=sources[0]
+    excluded=[i for i in range(len(labels)) if i not in set(accepted)]
+    if reviewed:
+        labels=''.join(labels[i] for i in accepted)
+        samples=[samples[i] for i in accepted]
+        wanted=list(dict.fromkeys((target or "")+labels))
     if full_cjk: wanted=list(dict.fromkeys(labels+"".join(chr(cp) for cp in sorted(cmap) if 0x3400<=cp<=0x9fff)))
     ratios=np.clip(np.median([width(a)/width(b) for a,b in zip(samples,bases)],axis=0),.4,2.4)
     shape=shape_style.fit(samples,bases)
     profile=stroke_style.fit(samples,[shape_style.warp(b,shape['shear']) for b in bases])
     if guard_topology:
-        shape["alignment"]=alignment.validated(labels,[shape_style.warp(b,shape["shear"]) for b in bases],samples,distance)
-    known=dict(zip(labels,samples)); generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]
+        warped=[shape_style.warp(b,shape["shear"]) for b in bases]
+        shape["alignment"]=alignment.validated(labels,warped,samples,distance)
+        shape["alignment"]["family_scheme"]="v1"
+        if source_type=='reviewed_samples':
+            import stroke_registration_v2 as v2
+            previous=alignment.strokes
+            try:
+                alignment.strokes=v2
+                alternative=alignment.validated(labels,warped,samples,distance)
+            finally:
+                alignment.strokes=previous
+            baseline=shape["alignment"]
+            if alternative.get("enabled") and (not baseline.get("enabled") or alternative.get("validation_gain",0)>baseline.get("validation_gain",0)+.02):
+                alternative["family_scheme"]="v2"
+                shape["alignment"]=alternative
+            shape["alignment_comparison"]={"v1_gain":baseline.get("validation_gain"),"v2_gain":alternative.get("validation_gain"),"selected":shape["alignment"]["family_scheme"]}
+    # Contour transfer has only been validated in the width-only case.
+    if reviewed and guard_topology and not shape["alignment"].get("enabled") and abs(shape["shear"])<1e-9:
+        import contour_style
+        profile["width_transfer"]=contour_style.choose(labels,bases,samples,topology_guard.signature)
+    known=dict(zip(labels,samples))
+    if source_type=='reviewed_samples':
+        # Pick a representative observed glyph, not an average image which can add phantom strokes.
+        for char in dict.fromkeys(labels):
+            group=[b for c,b in zip(labels,samples) if c==char]
+            if len(group)>1:
+                known[char]=min(group,key=lambda a:sum(distance(a,b) for b in group))
+    generated={}; missing=[]; direct=[]; inferred=[]; reduced=[]; fallback=[]
     registered=[]
     for i,c in enumerate(wanted):
         if progress and i%32==0: progress(i,len(wanted))
-        if c in known: generated[c]=known[c]; direct.append(c)
+        if c in known: generated[c]=glyph(known[c]); direct.append(c)
         elif ord(c) in cmap:
             base=render(f,c)
             if guard_topology:
-                field=alignment.guide_field(c,shape["alignment"]) if shape["alignment"]["enabled"] else None
+                ap=shape["alignment"]
+                field=None
+                if ap["enabled"]:
+                    if ap.get("family_scheme")=="v2":
+                        lines=alignment.guides(c)
+                        if lines and ap.get("families"):
+                            field=v2.local_field(lines,ap["families"])
+                    else:
+                        field=alignment.guide_field(c,ap)
                 if field is not None: registered.append(c)
                 specific=dict(shape,alignment=dict(shape['alignment'],local=field))
-                generated[c],strength=topology_guard.guarded_apply(base,specific,profile)
-            else: generated[c],strength=stroke_style.apply(shape_style.warp(base,shape['shear']),profile),1.
+                mask_out,strength=topology_guard.guarded_apply(base,specific,profile)
+                generated[c]=glyph(mask_out)
+            else: generated[c],strength=glyph(stroke_style.apply(shape_style.warp(base,shape['shear']),profile)),1.
             inferred.append(c)
             if strength==0: fallback.append(c)
             elif strength<1: reduced.append({'char':c,'strength':strength})
         else: missing.append(c)
-    compile_font(generated,output,name,(path,index) if delivery else None)
+    compile_glyphs(generated,output,name,(path,index) if delivery else None)
     report={'version':'0.4','transcription_source':source_type,'ocr_min_word_confidence':ocr_confidence,'topology_guard_enabled':guard_topology,'style_full_count':len(inferred)-len(reduced)-len(fallback),'style_reduced':reduced,'style_fallback':fallback,'shape_profile':shape,'stroke_profile':profile,'sample_text':labels,'selected':{'file':Path(path).name,'face':index,'distance':score},'candidates':[{'file':Path(a[2]).name,'face':a[3],'distance':a[0],'coverage':-a[1]} for a in sources],'width_ratio':ratios.tolist(),'charset_scope':'selected base font BMP CJK (U+3400–U+9FFF)' if full_cjk else 'explicit target','target_count':len(wanted),'direct_count':len(direct),'inferred_count':len(inferred),'missing':missing,'method':'four-direction endpoint/body radius profile; not individual semantic stroke extraction','limitations':'clean separated horizontal text; no complex connection, full stroke shape fitting or automatic license verification'}
+    if reviewed:
+        report['base_selection']=candidate_diagnostics
+        report['excluded_base_sample_indices']=excluded
+        report['accepted_sample_count']=len(labels)
     if delivery:
         report['method']='paired skeleton landmarks, optional median-guided curvature and endpoint profiles, topology guard'
         report['guide_applied']=[c for c in registered if c not in fallback]

@@ -3,6 +3,7 @@ from pathlib import Path
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
 MOE = Path(__file__).with_name("moe4808.txt").read_text().strip()
@@ -33,7 +34,9 @@ def add_symbols(path, index, glyphs, cmap):
                 continue
             name = "space" if c == " " else f"uni{ord(c):04X}"
             pen = TTGlyphPen(None)
-            source[key].draw(
+            recording=DecomposingRecordingPen(source)
+            source[key].draw(recording)
+            recording.replay(
                 TransformPen(
                     Cu2QuPen(pen, 1, reverse_direction="CFF " in tt),
                     (scale, 0, 0, scale, 0, 0),
@@ -43,7 +46,11 @@ def add_symbols(path, index, glyphs, cmap):
             cmap[ord(c)] = name
             metrics[name] = tuple(round(v * scale) for v in tt["hmtx"][key])
         names = {i: tt["name"].getDebugName(i) for i in (0, 13, 14)}
-        if names[13] and "SIL Open Font License" in names[13]:
+        if Path(path).name=="WenKaiTC.ttf":
+            names[13]=Path(__file__).with_name("WenKaiTC-OFL.txt").read_text()
+            names[14]="https://openfontlicense.org"
+            names[0]="Copyright 2022-2026 The LXGW WenKai Project Authors"
+        elif names[13] and "SIL Open Font License" in names[13]:
             names[13] = Path(__file__).with_name("OFL.txt").read_text()
     return metrics, {k: v for k, v in names.items() if v}
 

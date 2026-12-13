@@ -62,29 +62,36 @@ def guide_field(c, profile):
 
 
 def fit(labels, bases, samples):
-    groups = []
-    fields = []
-    guided = 0
+    groups = {}
+    fields = {}
+    guided = set()
     grid = np.mgrid[16:145:32, 16:145:32][::-1].transpose(1, 2, 0)
     for c, a, b in zip(labels, bases, samples):
         guide = guides(c)
         pairs = match(a, b)
         if guide:
-            groups.append(strokes.observations(guide, a, b))
+            obs = strokes.observations(guide, a, b)
+            group = groups.setdefault(c, {})
+            for key, values in obs.items():
+                group.setdefault(key, []).append(np.median(values, axis=0))
         if len(pairs) < 20:
             continue
-        guided += int(guide is not None)
+        if guide is not None:
+            guided.add(c)
         x, y = np.array(pairs).transpose(1, 0, 2)
         weights = np.exp(-np.sum((grid[:, :, None] - x) ** 2, axis=-1) / 800)
-        fields.append(weights @ (y - x) / (weights.sum(-1, keepdims=True) + 2))
+        fields.setdefault(c, []).append(weights @ (y - x) / (weights.sum(-1, keepdims=True) + 2))
+    # Repeated photos of one character count as one independent example.
+    per_char_groups = [{k: [np.median(v, axis=0)] for k, v in g.items()} for g in groups.values()]
+    per_char_fields = [np.median(v, axis=0) for v in fields.values()]
     result = {
-        "families": strokes.summarize(groups),
+        "families": strokes.summarize(per_char_groups),
         "matched": len(fields),
-        "guided": guided,
+        "guided": len(guided),
         "accepted": False,
     }
     if len(fields) >= 3:
-        field = np.clip(np.median(fields, axis=0), -5, 5)
+        field = np.clip(np.median(per_char_fields, axis=0), -5, 5)
         if np.max(abs(field)) > 0.6:
             result.update(accepted=True, offsets=field.tolist())
     return result
@@ -116,8 +123,10 @@ def validated(labels, bases, samples, metric):
     if len(set(labels)) < 4 or not (profile["accepted"] or profile["families"]):
         return profile
     gains = []
-    for c in list(dict.fromkeys(labels))[:10]:
-        i = labels.index(c)
+    distinct = sorted(set(labels))
+    # Spread the bounded validation budget across distinct characters, independent of OCR ordering.
+    held_out = [distinct[i] for i in np.linspace(0, len(distinct)-1, min(10, len(distinct)), dtype=int)]
+    for c in held_out:
         train = [j for j, t in enumerate(labels) if t != c]
         model = fit(
             [labels[j] for j in train],
@@ -125,10 +134,16 @@ def validated(labels, bases, samples, metric):
             [samples[j] for j in train],
         )
         model.update(enabled=True, local=guide_field(c, model))
-        a, b = bases[i], samples[i]
-        gains.append(metric(a, b) - metric(warp(a, model, 1), b))
+        # All observations of the held-out character are excluded from training.
+        # Give every character equal weight, even if several photos contain it.
+        char_gains = [metric(a, b) - metric(warp(a, model, 1), b)
+                      for label, a, b in zip(labels, bases, samples) if label == c]
+        gains.append(float(np.median(char_gains)))
     profile.update(
         validation_gain=float(np.mean(gains)),
+        validation_characters=len(gains),
+        validation_median_gain=float(np.median(gains)),
+        validation_positive_fraction=float(np.mean(np.array(gains) > 0.02)),
         enabled=bool(np.median(gains) > 0.02 and np.mean(gains) > 0.02),
     )
     return profile
