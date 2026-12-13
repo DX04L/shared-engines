@@ -2,6 +2,7 @@
 function createOfflineReading(config, base, cacheName) {
   const entries = new Map();
   const labels = new Map();
+  const maxBytes = 4 * 1024 * 1024; // bound individual explicitly public copies
   const maxAge = 7 * 24 * 60 * 60 * 1000;
   for (const item of config || []) {
     const url = new URL(item.path, base);
@@ -48,7 +49,23 @@ function createOfflineReading(config, base, cacheName) {
           headers.delete('content-length');
           headers.delete('content-encoding');
           headers.set('x-clc-cached-at', String(Date.now()));
-          await cache.put(request.url, new Response(copy.body, {status:200, headers}));
+          const length = Number(copy.headers.get('content-length'));
+          const type = headers.get('content-type') || '';
+          if (length > maxBytes || (kind === 'page' && !/^text\/html\b/i.test(type))) {
+            await cache.delete(request.url); if (copy.body) void copy.body.cancel(); return online;
+          }
+          const reader = copy.body?.getReader();
+          const chunks = []; let size = 0;
+          if (reader) {
+            while (true) {
+              const part = await reader.read();
+              if (part.done) break;
+              size += part.value.byteLength;
+              if (size > maxBytes) { void reader.cancel(); await cache.delete(request.url); return online; }
+              chunks.push(part.value);
+            }
+          }
+          await cache.put(request.url, new Response(new Blob(chunks), {status:200, headers}));
         } else {
           // A 403, 404, or changed policy invalidates the prior copy.
           await cache.delete(request.url);
@@ -98,6 +115,21 @@ function createOfflineReading(config, base, cacheName) {
     } catch (_) {}
     return available;
   }
-  return {matches, handle, availablePages};
+  async function prune() {
+    try {
+      if (!await caches.has(cacheName)) return;
+      const cache = await caches.open(cacheName);
+      for (const req of await cache.keys()) {
+        const kind = entries.get(req.url);
+        const saved = kind && await cache.match(req);
+        const stamp = Number(saved?.headers.get('x-clc-cached-at'));
+        const type = saved?.headers.get('content-type') || '';
+        if (!saved || !cacheable(saved) || !Number.isFinite(stamp) || stamp <= 0 ||
+          stamp > Date.now() || Date.now() - stamp > maxAge ||
+          (kind === 'page' && !/^text\/html\b/i.test(type))) await cache.delete(req);
+      }
+    } catch (_) {} // Storage failures must not block installation of new program assets.
+  }
+  return {matches, handle, availablePages, prune};
 }
 if (typeof module !== 'undefined') module.exports = {createOfflineReading};
