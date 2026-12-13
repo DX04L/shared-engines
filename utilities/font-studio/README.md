@@ -20,6 +20,13 @@ No further investment in compulsory OCR, complex reading order, mandatory per-ch
 
 ---
 
+## Stroke-first P0-B research update (2026-12-13)
+
+- Added `unlabelled_style.py`, `test_unlabelled_style.py` and `benchmark_unlabelled.py` as isolated native research. No LF runtime or UI changes. Existing extractor and candidate contour renderer reused; no OCR/character labels accepted by the new profile. Per-page medians, exact mask deduplication, minimum five paths, four directions, reversal-symmetric nine-point width shape, straightness, support/source counts and median absolute deviation. Calibrated width comparison uses fixed em-length strata; unsupported directions and junctions stay neutral. Unknown pixels/em permits shape description only, not absolute width transfer. Thresholds provisional, not semantic stroke recognition.
+- Native local source reconstructed from connector text because git checkout failed DNS. Original extractor hash 92ab0c4a4d5c1fbe38c04e480b086a62d09fe0b0; paired stroke_style 81c19fe55c12c336d5fbe3e4f9ac260115ed2aa6; candidate contour_style cad560824987d731d4a3e0020cbf227fcd5d123d. Six new unit tests passed; tested new blobs 35077f1c0ade4b808501d866590707b4aeb147cf, c7df7160680c2c144f12b6a4de5484c9f1860ff3, 167fdd63f67282f2fc24d9f98e702b2fa0617ba3 respectively.
+- Digital Noto TC face 3, 160 pixels/em, 82 training / 49 distinct holdout glyphs. Sans Regular->Bold: 17 base / 10 target paths, only one supported horizontal length stratum, factor 1.76; mean mask IoU original .651174, unlabelled .709358, labelled paired .758724; 4/49 unchanged, zero component/hole signature failures. Sans Regular->Serif Regular: 17/22 paths, no shared supported strata, original and unlabelled .522157, paired .494525, 49/49 unchanged, zero signature failures. This is width-only transfer with known scale and digital fonts, not authentic photo reconstruction, font export or semantic topology proof.
+- No runtime activation: insufficient multi-direction and cross-script support, unknown photograph scale unresolved. Exact duplicate masks only (not near-duplicate photos); no endpoint asymmetry or branch recovery yet. Next: improve independent candidate yield and scale estimation without OCR, validate on disjoint real photographs and additional skeletons, then integrate only validated reconstruction. Benchmark requires the pinned candidate contour_style.py alongside main modules. No Actions, generated fonts or private photos committed.
+
 ## Historical implementation and validation notes
 
 私人預覽、字表授權、驗收與目前限制見 [PREVIEW.md](PREVIEW.md)。下方保留原型使用與歷史紀錄。
