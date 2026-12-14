@@ -29,4 +29,4 @@
 
 - [Reminder Engine](reminders/README.md) v0.2.0 candidate：獨立排程、取消與本人推播，App 和 Second Brain 分庫鎖版。
 
-- [Memory Engine](memory/README.md) MEM-ENGINE-001: deferred design only, provider-neutral memory storage/retrieval; Firestore first candidate, no runtime.
+- [Memory Engine](memory/README.md) MEM-ENGINE-001: deferred design only, provider-neutral memory storage/retrieval; owner-approved Firestore first implementation via replaceable adapter, no runtime.
