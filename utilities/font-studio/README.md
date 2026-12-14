@@ -1,4 +1,18 @@
-# Font Studio v0.4 — 繁體中文技術驗證版
+# Font Studio — Source-first Hybrid AI（研究預覽）
+
+## 2026-12-14 最新 Purpose 與交接（優先於歷史）
+
+**Purpose：** 從圖片／影像文件拆解與學習筆畫，盡量保留原稿風格，套用到相似字形的結構骨架，產生一眼可辨模仿來源的新字型。文字辨識不是目的；自動化服務品質，必須由 AI 判斷的工作使用現有 AI Gateway。允許推翻無效舊實作，只保留有用元件。參考字形只提供結構，不提供筆畫粗細或風格。
+
+**完整 Codex 交接與最新執行規格：[CODEX-HANDOFF.md](CODEX-HANDOFF.md)**。此文件優先於下方舊 contract、COMPLETION-HANDOFF.md 及歷史計畫。
+
+**目前進度（文件更新前基線）：** Shared Engines main 2b1c2506ca925d37bfc6ea481d4747594fef1478；LF main 3c9563fd757fcfaa38ddc43f356bf76001c2fa9e（PR #212）。Classic Preview 4 能生成 TTF，但使用者否定風格。Source-first v0.3 六字 raster proof 已合併；15/15 合成測試及 JS 語法結果見歷史，真實原稿/v0.3 瀏覽器與部署未驗證。尚未接 AI、完整筆畫庫、批次重建/AI 複審或 Source-first TTF。既有 Gateway 只實作 Gemini，parts 支援 text/audio，尚需擴充 image input。首要任務是 AI 視覺筆畫學習 → source library → structure-only 重建 → AI 審查修正，小批可目視成果優先。
+
+**發布：** Font Studio 研究預覽可直接提交／合併 main；保留切換、會員權限與回退，標示實驗限制。共用 Gateway 或已開放產品仍須適用回歸驗證。API 管控中樞另案，不在此重造。
+
+---
+
+## 歷史開發紀錄（不作為最新執行規格）
 
 ## Current development contract — Stroke-first Engine (2026-12-13)
 
