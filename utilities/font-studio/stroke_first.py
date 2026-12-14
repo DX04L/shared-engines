@@ -40,7 +40,7 @@ def _chain(skeleton):
     return np.asarray(path, dtype=np.int32)
 
 
-def extract(mask, max_paths=512):
+def extract(mask, max_paths=512, *, include_shape=False):
     """Accept isolated, sufficiently resolved paths; skip crossings and noise.
 
     Width and bend descriptors are normalized by arc length, not by character
@@ -84,6 +84,9 @@ def extract(mask, max_paths=512):
         paths.append(dict(box=[int(x),int(y),int(x+a),int(y+b)],direction=direction,
                           arc_length=length,width_ratio=width/length,
                           straightness=span/length,width_profile=widths.tolist()))
+        if include_shape:
+            from stroke_shape import describe_path
+            paths[-1]['shape']=describe_path(xy, radius)
     if len(paths)>max_paths:
         rejected['budget']+=len(paths)-max_paths
         # Spread retained evidence across the page, rather than taking one corner.
