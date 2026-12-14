@@ -1,0 +1,27 @@
+name: Source-first font proof
+on:
+  push:
+    branches: [codex/font-studio-ttf-proof-check]
+    paths: ['.github/workflows/source-font-proof-check.yml']
+permissions:
+  contents: read
+jobs:
+  font:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Load exact shared engine sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for file in source_proof.py source_resolution.py source_redraw.py source_font_proof.py delivery_quality.py test_source_proof.py test_source_resolution.py test_source_redraw.py test_source_font_proof.py; do
+            gh api "repos/$GITHUB_REPOSITORY/contents/utilities/font-studio/$file?ref=$GITHUB_SHA" --jq .content | base64 --decode > "$file"
+            test -s "$file"
+          done
+      - name: Check real reconstruction, outline and font files
+        run: |
+          pip install opencv-python-headless==4.13.0.90 Pillow==12.0.0 fonttools==4.61.1
+          python -m unittest -v test_source_proof test_source_resolution test_source_redraw test_source_font_proof
