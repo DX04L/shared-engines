@@ -98,7 +98,7 @@
     },
     {
       "path": "shared/desktop/desk-cards.v1.js",
-      "sha": "ed968ff6b5bc8aad0f22625d9dc824ea3dd95750",
+      "sha": "2b5fa4d3dc8c4afba547191a7490edef61c2f327",
       "classification": "canonical",
       "source": "DX04L/shared-engines"
     },
@@ -114,7 +114,7 @@
     },
     {
       "path": "shared/desktop/desktop.v1.js",
-      "sha": "4b7e19232e0185dd5c5d6a7259e962f42e5710bd",
+      "sha": "136f5ff5e85123df7949fa90e6fa460b718aebba",
       "classification": "canonical",
       "source": "DX04L/shared-engines"
     },
@@ -125,7 +125,7 @@
     },
     {
       "path": "shared/desktop/test/layout-per-width.test.js",
-      "sha": "8778df54df4675f5bf5afedad3b2fabde5e13e15",
+      "sha": "1ec305f25bb19d7a8453ddfb869e49af7d4476b1",
       "classification": "canonical",
       "source": "DX04L/shared-engines"
     },
@@ -383,19 +383,19 @@
     },
     {
       "path": "shared/desktop/desktop.app-folder.v1.js",
-      "sha": "dca487a586eff0c3b3c68894cfa3f1d522e63342",
+      "sha": "1ed0324b11570bd99e75a74854a9b5f6266c543c",
       "classification": "canonical",
       "source": "DX04L/shared-engines"
     },
     {
       "path": "shared/desktop/desk-cards.app-folder.v1.js",
-      "sha": "d6fc5b07b180acdaebbeb935cc140aa01adaa398",
+      "sha": "1f8fc6bdcd5adf7b08be54c74f68a33158380118",
       "classification": "canonical",
       "source": "DX04L/shared-engines"
     },
     {
       "path": "shared/desktop/test/persistence.test.cjs",
-      "sha": "2a61574509e50e101a48c13f07023b7d9b6107ea",
+      "sha": "b299f38fbb4f35324bcaa631802806729395f595",
       "classification": "canonical",
       "source": "DX04L/shared-engines"
     }

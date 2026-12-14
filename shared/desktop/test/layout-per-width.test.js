@@ -32,8 +32,8 @@ for(const m of ['desktop','phone'])desk.setLayout(m,JSON.parse(localStorage.getI
   await p.waitForTimeout(500);
   const pos = () => p.evaluate(() => +desk.element('card').getAttribute('gs-x'));
   const size = async w => { await p.setViewportSize({ width: w, height: 900 }); await p.waitForTimeout(800); };
-  async function drag(dx) {
-    const bb = await (await p.$('[gs-id=card]')).boundingBox(), x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
+  async function drag(dx, id='card') {
+    const bb = await (await p.$('[gs-id='+id+']')).boundingBox(), x = bb.x + bb.width / 2, y = bb.y + bb.height / 2;
     await p.mouse.move(x, y); await p.mouse.down();
     for (let i = 1; i <= 15; i++) { await p.mouse.move(x + dx * i / 15, y); await p.waitForTimeout(20); }
     await p.mouse.up();
@@ -83,12 +83,31 @@ for(const m of ['desktop','phone'])desk.setLayout(m,JSON.parse(localStorage.getI
   const compacted=await pos();
   await p.reload(); await restore();
   check('compact survives immediate reload',await pos()===compacted);
-  const context=p.context(); await p.close();
+  const appX=()=>p.evaluate(()=>desk.element('a0').gridstackNode.x);
+  const original=await appX();
+  await drag(530,'a0');
+  const moved=await appX();
+  await p.reload(); await restore();
+  check('app drag survives immediate reload',moved!==original && await appX()===moved);
+  if (await p.evaluate(()=>!!desk.setFolders)) {
+    const folder=await p.evaluate(()=>{
+      const f=clcAppFolder.change([],{type:'create',id:'folder',source:'a1',target:'a0'});
+      desk.setFolders(f); return f;
+    });
+    check('folder hides member',await p.locator('[gs-id=a1]').count()===0);
+    await p.reload(); await restore();
+    await p.evaluate(f=>desk.setFolders(f),folder);
+    check('restored folder retains anchor',await appX()===moved);
+    await p.evaluate(()=>desk.setFolders([]));
+    check('dissolve restores member without saving transient positions',
+      await p.locator('[gs-id=a1]').count()===1 && await p.evaluate(()=>!saved.length));
+  }
+  const context=p.context(), lastCard=await pos(); await p.close();
   const reopened=await context.newPage();
   await reopened.setViewportSize({width:1060,height:900});
   await reopened.goto('http://localhost/');
   await reopened.waitForFunction(()=>document.querySelector('[gs-id=card]')?.gridstackNode);
-  check('close and reopen using persistent storage',await reopened.evaluate(()=>desk.element('card').gridstackNode.x)===compacted);
+  check('close and reopen using persistent storage',await reopened.evaluate(()=>desk.element('card').gridstackNode.x)===lastCard);
   check('沒有程式錯誤', !errs.length); errs.forEach(e => console.log('  ' + e));
   await b.close();
   if (fails.length) { console.error(fails.length + ' 項失敗'); process.exit(1); }

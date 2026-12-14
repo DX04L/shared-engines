@@ -578,7 +578,7 @@
     }
   ],
   "desktopPersistence": {
-    "version": "20261214-1",
+    "version": "20261214-2",
     "canonical": "DX04L/shared-engines",
     "files": [
       "shared/desktop/desktop.v1.js",
