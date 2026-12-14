@@ -171,10 +171,12 @@
     return select;
   }
 
+  // LF 網域掛載（/dx/）：DX／YA／SR 原網址換成同一入口的掛載網址，路徑用虛擬路徑判斷（shared/auth/vault.v1.js 的 CLCPath）
+  const CP = window.CLCPath || { mount:'', v:p => p, local:h => h };
   function webURL(value) {
     if (!value || value === '#') return null;
     try {
-      const url = new URL(value,location.href);
+      const url = new URL(CP.local(value),location.href);
       return ['https:','http:'].includes(url.protocol) && !url.username && !url.password ? url : null;
     } catch (_) { return null; }
   }
@@ -188,24 +190,53 @@
 
   function otherSitePage(url) {
     const lf = p => /^\/lf(?:\/|$)/.test(p);
-    return location.hostname === 'clc-dx04.pages.dev' && lf(url.pathname) && !lf(location.pathname);
+    return (location.hostname === 'clc-dx04.pages.dev' || !!CP.mount) && url.origin === location.origin && lf(CP.v(url.pathname)) && !lf(CP.v(location.pathname));
   }
 
+  // DX 自己有 Header 的頁都在根目錄（首頁、admin-users、open、app）；資料夾裡的頁是獨立 App。只在 DX 站（不含 /lf、/ya、/sr、/sites）判斷。
+  function dxFolderApp(url) {
+    if (!/(?:^|\.)clc-dx04\.pages\.dev$/.test(location.hostname) && !CP.mount) return false; // 含 DX 預覽網址
+    if (url.origin !== location.origin || /^\/(?:lf|ya|sr|sites)(?:\/|$)/.test(CP.v(location.pathname))) return false;
+    return /^\/(?!(?:lf|ya|sr|sites|api|shared)\/)[^/]+\//.test(CP.v(url.pathname));
+  }
+  // Hymn is a mounted App, never a full site. Legacy YA/SR shortcuts and
+  // shared App Cabinet links must use the launching site's existing Header.
+  function hymnDestination(url) {
+    const host = location.hostname;
+    const mounted = !!CP.mount;
+    const dx = /(?:^|\.)clc-dx04\.pages\.dev$/.test(host);
+    const child = /^clc-(?:ya|sr)-portal\.pages\.dev$/.test(host);
+    if (!mounted && !dx && !child) return null;
+    const canonical = url.origin === 'https://hymn-system.pages.dev';
+    const proxy = url.origin === location.origin && /^\/hymn(?:\/|$)/.test(CP.v(url.pathname));
+    const dxProxy = url.origin === 'https://clc-dx04.pages.dev' && /^\/hymn(?:\/|$)/.test(url.pathname);
+    const legacy = url.origin === location.origin && /^\/(?:(?:ya|sr)\/)?hymn-lyrics(?:\.html)?\/?$/.test(CP.v(url.pathname)) ||
+      /^https:\/\/clc-(?:ya|sr)-portal\.pages\.dev$/.test(url.origin) && /^\/hymn-lyrics(?:\.html)?\/?$/.test(url.pathname);
+    if (!canonical && !proxy && !dxProxy && !legacy) return null;
+    let path = legacy ? '/hymn-lyrics.html' : canonical ? url.pathname : (proxy ? CP.v(url.pathname) : url.pathname).slice(5) || '/';
+    if (path === '/hymn-lyrics') path += '.html';
+    const base = mounted || dx ? location.origin + (CP.mount || '') + '/hymn' : 'https://hymn-system.pages.dev';
+    return base + path + url.search + url.hash;
+  }
   function resolveLink(entry, href, fallback, inside) {
     const url = webURL(href);
     if (!url) return fallback;
+    const hymn = hymnDestination(url);
+    if (hymn) return { href:hymn,newTab:false,embed:true };
     if (entry.openMode === 'external') return { href:url.href,newTab:true };
     if (entry.openMode !== 'inside') return fallback;
     if (inside) return inside(url.href);
     // 同網域但屬於別站、沒有本站 Header 的頁面（例如 DX 網域下的 /lf/QT/、/lf/sg-discussion/）也開在 Header 底下。
-    if (url.origin === location.origin && !otherSitePage(url)) return { href:url.href,newTab:false };
+    // DX 資料夾裡的獨立 App（例：/events/christmas-2026/）也沒有 DX Header，同樣開在 Header 底下（2026-12-06 Darren 回報）。
+    if (url.origin === location.origin && !otherSitePage(url) && !dxFolderApp(url)) return { href:url.href,newTab:false };
     return { href:url.href,newTab:false,embed:true };
   }
 
   let openFrame;
   const useHeaderMenu = location.origin === 'https://clc-ya-portal.pages.dev' ||
     location.origin === 'https://clc-sr-portal.pages.dev' ||
-    (location.origin === 'https://clc-dx04.pages.dev' && /^\/(?:ya|sr)(?:\/|$)/.test(location.pathname));
+    (location.origin === 'https://clc-dx04.pages.dev' && /^\/(?:ya|sr)(?:\/|$)/.test(location.pathname)) ||
+    (!!(window.CLCPath && window.CLCPath.mount) && /^\/(?:ya|sr)(?:\/|$)/.test(window.CLCPath.v(location.pathname)));
   function showInHeader(destination, trigger) {
     const header = document.getElementById('clc-header');
     if (!header || !header.getBoundingClientRect().height) return false;
@@ -221,7 +252,10 @@
     section.style.cssText = 'position:fixed;inset-inline:0;bottom:0;z-index:30;display:flex;flex-direction:column;background:var(--bg,Canvas);color:var(--text,CanvasText)';
     let closeButton;
     // 同網域的 LF 頁面（QT、小組教材）不放「在瀏覽器另開／關閉」那一條：它們有自己的上方列，用返回鍵關（2026-11-30 Henry 回報多一條）
-    const sameSite = new URL(destination.href).origin === location.origin;
+    // 自家站台（Hymn System 等）：和同網域一樣不放那一條，登入與 Header 照常（2026-12-07 Henry：不要再出現「在瀏覽器另開」）
+    const FIRST_PARTY = ['https://hymn-system.pages.dev', 'https://clc-ya-portal.pages.dev', 'https://clc-sr-portal.pages.dev', 'https://linfamily.pages.dev', 'https://clc-dx04.pages.dev'];
+    const destOrigin = new URL(destination.href).origin;
+    const sameSite = destOrigin === location.origin || FIRST_PARTY.includes(destOrigin);
     if (!useHeaderMenu && !sameSite) {
       const tools = document.createElement('div');
       tools.style.cssText = 'display:flex;justify-content:flex-end;gap:14px;padding:6px 14px;border-bottom:1px solid #8a8a8a44';
