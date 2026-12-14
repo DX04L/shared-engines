@@ -576,5 +576,26 @@
         "CLC-Darren/clc-dx04"
       ]
     }
-  ]
+  ],
+  "desktopPersistence": {
+    "version": "20261214-1",
+    "canonical": "DX04L/shared-engines",
+    "files": [
+      "shared/desktop/desktop.v1.js",
+      "shared/desktop/desk-cards.v1.js",
+      "shared/desktop/app-folder.v1.js",
+      "shared/desktop/desktop.app-folder.v1.js",
+      "shared/desktop/desk-cards.app-folder.v1.js",
+      "shared/desktop/dashboard-todos.v1.js",
+      "shared/desktop/app-entries.v1.js"
+    ],
+    "tests": [
+      "shared/desktop/test/layout-per-width.test.js",
+      "shared/desktop/test/persistence.test.cjs"
+    ],
+    "baseline": {
+      "LinFamily": "3c9563fd757fcfaa38ddc43f356bf76001c2fa9e",
+      "clc-dx04": "4e6058d3b1e8747933e91ff5c8af5dd854005f51"
+    }
+  }
 }

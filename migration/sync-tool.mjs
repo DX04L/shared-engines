@@ -53,7 +53,7 @@ function check(o) {
   const lock = JSON.parse(readFileSync(LOCK, 'utf8'));
   const rows = compare(lock, ROOT, o.source ? resolve(o.source) : null);
   const corrupt = rows.filter(r => r.local !== r.lock);
-  const drift = o.source ? rows.filter(r => r.source !== r.lock) : [];
+  const drift = o.source ? rows.filter((r,i) => lock.files[i].classification !== 'canonical' && r.source !== r.lock) : [];
   console.log(`lock revision ${lock.revision}; ${rows.length} files`);
   corrupt.forEach(r => console.log(`LOCAL≠LOCK ${r.path}`));
   drift.forEach(r => console.log(`UPSTREAM DRIFT ${r.path} lock=${r.lock.slice(0, 7)} source=${r.source ? r.source.slice(0, 7) : 'missing'}`));
@@ -67,6 +67,7 @@ function refresh(o) {
   const lock = JSON.parse(readFileSync(LOCK, 'utf8'));
   let changed = 0;
   for (const f of lock.files) {
+    if (f.classification === 'canonical') continue;
     if (o.only && !o.only.includes(f.path)) continue;
     const s = shaOf(src, f.path);
     if (!s) { console.error('source missing ' + f.path); return 1; }
@@ -101,6 +102,20 @@ function consumer(o) {
     if (!libMap.has(f.path)) console.log(`NOT IN LIBRARY ${f.path}`);
     else if (libMap.get(f.path) !== f.sha) console.log(`OLDER PIN ${f.path} (library ${libMap.get(f.path).slice(0, 7)})`);
   });
+  if (lock.desktopVersion) {
+    const desktop = JSON.parse(readFileSync(join(ROOT,'INDEX.json'),'utf8')).desktopPersistence;
+    const html = readFileSync(join(repo,'index.html'),'utf8');
+    if (lock.desktopVersion !== desktop.version) bad.push('desktopVersion');
+    for (const path of desktop.files) {
+      const file = path.split('/').pop();
+      const entry = lock.files.find(f => f.path === path);
+      if (!entry || entry.sha !== libMap.get(path) || entry.sha !== shaOf(ROOT,path) ||
+          !html.includes(file + '?v=' + entry.version)) {
+        console.error('DESKTOP DRIFT ' + path);
+        bad.push(path);
+      }
+    }
+  }
   console.log(bad.length ? 'FAIL' : `OK ${lock.files.length} vendored files`);
   return bad.length ? 1 : 0;
 }
