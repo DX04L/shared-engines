@@ -575,6 +575,25 @@
         "DX04L/LinFamily",
         "CLC-Darren/clc-dx04"
       ]
+    },
+    {
+      "id": "AUTO-ENGINE-001",
+      "category": "engines",
+      "path": "engines/automation/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "description": "Trusted ordered automation steps and managed scheduler integration contract",
+      "source": "QT independent runner pilot 2026-12-14",
+      "dependencies": [
+        "Python 3.11+ standard library",
+        "host scheduler and lease"
+      ],
+      "tests": "engines/automation/test_runner.py; live deployment pending",
+      "consumers": [],
+      "planned": [
+        "LinFamily QT",
+        "Second Brain Automation Center"
+      ]
     }
   ]
 }

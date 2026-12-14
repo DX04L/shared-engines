@@ -28,3 +28,5 @@
 - [Snapshot Engine](snapshot/README.md) v1 candidate: entry snapshot lifecycle, version, expiry, owner validation and safe diagnostics; separate from Offline Engine.
 
 - [Reminder Engine](reminders/README.md) v0.2.0 candidate：獨立排程、取消與本人推播，App 和 Second Brain 分庫鎖版。
+
+- [Automation Engine](automation/README.md) v0.1 candidate: managed scheduler task orchestration; QT first pilot, no live deployment.
