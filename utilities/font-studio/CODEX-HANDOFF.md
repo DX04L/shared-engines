@@ -1,6 +1,8 @@
 # Font Studio — Codex 開發交接與 Purpose Reset
 2026-12-14｜Owner 已確認方向｜研究階段｜本文件優先於舊版開發計畫
 
+> **2026-12-15 Owner 決議：PARKED。** 本交接只供歷史追溯，不可依下方舊指令自動開發、修復、發布或執行 AI。下一次 Owner 明確重啟時，先讀 [Ideas Incubator / Font Studio](https://github.com/DX04L/ideas-incubator/blob/main/apps/font-studio/TODO.md)，討論 Hybrid + FontDiffuser 方案 A/B/C，重新批准選型。保留所有研究、分支與測試；LF 下架 PR #219 已合併；正式部署另行驗證。
+
 ## 1. Purpose（最高準則）
 
 使用者提供一份或多份圖片／影像文件（手寫、書法、古籍或印刷字樣），系統拆解其中可用的筆畫，理解並盡可能保留原稿的筆鋒、粗細、曲率、起收筆、自然變化與整體風格，將這些筆畫套用至結構相似且授權適當的中文字形骨架，重新組裝出新的、可安裝的字型。
