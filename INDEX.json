@@ -575,6 +575,24 @@
         "DX04L/LinFamily",
         "CLC-Darren/clc-dx04"
       ]
+    },
+    {
+      "id": "identity-engine",
+      "category": "auth",
+      "path": "auth/identity/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "LinFamily Messenger issue #198 / PR #200",
+      "dependencies": [
+        "Verified UID bindings supplied by host; browser or Node"
+      ],
+      "tests": "auth/identity/identity.test.cjs: four synthetic model tests passed locally",
+      "consumers": [
+        "LinFamily Messenger candidate"
+      ],
+      "planned": [
+        "Other authorized host adapters after independent security evaluation"
+      ]
     }
   ],
   "desktopPersistence": {
