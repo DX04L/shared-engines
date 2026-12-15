@@ -609,7 +609,8 @@
     ],
     "tests": [
       "shared/desktop/test/layout-per-width.test.js",
-      "shared/desktop/test/persistence.test.cjs"
+      "shared/desktop/test/persistence.test.cjs",
+      "shared/desktop/test/folder-move.browser.cjs"
     ],
     "baseline": {
       "LinFamily": "3c9563fd757fcfaa38ddc43f356bf76001c2fa9e",
