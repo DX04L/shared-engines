@@ -514,6 +514,26 @@
       "releaseSmoke": "engines/snapshot/release-smoke.mjs"
     },
     {
+      "id": "file-input",
+      "category": "engines",
+      "path": "engines/file-input/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "Shared Media Engine plan in DX04L/ideas-incubator",
+      "dependencies": [
+        "Browser DOM",
+        "File API",
+        "Drag and Drop API",
+        "Clipboard events"
+      ],
+      "tests": "node --test engines/file-input/file-input.test.cjs",
+      "consumers": [
+        "DX Quick Drop pilot"
+      ],
+      "revision": "c546a5fa9bd3cdc88728e967eed4469e717a410b",
+      "blob": "753b6154d6b5b7324f888e3a57a4eb90430b6a3b"
+    },
+    {
       "id": "photo-input",
       "category": "components",
       "path": "components/photo-input/README.md",
