@@ -1,0 +1,23 @@
+name: Identity Engine
+on:
+  pull_request:
+    paths: ['auth/identity/**', '.github/workflows/identity-engine.yml']
+  push:
+    branches: [main]
+    paths: ['auth/identity/**', '.github/workflows/identity-engine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test auth/identity/people.test.mjs auth/identity/identity.test.cjs
+      - run: node auth/identity/sync.mjs check --repo auth/identity

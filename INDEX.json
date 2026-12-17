@@ -630,6 +630,25 @@
       "planned": [
         "Other authorized host adapters after independent security evaluation"
       ]
+    },
+    {
+      "id": "identity-people",
+      "category": "auth",
+      "path": "auth/identity/README.md#people-registry-v1--identity-people-001",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "Identity Engine handoff 2026-12-17 (option A: one registry + generator)",
+      "dependencies": [
+        "none; browser global CLCPeople or CommonJS; sync.mjs needs Node 22"
+      ],
+      "tests": "auth/identity/people.test.mjs; .github/workflows/identity-engine.yml",
+      "consumers": [],
+      "planned": [
+        "DX04L/LinFamily",
+        "CLC-Darren/clc-dx04",
+        "CLC-Darren/clc-ya-portal",
+        "CLC-Darren/clc-sr-portal"
+      ]
     }
   ],
   "desktopPersistence": {

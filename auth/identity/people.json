@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sites": {
+    "lf": "LinFamily",
+    "dx": "CLC DX04",
+    "ya": "CLC YA",
+    "sr": "CLC SR"
+  },
+  "siteAliases": {
+    "dx04": "dx"
+  },
+  "people": [
+    {
+      "id": "daddy",
+      "displayName": "Daddy",
+      "emails": [
+        "darren710404@gmail.com",
+        "darren.lin@twclc.org",
+        "henrylin710404@gmail.com"
+      ],
+      "roles": {
+        "lf": "superuser",
+        "dx": "superuser",
+        "ya": "superuser",
+        "sr": "superuser"
+      }
+    }
+  ]
+}
