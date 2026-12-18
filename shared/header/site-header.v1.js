@@ -48,10 +48,11 @@ window.CLC_EMBEDDED = (function () {
 })();
 if (window.CLC_EMBEDDED) document.documentElement.classList.add('clc-embedded');
 
-window.ADMIN_WHITELIST = [
-  "darren710404@gmail.com",
-  "darren.lin@twclc.org"
-];
+// Superuser 依站台而定，名單由 Identity Engine 產生（shared/identity/；正本 DX04L/shared-engines auth/identity/people.json），不要手改。
+// 未知站台只認「每一站都是 Superuser」的帳號。
+window.CLC_SUPERUSERS_BY_SITE = /*@identity superuser-map:dx04,ya,sr*/{dx04: ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'], ya: ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com'], sr: ['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']}/*@end*/;
+window.ADMIN_WHITELIST = (Object.prototype.hasOwnProperty.call(window.CLC_SUPERUSERS_BY_SITE, window.CLC_SITE_KEY)
+  ? window.CLC_SUPERUSERS_BY_SITE[window.CLC_SITE_KEY] : /*@identity superusers:all*/['darren710404@gmail.com', 'darren.lin@twclc.org', 'henrylin710404@gmail.com']/*@end*/).slice();
 
 // ---------- 檢視模式：以未登入使用者身份檢視（DX04、YA、SR 共用同一個記號，同一個分頁內切站仍維持） ----------
 // 只改畫面：登入狀態保留，但各頁一律當作未登入顯示；點右上角 🔐 或畫面下方的提示即可結束。
@@ -83,11 +84,17 @@ if (window.clcGuestView) {
 // 放在子資料夾的頁面（例如 events/christmas-2026/）在引用 header.js 前設定 window.CLC_PAGE_ROOT = '../../'，
 // Header 裡回首頁、後台的連結才會指回站台根目錄。
 window.CLC_PAGE_ROOT = window.CLC_PAGE_ROOT || '';
+// The authorized LF mount stays on its own origin; do not enable standalone YA/SR.
+const clcLfMountedSwitcher = (location.hostname === 'linfamily.pages.dev' ||
+  location.hostname === 'integration-offline-release.linfamily.pages.dev') &&
+  /^\/dx(?:\/|$)/.test(location.pathname) && window.CLCPath?.mount === '/dx';
 window.CLC_SITES = [
   { key: 'dx04', label: 'CLC DX04', url: 'https://clc-dx04.pages.dev/' },
   { key: 'ya', label: 'CLC YA', url: 'https://clc-dx04.pages.dev/ya/' },
   { key: 'sr', label: 'CLC SR', url: 'https://clc-dx04.pages.dev/sr/' }
 ];
+// LF 網域掛載（linfamily.pages.dev/dx/）：留在同一個 LF 入口，不跳到 DX 網域（shared/auth/vault.v1.js 的 CLCPath）
+if (window.CLCPath && window.CLCPath.mount) window.CLC_SITES.forEach(s => { s.url = s.url.replace('https://clc-dx04.pages.dev', window.CLCPath.mount); });
 
 // 將使用者輸入的文字放進 innerHTML 前必須先跳脫，避免被植入惡意程式碼。
 window.clcEscapeHtml = function(value) {
@@ -109,6 +116,22 @@ try {
   window.auth.setPersistence(firebase.auth.Auth.Persistence[(window.CLCVault || window.CLC_AUTH_PERSISTENCE === 'session') ? 'SESSION' : 'LOCAL']).catch(err => console.warn(window.CLC_HEADER_SITE + ' Auth 持續登入設定:', err));
 } catch (e) {
   console.error(window.CLC_HEADER_SITE + ' Firebase 初始化失敗:', e);
+}
+
+// Hymn System（App，掛在 DX 的 /hymn/）：打開時沒登入、所在站台（入口）有登入 → 用站台登入時存的 Google 憑證自動登入。
+// App 自己登出不影響站台；站台登出時保管箱會把 App 的登入一起清掉（vault.v1.js）。規則同 shared/auth/app-auth.v1.js 的 'google' 分支（這裡用 compat SDK）。
+if (window.auth && window.CLCVault && /^\/hymn(\/|$)/.test(location.pathname)) {
+  const stop = window.auth.onAuthStateChanged(user => {
+    stop();
+    if (user) return;
+    try {
+      const o = JSON.parse(localStorage.getItem('clc_sso_google') || 'null');
+      const siteLogin = Object.keys(sessionStorage).some(k => k.indexOf('firebase:authUser:') === 0 && /:\[DEFAULT\]$/.test(k));
+      if (!o || !o.t || o.noshare || !(o.exp > Date.now() + 60000) || !siteLogin) return;
+      window.auth.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(o.t))
+        .catch(err => console.warn('[CLC App] 用站台憑證登入失敗', err && (err.code || err.message)));
+    } catch (_) {}
+  });
 }
 
 window.isAdmin = false;
@@ -138,6 +161,8 @@ if (typeof window.getCurrentPageType !== 'function') {
 
 // 建立共用 Header
 function renderHeaderComponent() {
+  // 視窗標題列（安裝成 App 時）顏色＝Header 底色：標籤貼齊上緣、不再和同色（青色）的標題列連成一塊。DX、YA、SR、Hymn 一致（2026-12-07）。
+  (function () { var m = document.querySelector('meta[name="theme-color"]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); } m.content = '#090A0F'; })();
   const headerContainer = document.getElementById('clc-header') || document.querySelector('header');
   if (!headerContainer) return;
 
@@ -241,6 +266,8 @@ function renderHeaderComponent() {
       <!-- 右側動作群 -->
       <div class="flex items-center">
         ${clcRightHtml}
+        <!-- 首頁安裝按鈕 -->
+        ${page === 'index' ? '<button id="installAppBtn" type="button" onclick="window.triggerPwaInstall && window.triggerPwaInstall()" class="hidden items-center mr-1.5 px-3.5 py-2 rounded-xl bg-slate-200/70 hover:bg-slate-300/70 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-white/10 text-xs sm:text-sm font-semibold transition active:scale-95"><span class="mr-1">📲</span><span class="whitespace-nowrap">安裝</span></button>' : ''}
         <!-- 管理員按鈕 (含登入後下拉選單) -->
         <div class="relative">
           <button id="adminLoginBtn" onclick="toggleAdminDropdown()" title="管理員登入 / 狀態" class="header-btn bg-slate-200/70 hover:bg-slate-300/70 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-white/10 transition relative active:scale-95">
@@ -270,8 +297,6 @@ function renderHeaderComponent() {
           </div>
         </div>
 
-        <!-- 首頁安裝按鈕 -->
-        ${page === 'index' ? '<button id="installAppBtn" type="button" onclick="window.triggerPwaInstall && window.triggerPwaInstall()" class="hidden items-center px-3.5 py-2 rounded-xl bg-slate-200/70 hover:bg-slate-300/70 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 border border-slate-300/60 dark:border-white/10 text-xs sm:text-sm font-semibold transition active:scale-95"><span class="mr-1">📲</span><span class="whitespace-nowrap">安裝</span></button>' : ''}
 
       </div>
 
@@ -518,8 +543,8 @@ let clcLogoClickTimer = null;
 let clcLogoPressTimer = null;
 let clcLogoLongPressed = false;
 let clcLogoPressStart = null;
-// 只有在 DX 網域下瀏覽時才提供總控台的站台切換。
-const clcCanSwitchSites = location.hostname === 'clc-dx04.pages.dev';
+// DX 主站與 LF 掛載提供站台切換；角色檢查不變。
+const clcCanSwitchSites = location.hostname === 'clc-dx04.pages.dev' || clcLfMountedSwitcher;
 function clcShowSiteSwitcher(toggle) {
   if (!clcCanSwitchSites) return;
   const switcher = document.getElementById('siteSwitcher');
@@ -735,18 +760,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const ORIGINAL_HOSTS = {
     lf: 'https://linfamily.pages.dev',
     ya: 'https://clc-ya-portal.pages.dev',
-    sr: 'https://clc-sr-portal.pages.dev'
+    sr: 'https://clc-sr-portal.pages.dev',
+    hymn: 'https://hymn-system.pages.dev'
   };
   const DX_HOST = 'clc-dx04.pages.dev';
   function originalUrl(href) {
     if (window.CLCShareURL) return window.CLCShareURL.resolve(href, location.href);
-    const u = new URL(href, location.href);
+    let u = new URL(href, location.href);
+    // LF 網域掛載（/dx/…）的頁面換成 DX 原網址再判斷（分享原生網址）
+    const CP = window.CLCPath;
+    if (CP && CP.mount && u.origin === location.origin && (u.pathname === CP.mount || u.pathname.indexOf(CP.mount + '/') === 0)) u = new URL('https://' + DX_HOST + CP.v(u.pathname) + u.search + u.hash);
     // A wrapper without the resolver is not a valid share destination.
     if ((u.origin === 'https://clc-dx04.pages.dev' || u.origin === ORIGINAL_HOSTS.lf) &&
         ((/^\/(?:lf\/?)?(?:index(?:\.html)?)?$/.test(u.pathname) && u.searchParams.has('app')) ||
          /^\/(?:lf\/)?open(?:\.html)?\/?$/.test(u.pathname) ||
          (u.origin === 'https://clc-dx04.pages.dev' && /^\/sites(?:\/index(?:\.html)?)?\/?$/.test(u.pathname)))) return null;
-    const site = u.hostname === DX_HOST && u.pathname.match(/^\/(lf|ya|sr)(\/.*)?$/i);
+    const site = u.hostname === DX_HOST && u.pathname.match(/^\/(lf|ya|sr|hymn)(\/.*)?$/i);
     if (site || u.hostname === DX_HOST || Object.values(ORIGINAL_HOSTS).includes(u.origin)) {
       // 分享的連結不帶 LF App 的返回狀態。
       if (u.searchParams.has('lfhome')) u.searchParams.delete('lfhome');

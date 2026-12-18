@@ -1,6 +1,6 @@
 {
   "source": "CLC-Darren/clc-dx04",
-  "revision": "0a67522817c339ca0d0f825a9cc8b3effb075ece",
+  "revision": "b9fecc47079ebd18c585b037a84e4756ddd47cae",
   "phase": "Refreshed exact DX shared baseline; existing independently maintained engines excluded from snapshot overwrite",
   "files": [
     {
@@ -45,7 +45,7 @@
     },
     {
       "path": "shared/auth/roles.v1.js",
-      "sha": "56b5da03fc04f5b6294dfb1c77222b29092567ef",
+      "sha": "d38a620e141a5b758738975cea402e57e8e8484f",
       "classification": "legacy-site-adapter-review"
     },
     {
@@ -147,7 +147,7 @@
     },
     {
       "path": "shared/header/site-header.v1.js",
-      "sha": "6005aaef81c090528efa1f3da577059695963386",
+      "sha": "a1fbe0ff0608cd2d76aeccefce11a4d4e617536f",
       "classification": "dependency-review"
     },
     {
@@ -222,7 +222,7 @@
     },
     {
       "path": "shared/platform/firebase-access.v1.cjs",
-      "sha": "18cb4926fe5e6cecd82eabb1d0c82bcaf0599566",
+      "sha": "bd5578dab2ccf13f9c988556f62df379ab68c67c",
       "classification": "legacy-site-adapter-review"
     },
     {
@@ -400,7 +400,7 @@
       "source": "DX04L/shared-engines"
     }
   ],
-  "refreshed": "2026-12-06",
+  "refreshed": "2026-12-18",
   "partial_refresh": {
     "revision": "9dbd98dde5f0bf237228dd69ad3cf82d4b936231",
     "date": "2026-12-09",
