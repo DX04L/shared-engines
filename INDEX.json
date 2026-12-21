@@ -355,6 +355,25 @@
       "persistence": "Host owned; temporary by default"
     },
     {
+      "id": "text-annotation-engine",
+      "category": "engines",
+      "path": "engines/markup/text-annotation/README.md",
+      "version": "0.1.0-candidate",
+      "status": "candidate",
+      "source": "Owner-approved common text selection workflow and Cozy Reader selection/annotation adapter boundary",
+      "dependencies": [],
+      "tests": "node --test engines/markup/text-annotation/engine.test.mjs",
+      "consumers": [],
+      "planned": [
+        "Cozy Reader EPUB web/PWA (first pilot)",
+        "Bible via Cozy Reader",
+        "LinFamily QT",
+        "LinFamily group study"
+      ],
+      "persistence": "Host-owned; existing anchors and records preserved",
+      "distribution": "Build-time vendoring at immutable Git revision"
+    },
+    {
       "id": "testing-engine",
       "category": "engines",
       "path": "engines/testing/README.md",

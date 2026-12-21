@@ -7,3 +7,6 @@ User-approved architecture (2026-12-10). A new common overlay, not a replacement
 - Export: composite(baseCanvas) returns a new canvas; original untouched, transparent ink only. Host supplies a clean page render and file-save flow. Existing PDF/JPG paths remain unchanged. No UI or export toolbar inside this engine.
 - Build with npm install then npm run build; npm test and npm run test:browser. CI installs pinned dependencies and generates bundle as an artifact. Before live vendoring require lockfile, license notices, browser/real-device verification, memory/performance budget, multi-touch/palm rejection, coordinate and export checks. Current tests are synthetic.
 - Consumers: Hymn web first, desktop same adapter; eBook fixed-layout pilot separately, no replacement of current reader or migration of annotation data.
+
+## Reflowable text annotations
+- [Text Annotation Engine v0.1.0 candidate](text-annotation/README.md): common selection menu, text marker styles/palette and non-destructive mutation planning; separate from fixed-page ink. First intended consumer is Cozy Reader, then Bible, QT and group study through their existing host adapters.

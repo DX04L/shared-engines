@@ -15,7 +15,7 @@
 - [OCR Engine](ocr/README.md) candidate: upstream high-quality local OCR/layout profiles; Taiwan gold-page acceptance pending.
 - [Education Engine](education/README.md) candidate: copied exam research tools; Core AI policy remains authoritative; consumers unchanged.
 
-- [Markup Engine](markup/README.md) v0.1 candidate: page-local, non-destructive annotation model and Konva / Perfect Freehand adapter; no live consumers yet.
+- [Markup Engine](markup/README.md) v0.1 candidate: page-local, non-destructive annotation model and Konva / Perfect Freehand adapter; no live consumers yet. [Text Annotation layer](markup/text-annotation/README.md) v0.1.0 candidate for reflowable text selection; separate from canvas ink.
 
 - [Testing Engine](testing/README.md): portable runner maintenance source; existing consumer copies pinned, Core AI governs policy.
 - [PDF Engine](pdf/README.md): local PDF primitives reused by shared OCR and education; actual-model acceptance pending.
