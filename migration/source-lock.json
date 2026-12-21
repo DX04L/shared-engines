@@ -267,8 +267,9 @@
     },
     {
       "path": "shared/toolbar/toolbar.v1.css",
-      "sha": "9eea8dd419b77fb28301e12752d9e347f5861392",
-      "classification": "dependency-review"
+      "sha": "e1c85ffbd82bfabcd7c23fe37aaa3449113095bb",
+      "classification": "canonical",
+      "source": "DX04L/shared-engines"
     },
     {
       "path": "shared/toolbar/toolbar.v1.js",
