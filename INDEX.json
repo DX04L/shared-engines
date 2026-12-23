@@ -668,6 +668,24 @@
         "CLC-Darren/clc-ya-portal",
         "CLC-Darren/clc-sr-portal"
       ]
+    },
+    {
+      "id": "schedule-engine",
+      "category": "engines",
+      "path": "engines/schedule/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/LinFamily@fe2a60e9e71401c821fffaca9a6ce2aef0211d45:temp/family-plan/index.html",
+      "dependencies": [
+        "Node.js 18+ (build only)",
+        "browser DOM (generated static page)"
+      ],
+      "tests": "engines/schedule/test.cjs",
+      "consumers": [],
+      "planned": [
+        "LinFamily temp/family-plan",
+        "future schedule sheets"
+      ]
     }
   ],
   "desktopPersistence": {

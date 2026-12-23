@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "pageTitle": "活動行程",
+  "title": "活動行程",
+  "brand": "活動名稱",
+  "period": "2027/01/01（五）— 01/02（六）",
+  "filterLabel": "依人員篩選",
+  "people": [
+    {"id": "staff", "label": "工作組", "tone": "green"},
+    {"id": "guest", "label": "參與者", "tone": "purple"},
+    {"id": "all", "label": "共同", "tone": "gold", "common": true}
+  ],
+  "days": [
+    {"date": "01/01", "weekday": "星期五", "events": [
+      {"person": "staff", "time": "09:00", "task": "場地準備", "kind": "準備"},
+      {"person": "guest", "time": "10:00", "task": "報到", "kind": "活動"}
+    ]},
+    {"date": "01/02", "weekday": "星期六", "events": [
+      {"person": "all", "time": "時間未定", "task": "確認集合時間", "kind": "待確認", "pending": true}
+    ]}
+  ]
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="行事曆">
+<defs><linearGradient id="bg" x2=".85" y2="1"><stop stop-color="#F8E9D7"/><stop offset="1" stop-color="#E7CBB5"/></linearGradient><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#FFFDF6"/><stop offset="1" stop-color="#FAF3E7"/></linearGradient></defs>
+<rect width="256" height="256" rx="58" fill="url(#bg)"/>
+<rect x="48" y="61" width="160" height="160" rx="31" fill="#76583B" opacity=".12" transform="translate(0 5)"/>
+<rect x="48" y="56" width="160" height="160" rx="31" fill="url(#paper)"/>
+<path d="M48 87a31 31 0 0 1 31-31h98a31 31 0 0 1 31 31v14H48Z" fill="#83AA96"/>
+<path d="M91 45v26M165 45v26" fill="none" stroke="#4D7663" stroke-width="13" stroke-linecap="round"/>
+<g fill="#A5BCAE"><rect x="77" y="117" width="24" height="24" rx="6"/><rect x="116" y="117" width="24" height="24" rx="6"/><rect x="155" y="117" width="24" height="24" rx="6"/><rect x="77" y="156" width="24" height="24" rx="6"/><rect x="155" y="156" width="24" height="24" rx="6"/></g>
+<rect x="116" y="156" width="24" height="24" rx="6" fill="#3D6957"/>
+</svg>
