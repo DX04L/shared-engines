@@ -66,7 +66,7 @@
     },
     {
       "path": "shared/desktop/app-entries.v1.js",
-      "sha": "5733f9b818c6a4ddead2423f591d335a2663113b",
+      "sha": "88f54ecc4dcf779aee8e76d6e6694273e55debbe",
       "classification": "canonical",
       "source": "DX04L/shared-engines"
     },
