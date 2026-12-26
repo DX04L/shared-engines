@@ -686,6 +686,27 @@
         "LinFamily temp/family-plan",
         "future schedule sheets"
       ]
+    },
+    {
+      "id": "clc-page-menu",
+      "category": "components",
+      "path": "components/page-menu/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "CLC-Darren/clc-ya-portal venue.html + CLC-Darren/clc-sr-portal header.js / CLC-Darren/clc-dx04 shared/header/site-header.v1.js",
+      "dependencies": [
+        "browser DOM",
+        "host menu actions and permission state"
+      ],
+      "tests": "components/page-menu/page-menu.test.cjs",
+      "consumers": [
+        "CLC-Darren/clc-dx04 Baptism (first adoption)"
+      ],
+      "planned": [
+        "CLC YA",
+        "CLC SR",
+        "other Owner sites on incremental migration"
+      ]
     }
   ],
   "desktopPersistence": {
