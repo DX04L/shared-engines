@@ -7,7 +7,7 @@ Pure logical-person projection of trusted UID bindings. The host supplies verifi
 - Test: `node --test auth/identity/identity.test.cjs` (synthetic data).
 - Initial LF consumer: fixed, byte-identical vendored copy at `shared/auth/identity.v1.js`. The site retains Firebase Auth, rules, binding registration, session isolation, and storage.
 - New consumer review: independently verify issuer/UID bindings, role and resource ownership, revocation, error behavior, security rules, tests and release. Do not infer permissions from logical grouping or extend cross-site access automatically.
-- Core AI governance: [Owner Identity](https://github.com/DX04L/core-AI/blob/main/identity/README.md), [Auth](https://github.com/DX04L/core-AI/blob/main/dev-guidelines/06-auth.md).
+- Core AI governance: [Owner Identity](https://github.com/DX04L/core-AI/blob/main/profiles/owner/CORE.PROFILE.OWNER-IDENTITY.000034.md), [Auth](https://github.com/DX04L/core-AI/blob/main/development/guidelines/06-auth.md).
 
 ---
 

@@ -9,14 +9,14 @@
 
 即使無法完全還原原稿，也必須讓人一眼看出生成字體正在模仿哪一種原稿風格。寧可有適度不一致，也不能退化成毫無個性的普通楷體。辨識文字不是目的，筆畫學習才是核心；OCR 可輔助，不得成為強制前置條件。自動化是達成品質及效率的手段，不是排除 AI 的目標。需要 AI 的理解、推論、重繪與審核，就透過既有 AI API Engine 執行。
 
-Purpose 優先於既有架構、程式碼、測試數量及沉沒成本。允許推翻無效實作，保留有用資產與回復點。不得以缺字率低、測試綠燈或生成字數多，取代風格驗收。參照 Core AI 的 PURPOSE-FIRST.md。
+Purpose 優先於既有架構、程式碼、測試數量及沉沒成本。允許推翻無效實作，保留有用資產與回復點。不得以缺字率低、測試綠燈或生成字數多，取代風格驗收。參照 Core AI 的 governance/methods/CORE.METHOD.PURPOSE-FIRST.000021.md。
 
 ## 2. 正本與接續起點
 
 - 核心正本：DX04L/shared-engines，utilities/font-studio/README.md、本文件（CODEX-HANDOFF.md）。基線 main：2b1c2506ca925d37bfc6ea481d4747594fef1478（本次文件提交前）。
 - LF adapter：DX04L/LinFamily，font-studio/README.md、index.html、studio.js、engine.js、source-proof-worker.js、source-proof/。基線 main：3c9563fd757fcfaa38ddc43f356bf76001c2fa9e（PR #212 合併）。
 - 使用入口：https://linfamily.pages.dev/font-studio/ 。先讀兩個 repo 最新 main，不要 checkout 過期 PR 作為正本；比對新提交並保留其他工作者的改動。
-- Core AI：DX04L/core-AI 的 PURPOSE-FIRST.md、dev-guidelines/16-change-release.md、17-development-workflow.md。
+- Core AI：DX04L/core-AI 的 governance/methods/CORE.METHOD.PURPOSE-FIRST.000021.md、development/guidelines/16-change-release.md、17-development-workflow.md。
 - 舊 COMPLETION-HANDOFF.md 及 README 歷史段落僅供追溯；本文件的新 Purpose、優先順序與研究發布決議優先。不得另建 Font Studio repo。
 
 ## 3. 目前真實進度及使用者驗收

@@ -1,5 +1,5 @@
 # MEM-ENGINE-001 | Memory Engine
-2026-12-14 · design only / deferred. No implementation, storage provisioning, dependencies, tests or consumers. Canonical system governance, storage evaluation, roadmap and acceptance evidence: [MEM-001 | Second Brain Memory System](https://github.com/DX04L/core-AI/blob/main/memory-system/README.md).
+2026-12-14 · design only / deferred. No implementation, storage provisioning, dependencies, tests or consumers. Canonical system governance, storage evaluation, roadmap and acceptance evidence: [MEM-001 | Second Brain Memory System](https://github.com/DX04L/core-AI/blob/main/memory/README.md).
 
 Reusable independent technical capability for capture, classification, consolidation, association, deduplication, indexing, retrieval, recall cues, retention, corrections, removal, portability and context assembly. Separate owner and AI memory namespaces and permissions; do not merge personal data, Titus, other AI or existing domain stores. No actual memories in this repository.
 

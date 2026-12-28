@@ -1,5 +1,5 @@
 # Arcade Engine v1.0.0 candidate (ARCADE-ENGINE-001)
-Source: LF `games/arcade-shared.js/css` at 161f3343578d69b81cd0d6b793551760c944b1b0. Standard: [GAME-STD-001](https://github.com/DX04L/core-AI/blob/main/dev-guidelines/15-games.md).
+Source: LF `games/arcade-shared.js/css` at 161f3343578d69b81cd0d6b793551760c944b1b0. Standard: [GAME-STD-001](https://github.com/DX04L/core-AI/blob/main/development/guidelines/15-games.md).
 - `arcade.v1.js`: browser viewport / fullscreen, named local TOP 10, optional cloud adapter, offline pending scores, score dialog and sidebar.
 - `arcade.v1.css`: responsive layout with game-specific CSS hooks; classic maze keeps square cells, brick-breaker uses full stage. Host owns actual game physics, state, markup, icons, PWA scope.
 - `firebase-adapter.v1.js`: optional adapter; host passes public Firebase config, appName, collectionName(id), optional SDK loader. Engine is local-only without an adapter. No site config or user data in this repository.

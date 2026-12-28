@@ -1,6 +1,6 @@
 # EDU-ENGINE-001 | Education Engine shared implementation
 
-Candidate extraction (2026-12-10), not a runtime migration. Canonical education policy remains https://github.com/DX04L/core-AI/blob/main/EDUCATION-ENGINE.md . Existing Core AI tool paths remain compatible during validation. Do not duplicate future development: shared candidate becomes implementation authority after regression and consumer migration; then leave legacy compatibility wrappers or references.
+Candidate extraction (2026-12-10), not a runtime migration. Canonical education policy remains https://github.com/DX04L/core-AI/blob/main/knowledge/education/CORE.ENGINE.EDUCATION-ENGINE.000036.md . Existing Core AI tool paths remain compatible during validation. Do not duplicate future development: shared candidate becomes implementation authority after regression and consumer migration; then leave legacy compatibility wrappers or references.
 
 Tools copied verbatim from Core AI blob SHAs:
 - `tools/archive-batch.cjs` — dd5641bde9a6f0b8cd73897fc8a5149e50f1ca41
