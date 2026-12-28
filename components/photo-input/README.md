@@ -1,6 +1,6 @@
 # PHOTO-INPUT-001｜Photo Input 共用元件
 
-狀態：1.0.0-candidate（2026-12-13，已實作，實機驗收待完成）。規則正本：[Core AI 10-ui-reference.md](https://github.com/DX04L/core-AI/blob/main/dev-guidelines/10-ui-reference.md)。
+狀態：1.0.0-candidate（2026-12-13，已實作，實機驗收待完成）。規則正本：[Core AI 10-ui-reference.md](https://github.com/DX04L/core-AI/blob/main/development/guidelines/10-ui-reference.md)。
 
 ## 元件責任
 統一照片／相機入口，提供多選、拖放、剪貼簿圖片、預覽、移除、拍照後必有可確認/取消的 Crop；一般照片可選裁切。所有來源統一回傳有序照片集合，保留原始檔及裁切版本。宿主負責用途、資料上傳、OCR、權限、數量限制及保存，元件不自動連外。不把候選視為正式版。
