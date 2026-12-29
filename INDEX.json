@@ -474,9 +474,11 @@
         "docx 8.5.0 (editable Word, lazy)"
       ],
       "tests": "engines/export/export.test.mjs; engines/export/export-v1.test.cjs; engines/export/export-v1.browser.cjs",
-      "consumers": [],
+      "consumers": [
+        "CLC-Darren/clc-sr-portal / sr-serve JPG — pinned a91f1c266f85b7f539a69981491b42299f75c5cc; production 98d07064bc5673a4ae4a439cce3d009fdb225491; real-device acceptance pending"
+      ],
       "planned": [
-        "SR Serve JPG (first adoption)",
+        "SR Serve native print/PDF parity migration",
         "Hymn System (parity migration)",
         "Shared Markup",
         "LF/DX/YA/SR printable documents"
