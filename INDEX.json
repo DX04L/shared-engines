@@ -714,6 +714,22 @@
         "CLC SR",
         "other Owner sites on incremental migration"
       ]
+    },
+    {
+      "id": "news-intelligence-engine",
+      "category": "engines",
+      "path": "engines/news-intelligence/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/Renee@a91bfe3fdb4b5a7eca2e9fcbadbc27a1a7b03609:news-intelligence-engine/src/collect.py (generalized)",
+      "dependencies": [
+        "Python 3.9+ standard library only"
+      ],
+      "tests": "engines/news-intelligence/test_news_engine.py; .github/workflows/news-intelligence-engine.yml",
+      "consumers": [],
+      "planned": [
+        "DX04L/Renee news-intelligence-engine (breaking-news, lifestyle, weekly-events)"
+      ]
     }
   ],
   "desktopPersistence": {

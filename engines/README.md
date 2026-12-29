@@ -32,3 +32,5 @@
 - [Memory Engine](memory/README.md) MEM-ENGINE-001: deferred design only, provider-neutral memory storage/retrieval; owner-approved Firestore first implementation via replaceable adapter, no runtime.
 
 - [Schedule Engine](schedule/README.md) v1.0.0 candidate: build-time reusable schedule sheet, template JSON, calendar icon, person filters, common tasks, print and dark mode; first consumer LF family-plan.
+
+- [News Intelligence Engine](news-intelligence/README.md) v1.0.0 candidate: stdlib Python RSS/Atom news-candidate collector shared by Renee breaking-news, lifestyle and weekly-events profiles; offline tests only, not connected to any GPT schedule.
