@@ -463,18 +463,23 @@
       "id": "export-core",
       "category": "engines",
       "path": "engines/export/README.md",
-      "version": "0.1.0-candidate",
+      "version": "1.0.0-candidate",
       "status": "candidate",
-      "source": "DX04L/hymn-system@30fb0aff826567eb9b6edd972136397f4fea340a js/hymn-chords.js + js/hymn-download.js",
+      "source": "DX04L/hymn-system@5dead10e89d7452c58a796efbbe8ad668d12ae6e js/hymn-lyrics-export.js + js/hymn-download.js; CLC-Darren/clc-sr-portal@b8a501f305f3fdfe332e190a9e5a4c63f2e28205 serve-print.js",
       "dependencies": [
-        "Canvas API"
+        "browser DOM / Canvas API",
+        "html2canvas 1.4.1 (lazy)",
+        "JSZip 3.10.1 (multi-page JPG, lazy)",
+        "jsPDF 2.5.2 (PDF, lazy)",
+        "docx 8.5.0 (editable Word, lazy)"
       ],
-      "tests": "engines/export/export.test.mjs",
+      "tests": "engines/export/export.test.mjs; engines/export/export-v1.test.cjs; engines/export/export-v1.browser.cjs",
       "consumers": [],
       "planned": [
-        "Hymn System",
+        "SR Serve JPG (first adoption)",
+        "Hymn System (parity migration)",
         "Shared Markup",
-        "other document hosts"
+        "LF/DX/YA/SR printable documents"
       ]
     },
     {
