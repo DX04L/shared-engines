@@ -183,6 +183,25 @@ class CollectTest(unittest.TestCase):
                 self.assertEqual(ne.main(["--config", str(cfg_path), "--fixtures", str(d), "--stdout"]), 2)
                 self.assertEqual(ne.main(["--config", str(cfg_path), "--check-config"]), 0)
 
+    def test_same_host_requests_are_spaced_never_retried(self):
+        calls = []
+
+        def fetch(url, timeout=15, source=None):
+            calls.append((url, ne.time.monotonic()))
+            raise OSError("HTTP Error 429")
+        with patch.object(ne.time, "sleep") as sleep:
+            wrapped = ne.spaced(fetch, 1.5)
+            for _ in range(3):
+                with self.assertRaises(OSError):
+                    wrapped("https://news.google.com/rss", source={"id": "x"})
+            wrapped_other = wrapped
+            with self.assertRaises(OSError):
+                wrapped_other("https://trends.google.com/rss", source={"id": "y"})
+        self.assertEqual(len(calls), 4)  # one call per request: no retry
+        delays = [c.args[0] for c in sleep.call_args_list]
+        self.assertEqual(len(delays), 2)  # 2nd and 3rd same-host calls waited; other host did not
+        self.assertTrue(all(d > 1.0 for d in delays))
+
     def test_network_fetch_is_size_limited(self):
         class Resp(io.BytesIO):
             def __enter__(self): return self

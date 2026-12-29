@@ -15,7 +15,7 @@ ID `news-intelligence-engine`｜版本 `1.0.0-candidate`｜狀態 candidate（�
 | Google News 頁首與搜尋 URL 組裝（自動編碼） | 主題標籤 `tags`、排除提示 `excludeHints` |
 | 時間過濾、同一 guid 去重、跨媒體同標題去重（`alsoReportedBy`） | 影片政策 `videoPolicy` |
 | 增量比對 `change`: new / updated / unchanged | 驗收門檻 `acceptance` |
-| 單一來源失敗不中斷、備援來源只試一次 | 輸出欄位 `columns` |
+| 單一來源失敗不中斷、備援來源只試一次；同一主機請求間隔 `minIntervalSeconds`（只拉開間隔，不重試 429） | 輸出欄位 `columns`、請求間隔與並行數 `maxWorkers` |
 | 來源健康 `sourceHealth`、`degraded`、`coverage` | 日期線索天數 `dateHintDays` |
 | 影片偵測（只在 feed 或網址能證明時標 `video`，否則 `unknown`） | |
 | 標題中的日期線索 `dateHints`（只是線索） | |
@@ -45,6 +45,8 @@ python3 news_engine.py --config profile.json --check-config     # 只檢查設�
   "kinds": ["news"],
   "emptyIsDegraded": false,
   "videoPolicy": "prefer",
+  "maxWorkers": 2,
+  "minIntervalSeconds": 1.5,
   "dateHintDays": 7,
   "tags": {"food": ["グルメ", "맛집"]},
   "excludeHints": {"entertainment": ["アイドル", "아이돌"]},

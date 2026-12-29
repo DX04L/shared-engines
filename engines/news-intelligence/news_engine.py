@@ -13,6 +13,8 @@ import hashlib
 import json
 import re
 import sys
+import threading
+import time
 import unicodedata
 import uuid
 from concurrent.futures import ThreadPoolExecutor
@@ -443,8 +445,30 @@ def compact_bundle(result, columns=None):
     return out
 
 
+def spaced(fetch, min_interval):
+    """Wrap a fetcher so requests to the same host start at least min_interval seconds apart.
+    This spaces requests to avoid 429s; it never retries a throttled request."""
+    if not min_interval:
+        return fetch
+    lock, last = threading.Lock(), {}
+
+    def wrapped(url, timeout=15, source=None):
+        host = urlsplit(url).hostname
+        with lock:
+            start = max(time.monotonic(), last.get(host, 0.0) + min_interval)
+            last[host] = start
+        delay = start - time.monotonic()
+        if delay > 0:
+            time.sleep(delay)
+        return fetch(url, timeout=timeout, source=source)
+    wrapped.offline = getattr(fetch, "offline", False)
+    return wrapped
+
+
 def run(config, fetch=None, previous=None, now=None):
     fetch = fetch or (lambda url, timeout=15, source=None: http_fetch(url, timeout))
+    if not getattr(fetch, "offline", False):
+        fetch = spaced(fetch, config.get("minIntervalSeconds", 0))
     now = now or datetime.now(UTC)
     with ThreadPoolExecutor(max_workers=config.get("maxWorkers", 3)) as pool:
         results = list(pool.map(lambda s: collect_with_fallback(s, now, config, fetch), config["sources"]))
