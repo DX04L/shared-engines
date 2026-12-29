@@ -127,11 +127,23 @@
         "fetch（Cloudflare Workers／Pages Functions）"
       ],
       "tests": "components/ai-gateway/ai-gateway.test.mjs",
+      "extensions": [
+        {
+          "id": "ai-account-access",
+          "version": "1.0.0-candidate",
+          "path": "components/ai-gateway/account-access.v1.mjs",
+          "status": "candidate",
+          "tests": "components/ai-gateway/account-access.test.mjs",
+          "planned": ["Cozy Reader"],
+          "dependencies": ["ai-gateway.v1.js", "host identity, credential-vault and atomic quota adapters"]
+        }
+      ],
       "consumers": [
         "LinFamily functions"
       ],
       "planned": [
-        "clc-dx04 _worker.js"
+        "clc-dx04 _worker.js",
+        "Cozy Reader"
       ]
     },
     {
