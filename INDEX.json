@@ -743,12 +743,22 @@
         "native scroll-snap",
         "host authorization and route adapters"
       ],
-      "tests": "5 node tests passed locally, 30 warm rotations; real Chromium fixture and authenticated preview pending",
-      "consumers": [],
-      "planned": [
-        "CLC-Darren/clc-dx04 (DX/YA/SR)",
-        "DX04L/LinFamily (LF entry)"
-      ]
+      "tests": "5 shared unit tests and Chromium retained-frame regressions passed; DX actual adapter desktop and mobile each 30 rotations, zero warm document requests and preserved form state; LF consumer tests and preview gates passed. Production Superuser device acceptance pending.",
+      "consumers": [
+        "CLC-Darren/clc-dx04 (DX/YA/SR; deployed main f02c30696242a2265a409fcdc7b74656fee38cef)",
+        "DX04L/LinFamily (LF entry; deployed main 0dc2d4ec8d383a993631e10867268e2704c7166f)"
+      ],
+      "planned": [],
+      "releaseEvidence": {
+        "sourceRevision": "7b745a0fbfe6497407e4e2f8f6ec3a83763c2475",
+        "sourceBlob": "ecf07b5ea5dbb95e8de36c1f7291b65651bdafa3",
+        "sharedPR": 54,
+        "dxPR": 179,
+        "lfPR": 368,
+        "dxBrowserRun": 52697499136,
+        "productionDeployment": "Cloudflare Pages confirmed both main SHAs, 2026-12-30",
+        "deviceAcceptance": "Owner explicitly accepted production login/device validation after rollout; not yet verified."
+      }
     }
   ],
   "desktopPersistence": {

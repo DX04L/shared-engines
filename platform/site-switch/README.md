@@ -23,3 +23,9 @@ Consumers use **build-time vendoring from an immutable Git commit and exact blob
 - `node shared/site-switch/site-switch.browser.cjs` with Playwright 1.48.2: real iframe identity, load counts and form state across 30 rotations.
 - Consumer gates: DX/LF cold boot, ten warm rotations with no extra document loads, mobile touch + desktop arrows/keyboard, centered handles, direct DX/LF authorized entry, independent YA/SR denied, subpage/input/modal/drag guards, reload current only, SSO pending/expiry/logout, media pause/resume, sleep/Welcome, deep-link recovery, LF nested shell, proxy asset/version parity.
 - Local unit tests: 5 pass. Existing DX authorization tests: 9 pass pre-integration. Local browser runner could not launch in restricted host; actual preview/device acceptance still required before consumer main release.
+
+## Consumer rollout (2026-12-30)
+- Source pin `7b745a0fbfe6497407e4e2f8f6ec3a83763c2475` / blob `ecf07b5ea5dbb95e8de36c1f7291b65651bdafa3`; Shared Engines PR #54 merged.
+- DX/YA/SR: [DX PR #179](https://github.com/CLC-Darren/clc-dx04/pull/179), deployed main `f02c30696242a2265a409fcdc7b74656fee38cef`; exact vendor blob verified. Real DX adapter browser test [run 52697499136](https://github.com/CLC-Darren/clc-dx04/actions/runs/52697499136) passed mobile and desktop, 30 warm rotations each with zero additional document requests and retained form values. All PR checks passed after retrying one pre-existing scroll-chain test.
+- LF: [LF PR #368](https://github.com/DX04L/LinFamily/pull/368), deployed main `0dc2d4ec8d383a993631e10867268e2704c7166f`; LF uses the same DX engine through its mounted route. Consumer CI and Cloudflare preview/deployment succeeded.
+- Owner accepted deferring authenticated Superuser device verification until production rollout. No claim of actual authenticated acceptance yet; candidate status retained until that test passes.
