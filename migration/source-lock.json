@@ -66,9 +66,10 @@
     },
     {
       "path": "shared/desktop/app-entries.v1.js",
-      "sha": "5733f9b818c6a4ddead2423f591d335a2663113b",
+      "sha": "44a8b20a7ae356aa58025cc7b1583e2418a519dc",
       "classification": "canonical",
-      "source": "DX04L/shared-engines"
+      "source": "DX04L/shared-engines",
+      "source_revision": "7c85d28cb7fe994c1e3b6c47422b9c915541541b"
     },
     {
       "path": "shared/desktop/dashboard-todos.v1.css",
