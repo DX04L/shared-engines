@@ -399,6 +399,12 @@
       "sha": "b299f38fbb4f35324bcaa631802806729395f595",
       "classification": "canonical",
       "source": "DX04L/shared-engines"
+    },
+    {
+      "path": "shared/site-switch/site-switch.v1.js",
+      "sha": "ecf07b5ea5dbb95e8de36c1f7291b65651bdafa3",
+      "classification": "canonical",
+      "source": "DX04L/shared-engines"
     }
   ],
   "refreshed": "2026-12-18",
