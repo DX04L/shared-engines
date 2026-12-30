@@ -1,0 +1,28 @@
+name: Site Switch Engine regression
+on:
+  pull_request:
+    paths: ['shared/site-switch/**', 'platform/site-switch/**', '.github/workflows/site-switch-engine.yml']
+  push:
+    branches: [main]
+    paths: ['shared/site-switch/**', 'platform/site-switch/**', '.github/workflows/site-switch-engine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  site-switch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test shared/site-switch/site-switch.test.cjs
+      - name: Install pinned browser dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/site-switch-deps" --no-save --ignore-scripts playwright@1.48.2
+          ln -s "$RUNNER_TEMP/site-switch-deps/node_modules" node_modules
+          node node_modules/playwright/cli.js install --with-deps chromium
+      - run: node shared/site-switch/site-switch.browser.cjs
