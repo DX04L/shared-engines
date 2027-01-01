@@ -101,7 +101,7 @@ function mountPhotoInput(root,{onChange=()=>{},onError=()=>{}}={}){
     if(!accepted.length){error('請加入可讀取的圖片檔。');return;}
     const added=accepted.map(file=>({id:++serial,original:file,file,name:file.name||'貼上的圖片',url:URL.createObjectURL(file),source}));
     items.push(...added);selected=added[0].id;render();emit();
-    if(source==='camera')void openCrop(added[0]);
+    if(source==='camera'||(source==='file'&&added.length===1&&!/gif/i.test(added[0].original.type)&&!/\.gif$/i.test(added[0].name)))void openCrop(added[0]);
   }
   function remove(id){
     if(disabled||preparing||cropping)return;
