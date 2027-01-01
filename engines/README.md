@@ -34,3 +34,5 @@
 - [Schedule Engine](schedule/README.md) v1.0.0 candidate: build-time reusable schedule sheet, template JSON, calendar icon, person filters, common tasks, print and dark mode; first consumer LF family-plan.
 
 - [News Intelligence Engine](news-intelligence/README.md) v1.0.0 candidate: stdlib Python RSS/Atom news-candidate collector shared by Renee breaking-news, lifestyle and weekly-events profiles; offline tests only, not connected to any GPT schedule.
+
+- [Human Body Illustration Engine](human-body/README.md) v1.1.0 candidate: reusable schematic WebGL body and organ palette; LF Vital-X first consumer, real-device acceptance pending.
