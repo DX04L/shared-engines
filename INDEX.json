@@ -759,6 +759,25 @@
         "productionDeployment": "Cloudflare Pages confirmed both main SHAs, 2026-12-30",
         "deviceAcceptance": "Owner explicitly accepted production login/device validation after rollout; not yet verified."
       }
+    },
+    {
+      "id": "human-body-illustration",
+      "category": "engines",
+      "path": "engines/human-body/README.md",
+      "version": "1.1.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/LinFamily@fcdebc0407486f41cf787c74c93168bce096cb09:health/figure/",
+      "dependencies": [
+        "three@0.185.0 (MIT)",
+        "WebGL2",
+        "consumer-supplied model data and metadata",
+        "esbuild@0.25.12 (build-time)"
+      ],
+      "tests": "engines/human-body/test.mjs; build and geometry/material checks passed, real-device WebGL pending",
+      "consumers": [],
+      "planned": [
+        "LF Vital-X"
+      ]
     }
   ],
   "desktopPersistence": {
