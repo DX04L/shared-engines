@@ -764,7 +764,7 @@
       "id": "human-body-illustration",
       "category": "engines",
       "path": "engines/human-body/README.md",
-      "version": "1.2.0-candidate",
+      "version": "1.3.0-candidate",
       "status": "candidate",
       "source": "DX04L/LinFamily@fcdebc0407486f41cf787c74c93168bce096cb09:health/figure/",
       "dependencies": [
@@ -773,7 +773,7 @@
         "consumer-supplied model data and metadata",
         "esbuild@0.25.12 (build-time)"
       ],
-      "tests": "engines/human-body/test.mjs; build and geometry/material checks passed, real-device WebGL pending",
+      "tests": "engines/human-body/test.mjs; build, geometry/material and bounded camera zoom checks passed, real-device WebGL pending",
       "consumers": [],
       "planned": [
         "LF Vital-X"

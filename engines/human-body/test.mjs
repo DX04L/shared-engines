@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {clampBodyZoom} from './body3d.src.js';
 import {organs} from './organs.js';
 import {organPalette as p} from './organ-palette.js';
 // Fixed schematic mesh landmarks, not a person or clinical record.
@@ -9,4 +10,13 @@ test('shared organ palette restores original 3D material colours',()=>{
   for(const k of ['brain','chest','digest','urinary','bones'])assert.ok(t.groups[k].children.length>0,k);
   assert.deepEqual(t.groups.chest.children.slice(0,3).map(o=>o.material.uniforms.c.value.getHex()),[p.lung,p.lung,p.heart]);
   assert.deepEqual([p.heart,p.lung,p.liver,p.bone],[0xff5a7e,0x6fc8ff,0xc98a5a,0xcfeeff]);
+});
+
+test('immersive zoom bounds, finite pinch and wheel factors',()=>{
+  assert.equal(clampBodyZoom(1,.8,true),.8);
+  assert.equal(clampBodyZoom(1,.001,true),.2);
+  assert.equal(clampBodyZoom(1,9,true),1.8);
+  assert.equal(clampBodyZoom(1,9,false),1.15);
+  assert.equal(clampBodyZoom(.5,Infinity,true),.5);
+  assert.equal(clampBodyZoom(.5,0,true),.5);
 });
