@@ -580,19 +580,21 @@
       "id": "photo-input",
       "category": "components",
       "path": "components/photo-input/README.md",
-      "version": "1.0.0-candidate",
+      "version": "1.1.0-candidate",
       "status": "candidate",
-      "source": "Core AI PHOTO-INPUT-001 (2026-12-13)",
+      "source": "Core AI PHOTO-INPUT-001; LinFamily Messenger camera and crop interaction",
       "dependencies": [
         "Browser DOM",
         "File/Blob",
         "Canvas",
         "clipboard events",
-        "native camera"
+        "native camera",
+        "optional CLCCameraV1 (live preview)"
       ],
-      "tests": "2026-12-13 built-in JS runtime: exact shared/LF blob parity, syntax, crop geometry/type validation, and simulated DOM multi-select, source menu, drop/paste, text field protection, thumbnail selection, camera auto-crop, apply/cancel, disabled guard, removal and resource cleanup passed. Real browser, camera hardware, PWA, full OCR/font generation and production deployment not verified; GitHub checkout blocked by container DNS. GitHub Actions not relied on.",
+      "tests": "Five geometry/type tests and three Camera Engine lifecycle tests passed; physical mobile camera/browser acceptance pending",
       "consumers": [
-        "LF Font Studio candidate"
+        "LF Font Studio candidate",
+        "LF Vital-X"
       ],
       "planned": [
         "LF Font Studio",
@@ -600,8 +602,7 @@
         "Education photo inputs",
         "LF/DX/YA/SR"
       ],
-      "revision": "e0bc776346cfa45ef4aa50f0884cf1132c6e7e59",
-      "blob": "49a354a03508cf8c1d9b3f800fb04e37157e5c1a"
+      "blob": "f96902b0b014b25b01f993f1ebb4cbf1c03cc978"
     },
     {
       "id": "reminders",
