@@ -22,4 +22,4 @@ ID: photo-input；分類 components；版本：1.1.0-candidate；依賴候選：
 Font Studio 現在可同時保留多張樣本，逐張選擇生成；引擎仍是一張樣本一次，不自動合併不同照片。尚未驗證多張合併 OCR 或字形品質。
 
 ## 1.1 共用標準（2027-01-01，Owner 指示）
-互動參考正本：DX04L/LinFamily@0c6bb6bc31573e490b537a3334c41d608709a96b:js/lf-chat.js 與 css/lf-chat.css（Messenger 拍照與裁切介面）。規格採直接操作而非滑桿。宿主先載入共用 Camera Engine `engines/camera/camera.v1.js`（CLCCameraV1），提供站內即時取景、換鏡頭、拍攝、取消與預設相機回退；無引擎或 API 時直接使用 native capture。拍照後開啟裁切，其他輸入保留多張選取、裁切、拖放與貼圖，不複製 Messenger 的貼圖／濾鏡／語音功能。相機不使用麥克風；關閉、切換、離頁時釋放串流。已確認的裁切可重新編輯；取消不改既有版本。先以 Vital-X 驗證，其他固定版本消費端不無差別更新。
+互動參考正本：DX04L/LinFamily@0c6bb6bc31573e490b537a3334c41d608709a96b:js/lf-chat.js 與 css/lf-chat.css（Messenger 拍照與裁切介面）。規格採直接操作而非滑桿。宿主先載入共用 Camera Engine `engines/camera/camera.v1.js`（CLCCameraV1），提供站內即時取景、換鏡頭、拍攝、取消與預設相機回退；無引擎或 API 時直接使用 native capture。拍照後開啟裁切；單張靜態相簿照片也直接進可取消的裁切畫面（依 Messenger）；其他多張輸入保留預覽、逐張裁切、拖放與貼圖，不複製 Messenger 的貼圖／濾鏡／語音功能。相機不使用麥克風；關閉、切換、離頁時釋放串流。已確認的裁切可重新編輯；取消不改既有版本。先以 Vital-X 驗證，其他固定版本消費端不無差別更新。
