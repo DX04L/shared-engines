@@ -779,6 +779,18 @@
       "planned": [
         "LF Vital-X"
       ]
+    },
+    {
+      "id": "health-records",
+      "category": "engines",
+      "path": "engines/health-records/README.md",
+      "version": "1.0.0-candidate",
+      "status": "candidate",
+      "source": "DX04L/LinFamily:vital-x/js/bp.js, measurements.js; second-brain-nexus/nexus:services/health/kinds.mjs",
+      "dependencies": [],
+      "tests": "engines/health-records/test.mjs",
+      "consumers": [],
+      "planned": ["LF Vital-X", "Nexus Identity"]
     }
   ],
   "desktopPersistence": {

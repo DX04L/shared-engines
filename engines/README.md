@@ -36,3 +36,5 @@
 - [News Intelligence Engine](news-intelligence/README.md) v1.0.0 candidate: stdlib Python RSS/Atom news-candidate collector shared by Renee breaking-news, lifestyle and weekly-events profiles; offline tests only, not connected to any GPT schedule.
 
 - [Human Body Illustration Engine](human-body/README.md) v1.2.0 candidate: reusable schematic WebGL body and organ palette; LF Vital-X first consumer, real-device acceptance pending.
+
+- [Health Records](health-records/README.md) v1.0.0 candidate：血壓與體重的共用格式與驗證，供 Vital-X 與 Nexus 雙向同步。
