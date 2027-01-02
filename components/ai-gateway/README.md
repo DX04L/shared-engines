@@ -10,3 +10,24 @@
 - **已接**：LinFamily 的 learn-coach、learn-ciquan、pinky、reading-ai（含語音轉文字，scripture-explain 與 pinky-assistant 經由它）。
 - **還沒接**：`clc-dx04/_worker.js`（DX 的 AI 功能，另一個 repo、另一個部署，要另外搬）。
 - **之後**：後台（新增／切換 API、看 token 用量）讀 `AI_USAGE`；見 ideas-incubator linfamily TODO。
+
+## Account access extension v1 (candidate, 2026-12-29)
+
+`account-access.v1.mjs` is a server-only companion to `ai-gateway.v1.js` for BYOK and explicitly authorized shared AI quota. It is not a second provider gateway and does not change existing consumers.
+
+```js
+import { callAccountAI } from './account-access.v1.mjs';
+const result = await callAccountAI(
+  verifiedAccount, // { uid, active, eligible, sharedAi } from trusted server, NOT browser
+  { personalEnv, sharedEnv, reserveShared },
+  validatedOptions, // ordinary callAI options; model allowlist, limits and task set by host
+);
+```
+
+- `personalEnv(uid)` loads that uid's server-only decrypted provider environment; return exactly null when absent. An invalid/failed personal credential never silently spends the owner's quota.
+- `sharedEnv()` loads the app owner's server-only provider environment. It is called only for active, eligible accounts explicitly granted shared AI.
+- `reserveShared(uid)` is supplied by the host; it must atomically enforce both per-account and global request budget (return true/false; throw if unavailable). A failure never calls a shared provider.
+- Eligibility is a host-enforced service/terms decision; missing eligibility is denied before credentials are read. This module does not verify tokens, store credentials or manage account state; adapters must handle verified identity, revocation, encrypted vault, key testing and provider restrictions. No live API is enabled by this addition.
+- Results include source (personal/shared/none), normalized why, model, text/value and usage, never provider error details or credential objects. No raw provider exceptions are logged by this extension.
+- Version `1.0.0-candidate`; intended first consumer Cozy Reader, not yet integrated. Pin BOTH `ai-gateway.v1.js` and `account-access.v1.mjs` from the same immutable revision, preserving relative paths. Use the consumer lock's source paths/revision/blob hashes. App-only credential adapters and API endpoints stay in their owning repos.
+- Test: `node components/ai-gateway/account-access.test.mjs` (mock provider; account separation, fail-closed eligibility, shared quota, invalid credential and exception handling). No production account/API or Firestore transaction adapter has been tested.
