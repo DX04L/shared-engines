@@ -70,6 +70,7 @@
   "modules": [
     {
       "id": "pinky-l-assistant",
+      "description": "PINKY-L 小助理：對話面板、首次導覽與 AI 接線；正本在 Pinky-L repo",
       "category": "engines",
       "path": "https://github.com/DX04L/Pinky-L/blob/main/engine/README.md",
       "version": "1.1.2-candidate",
@@ -82,7 +83,7 @@
         "optional CLCAssist.createFace v21"
       ],
       "tests": "https://github.com/DX04L/Pinky-L/blob/main/engine/test.cjs",
-      "consumers": [],
+      "consumers": ["LinFamily", "clc-dx04", "cozy-reader"],
       "planned": [
         "LinFamily scripture",
         "eBook",
@@ -97,6 +98,7 @@
     },
     {
       "id": "pwa-install",
+      "description": "「安裝成 App」按鈕；不能直接安裝時依裝置顯示步驟",
       "category": "components",
       "path": "components/pwa-install/README.md",
       "version": "1.0.0-candidate",
@@ -118,6 +120,7 @@
     },
     {
       "id": "ai-gateway",
+      "description": "呼叫 AI 的單一入口：供應商、模型、金鑰與重試都在這裡管",
       "category": "components",
       "path": "components/ai-gateway/README.md",
       "version": "1.0.0-candidate",
@@ -148,6 +151,7 @@
     },
     {
       "id": "confirmation-dialog",
+      "description": "網站共用的確認、提示與輸入對話框，取代瀏覽器內建視窗",
       "category": "components",
       "path": "components/dialog/README.md",
       "version": "1.0.0-candidate",
@@ -169,6 +173,7 @@
     },
     {
       "id": "offline-engine",
+      "description": "離線時仍可開啟並閱讀看過的公開頁面",
       "category": "engines",
       "path": "engines/offline/README.md",
       "version": "2.0.0-candidate",
@@ -218,6 +223,7 @@
     },
     {
       "id": "scroll-chain",
+      "description": "內層區塊捲到底時，順著帶動外層頁面捲動",
       "category": "engines",
       "path": "engines/scroll-chain/README.md",
       "version": "2.0.0",
@@ -238,6 +244,7 @@
     },
     {
       "id": "arcade-engine",
+      "description": "遊戲外框：全螢幕、TOP 10 排行榜、離線補送分數",
       "category": "engines",
       "path": "engines/arcade/README.md",
       "version": "1.0.0-candidate",
@@ -275,6 +282,7 @@
     },
     {
       "id": "games-engine-v1",
+      "description": "遊戲核心：固定步進、射擊、物理、格子、平台與方塊玩法",
       "category": "games-engine",
       "path": "games-engine/README.md",
       "version": "1.0.0-candidate",
@@ -296,6 +304,7 @@
     },
     {
       "id": "ocr-engine",
+      "description": "圖片與掃描文件的文字辨識和版面分析",
       "category": "engines",
       "path": "engines/ocr/README.md",
       "version": "0.2.0-candidate",
@@ -320,6 +329,7 @@
     },
     {
       "id": "education-engine",
+      "description": "考卷與教材的整理、分類與題目處理工具",
       "category": "engines",
       "path": "engines/education/README.md",
       "version": "0.2.0-candidate",
@@ -348,6 +358,7 @@
     },
     {
       "id": "markup-engine",
+      "description": "在文件頁面上手寫、畫線與標註",
       "category": "engines",
       "path": "engines/markup/README.md",
       "version": "0.1.0-candidate",
@@ -358,7 +369,7 @@
         "perfect-freehand@1.2.3"
       ],
       "tests": "engines/markup/model.test.mjs, browser.test.mjs; CI required",
-      "consumers": [],
+      "consumers": ["hymn-system markup-pilot (pilot)"],
       "planned": [
         "Hymn System web",
         "Hymn Editor desktop",
@@ -368,6 +379,7 @@
     },
     {
       "id": "text-annotation-engine",
+      "description": "選取文字後的螢光筆、底線與筆記",
       "category": "engines",
       "path": "engines/markup/text-annotation/README.md",
       "version": "0.1.0-candidate",
@@ -375,7 +387,7 @@
       "source": "Owner-approved common text selection workflow and Cozy Reader selection/annotation adapter boundary",
       "dependencies": [],
       "tests": "node --test engines/markup/text-annotation/engine.test.mjs",
-      "consumers": [],
+      "consumers": ["cozy-reader reader annotator"],
       "planned": [
         "Cozy Reader EPUB web/PWA (first pilot)",
         "Bible via Cozy Reader",
@@ -387,6 +399,7 @@
     },
     {
       "id": "testing-engine",
+      "description": "跨專案共用的測試執行器",
       "category": "engines",
       "path": "engines/testing/README.md",
       "version": "1.0.0-candidate",
@@ -416,6 +429,7 @@
     },
     {
       "id": "pdf-engine",
+      "description": "PDF 文字擷取、頁面轉圖與檔案特徵判讀",
       "category": "engines",
       "path": "engines/pdf/README.md",
       "version": "0.1.0-candidate",
@@ -438,6 +452,7 @@
     },
     {
       "id": "execution-engine",
+      "description": "規劃中：選擇執行環境，管理工作的成本、重試與紀錄；尚無程式",
       "category": "engines",
       "path": "engines/execution/README.md",
       "version": "0.1-design",
@@ -455,6 +470,7 @@
     },
     {
       "id": "hymn-core",
+      "description": "詩歌歌詞與和弦的解析、插入，以及樂譜附件格式",
       "category": "engines",
       "path": "engines/hymn/README.md",
       "version": "0.1.0-candidate",
@@ -473,6 +489,7 @@
     },
     {
       "id": "export-core",
+      "description": "把網頁內容列印或下載成分頁文件與圖片",
       "category": "engines",
       "path": "engines/export/README.md",
       "version": "1.0.0-candidate",
@@ -498,6 +515,7 @@
     },
     {
       "id": "font-studio",
+      "description": "用手寫稿製作字型；目前暫停開發",
       "category": "utilities",
       "path": "utilities/font-studio/README.md",
       "version": "0.4.0-candidate",
@@ -515,7 +533,7 @@
         "user-supplied licensed base fonts"
       ],
       "tests": "Font Studio v0.4 private preview: regression, browser, MOE 4808 and extended 13000 checks. See utilities/font-studio/PREVIEW.md for limitations.",
-      "consumers": [],
+      "consumers": ["LinFamily tools/font-studio (paused)"],
       "planned": [
         "LF Apps",
         "DX",
@@ -529,6 +547,7 @@
     },
     {
       "id": "snapshot-engine",
+      "description": "進站先顯示上次的畫面快照，再換成最新資料",
       "category": "engines",
       "path": "engines/snapshot/README.md",
       "version": "1.0.0",
@@ -553,6 +572,7 @@
     },
     {
       "id": "file-input",
+      "description": "選檔、拍照、拖放與貼上檔案的共用入口",
       "category": "engines",
       "path": "engines/file-input/README.md",
       "version": "1.0.0-candidate",
@@ -573,6 +593,7 @@
     },
     {
       "id": "camera",
+      "description": "網頁相機的開啟、拍照與關閉",
       "category": "engines",
       "path": "engines/camera/README.md",
       "version": "1.0.0-candidate",
@@ -590,6 +611,7 @@
     },
     {
       "id": "photo-input",
+      "description": "照片與相機入口，含多選、預覽與裁切",
       "category": "components",
       "path": "components/photo-input/README.md",
       "version": "1.1.0-candidate",
@@ -630,10 +652,11 @@
         "injected authorization and device directory"
       ],
       "tests": "Node 24 SQLite, Miniflare D1, mock Web Push passed; production pending",
-      "consumers": []
+      "consumers": ["LinFamily", "clc-dx04 (reminder command parser)"]
     },
     {
       "id": "APP-FOLDER-001",
+      "description": "首頁桌面的 App 資料夾，把多個 App 收在一格",
       "category": "components",
       "path": "components/app-folder/README.md",
       "version": "1.5.0-candidate",
@@ -654,6 +677,7 @@
     },
     {
       "id": "identity-engine",
+      "description": "把同一個人的多個登入帳號對應成一個人；不負責登入",
       "category": "auth",
       "path": "auth/identity/README.md",
       "version": "1.0.0-candidate",
@@ -672,6 +696,7 @@
     },
     {
       "id": "identity-people",
+      "description": "人員名單正本：哪些帳號是同一人、在各站的角色",
       "category": "auth",
       "path": "auth/identity/README.md#people-registry-v1--identity-people-001",
       "version": "1.0.0-candidate",
@@ -681,7 +706,7 @@
         "none; browser global CLCPeople or CommonJS; sync.mjs needs Node 22"
       ],
       "tests": "auth/identity/people.test.mjs; .github/workflows/identity-engine.yml",
-      "consumers": [],
+      "consumers": ["LinFamily", "clc-dx04", "clc-ya-portal", "clc-sr-portal"],
       "planned": [
         "DX04L/LinFamily",
         "CLC-Darren/clc-dx04",
@@ -691,6 +716,7 @@
     },
     {
       "id": "schedule-engine",
+      "description": "唯讀日程表：日期卡、人員與類別篩選、列印",
       "category": "engines",
       "path": "engines/schedule/README.md",
       "version": "1.0.0-candidate",
@@ -701,7 +727,7 @@
         "browser DOM (generated static page)"
       ],
       "tests": "engines/schedule/test.cjs",
-      "consumers": [],
+      "consumers": ["LinFamily temp/family-plan"],
       "planned": [
         "LinFamily temp/family-plan",
         "future schedule sheets"
@@ -709,6 +735,7 @@
     },
     {
       "id": "clc-page-menu",
+      "description": "頁面右上角的下拉選單與共用圖示",
       "category": "components",
       "path": "components/page-menu/README.md",
       "version": "1.0.0-candidate",
@@ -730,6 +757,7 @@
     },
     {
       "id": "news-intelligence-engine",
+      "description": "讀取公開新聞來源，整理成待查證的候選清單",
       "category": "engines",
       "path": "engines/news-intelligence/README.md",
       "version": "1.0.0-candidate",
@@ -739,13 +767,14 @@
         "Python 3.9+ standard library only"
       ],
       "tests": "engines/news-intelligence/test_news_engine.py; .github/workflows/news-intelligence-engine.yml",
-      "consumers": [],
+      "consumers": ["Renee news-intelligence-engine"],
       "planned": [
         "DX04L/Renee news-intelligence-engine (breaking-news, lifestyle, weekly-events)"
       ]
     },
     {
       "id": "site-switch-engine",
+      "description": "LF、DX、YA、SR 之間左右滑動切換，不重新載入",
       "category": "platform",
       "path": "platform/site-switch/README.md",
       "version": "1.0.0-candidate",
@@ -775,6 +804,7 @@
     },
     {
       "id": "human-body-illustration",
+      "description": "3D 人體與器官示意圖；不是醫療診斷圖",
       "category": "engines",
       "path": "engines/human-body/README.md",
       "version": "1.3.0-candidate",
@@ -787,13 +817,14 @@
         "esbuild@0.25.12 (build-time)"
       ],
       "tests": "engines/human-body/test.mjs; build, geometry/material and bounded camera zoom checks passed, real-device WebGL pending",
-      "consumers": [],
+      "consumers": ["LinFamily vital-x"],
       "planned": [
         "LF Vital-X"
       ]
     },
     {
       "id": "health-records",
+      "description": "血壓與體重的欄位、數值範圍和重複判斷",
       "category": "engines",
       "path": "engines/health-records/README.md",
       "version": "1.0.0-candidate",
@@ -801,8 +832,242 @@
       "source": "DX04L/LinFamily:vital-x/js/bp.js, measurements.js; second-brain-nexus/nexus:services/health/kinds.mjs",
       "dependencies": [],
       "tests": "engines/health-records/test.mjs",
-      "consumers": [],
+      "consumers": ["nexus services/health"],
       "planned": ["LF Vital-X", "Nexus Identity"]
+    },
+    {
+      "id": "admin-shell",
+      "description": "後台畫面外框：電腦側欄、手機返回與分頁切換",
+      "category": "components",
+      "path": "shared/admin-shell",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/admin-shell",
+      "consumers": [
+        "clc-ya-portal",
+        "clc-sr-portal",
+        "hymn-system"
+      ]
+    },
+    {
+      "id": "site-auth",
+      "description": "各站登入與權限：角色階梯、App 門檻、登入保管箱、邀請與待審核",
+      "category": "auth",
+      "path": "shared/auth",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/auth",
+      "consumers": [
+        "clc-dx04",
+        "clc-ya-portal",
+        "clc-sr-portal"
+      ]
+    },
+    {
+      "id": "desktop-engine",
+      "description": "首頁桌面：格子排列、桌面卡片、今日待辦、小工具與 App 櫃",
+      "category": "platform",
+      "path": "shared/desktop",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/desktop",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04"
+      ]
+    },
+    {
+      "id": "dialog-keyboard",
+      "description": "平板鍵盤打開時，把對話框移到看得見的位置",
+      "category": "components",
+      "path": "shared/dialog",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/dialog",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04"
+      ]
+    },
+    {
+      "id": "site-header",
+      "description": "各站頁首：登入狀態、頁面選單與待審核提示",
+      "category": "components",
+      "path": "shared/header",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/header",
+      "consumers": [
+        "clc-dx04",
+        "clc-ya-portal",
+        "clc-sr-portal",
+        "hymn-system"
+      ]
+    },
+    {
+      "id": "home-apps-grid",
+      "description": "首頁 App 格子：新增、拖曳排序與背景影片",
+      "category": "platform",
+      "path": "shared/home",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/home",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04",
+        "clc-ya-portal",
+        "clc-sr-portal"
+      ]
+    },
+    {
+      "id": "site-icons",
+      "description": "各站首頁共用的 App 圖示",
+      "category": "components",
+      "path": "shared/icons",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/icons",
+      "consumers": []
+    },
+    {
+      "id": "platform-publish",
+      "description": "把一個站的 App 發布到其他站的首頁",
+      "category": "platform",
+      "path": "shared/platform",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/platform",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04",
+        "clc-ya-portal",
+        "clc-sr-portal"
+      ]
+    },
+    {
+      "id": "fuzzy-search",
+      "description": "模糊搜尋：打錯字、同音字與拼音都找得到",
+      "category": "utilities",
+      "path": "shared/search/fuzzy-search.v1.js",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/search/fuzzy-search.v1.js",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04",
+        "clc-sr-portal sr-serve",
+        "nexus",
+        "titus"
+      ]
+    },
+    {
+      "id": "voice-input",
+      "description": "語音輸入；瀏覽器不支援時改用 AI 辨識",
+      "category": "components",
+      "path": "shared/search/voice-input.v1.js",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/search/voice-input.v1.js",
+      "consumers": [
+        "clc-dx04",
+        "clc-ya-portal",
+        "clc-sr-portal sr-serve",
+        "hymn-system"
+      ]
+    },
+    {
+      "id": "toolbar",
+      "description": "首頁工具列：分頁、搜尋與新增按鈕",
+      "category": "components",
+      "path": "shared/toolbar",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/toolbar",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04"
+      ]
+    },
+    {
+      "id": "icon-upload",
+      "description": "App 圖示與頭像的上傳和裁切",
+      "category": "components",
+      "path": "shared/upload",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/upload",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04",
+        "clc-ya-portal",
+        "clc-sr-portal"
+      ]
+    },
+    {
+      "id": "assist-bubble",
+      "description": "貼在畫面邊緣的小助理鈕與快捷選單",
+      "category": "components",
+      "path": "shared/widgets/assist",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/widgets/assist",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04"
+      ]
+    },
+    {
+      "id": "brain-dump-widget",
+      "description": "錄音或打字存進收件匣的卡片；這一版接的 DX 收件路徑已停用",
+      "category": "components",
+      "path": "shared/widgets/dump",
+      "version": "v1",
+      "status": "retired-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/widgets/dump",
+      "consumers": []
+    },
+    {
+      "id": "music-player",
+      "description": "YouTube 音樂播放器、清單與推薦影片",
+      "category": "components",
+      "path": "shared/widgets/music",
+      "version": "v1",
+      "status": "source-snapshot",
+      "source": "CLC-Darren/clc-dx04:shared/widgets/music",
+      "consumers": [
+        "LinFamily",
+        "clc-ya-portal",
+        "hymn-system"
+      ]
+    },
+    {
+      "id": "quick-drop",
+      "description": "Quick Drop 檔案與筆記暫存的前端畫面",
+      "category": "utilities",
+      "path": "utilities/quick-drop/README.md",
+      "version": "v1",
+      "status": "candidate",
+      "source": "CLC-Darren/clc-dx04:shared/widgets/quick-drop",
+      "dependencies": [
+        "browser DOM",
+        "quick-drop API"
+      ],
+      "tests": "utilities/quick-drop/quick-drop.browser.cjs",
+      "consumers": [
+        "LinFamily",
+        "clc-dx04"
+      ]
+    },
+    {
+      "id": "memory-engine",
+      "description": "規劃中：記憶的整理、去重與取回；尚無程式",
+      "category": "engines",
+      "path": "engines/memory/README.md",
+      "version": "design",
+      "status": "planned",
+      "source": "MEM-ENGINE-001",
+      "dependencies": [],
+      "consumers": []
     }
   ],
   "desktopPersistence": {
